@@ -91,7 +91,7 @@ export async function GET(
 
   let url: string;
   try {
-    const provider = createBillingProvider();
+    const provider = await createBillingProvider();
     url = await provider.getPdfUrl(inv.id);
   } catch (e) {
     if (e instanceof StorageNotConfiguredError) {

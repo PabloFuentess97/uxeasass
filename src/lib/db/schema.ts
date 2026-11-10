@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
   bigint,
+  check,
   boolean,
   customType,
   date,
@@ -207,6 +208,25 @@ export const customerUsers = pgTable(
   (t) => [primaryKey({ columns: [t.customerId, t.userId] })],
 );
 
+// ─── Credenciales cifradas
+export const credentialTypeEnum = pgEnum('credential_type', ['vps', 'ssh', 'database', 'api', 'ftp', 'otro']);
+export const credentials = pgTable('credentials', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  name: text('name').notNull(),
+  type: credentialTypeEnum('type').notNull().default('vps'),
+  host: text('host'),
+  port: text('port'),
+  username: text('username'),
+  secretEncrypted: text('secret_encrypted').notNull(),
+  visibleToClient: boolean('visible_to_client').notNull().default(false),
+  notes: text('notes'),
+  createdByUserId: uuid('created_by_user_id').notNull().references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('credentials_customer_idx').on(t.customerId)]);
+
 // ─── Services
 export const services = pgTable(
   'services',
@@ -223,6 +243,7 @@ export const services = pgTable(
     slaTier: slaTierEnum('sla_tier').notNull().default('none'),
     startedAt: date('started_at'),
     endedAt: date('ended_at'),
+    nextBillingAt: date('next_billing_at'),
     monthlyFeeCents: integer('monthly_fee_cents'),
     metadata: jsonb('metadata').notNull().default({}),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -248,10 +269,17 @@ export const invoices = pgTable(
     issuedAt: date('issued_at'),
     dueAt: date('due_at'),
     paidAt: timestamp('paid_at', { withTimezone: true }),
+    paymentUrl: text('payment_url'),
+    stripeCheckoutSessionId: text('stripe_checkout_session_id'),
+    paymentMethod: text('payment_method'),
+    paymentId: text('payment_id'),
     subtotalCents: bigint('subtotal_cents', { mode: 'number' }).notNull().default(0),
     vatCents: bigint('vat_cents', { mode: 'number' }).notNull().default(0),
     irpfCents: bigint('irpf_cents', { mode: 'number' }).notNull().default(0),
     totalCents: bigint('total_cents', { mode: 'number' }).notNull().default(0),
+    verifactuHash: text('verifactu_hash'),
+    verifactuPrevHash: text('verifactu_prev_hash'),
+    verifactuQr: text('verifactu_qr'),
     pdfStorageKey: text('pdf_storage_key'),
     notes: text('notes'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -278,6 +306,101 @@ export const invoiceLines = pgTable('invoice_lines', {
   subtotalCents: bigint('subtotal_cents', { mode: 'number' }).notNull(),
   sortOrder: integer('sort_order').notNull().default(0),
 });
+
+// ─── Contracts
+export const contractStatusEnum = pgEnum('contract_status', [
+  'draft', 'sent', 'signed', 'declined', 'expired',
+]);
+
+export const contracts = pgTable('contracts', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  number: text('number').notNull().unique(),
+  title: text('title').notNull(),
+  status: contractStatusEnum('status').notNull().default('draft'),
+  terms: text('terms').notNull(),
+  validFrom: date('valid_from'),
+  validUntil: date('valid_until'),
+  sentAt: timestamp('sent_at', { withTimezone: true }),
+  signedAt: timestamp('signed_at', { withTimezone: true }),
+  signedByUserId: uuid('signed_by_user_id').references(() => users.id),
+  signedName: text('signed_name'),
+  signedIp: inet('signed_ip'),
+  pdfStorageKey: text('pdf_storage_key'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [
+  index('contracts_customer_idx').on(t.customerId),
+  index('contracts_status_idx').on(t.status),
+]);
+
+export const contractItems = pgTable('contract_items', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  contractId: uuid('contract_id').notNull().references(() => contracts.id, { onDelete: 'cascade' }),
+  description: text('description').notNull(),
+  serviceId: uuid('service_id').references(() => services.id),
+  quantity: numeric('quantity', { precision: 10, scale: 2 }).notNull().default('1'),
+  unitPriceCents: bigint('unit_price_cents', { mode: 'number' }).notNull(),
+  sortOrder: integer('sort_order').notNull().default(0),
+}, (t) => [index('contract_items_contract_idx').on(t.contractId)]);
+
+export const contractEvents = pgTable('contract_events', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  contractId: uuid('contract_id').notNull().references(() => contracts.id, { onDelete: 'cascade' }),
+  actorUserId: uuid('actor_user_id').references(() => users.id),
+  action: text('action').notNull(),
+  ip: inet('ip'),
+  meta: jsonb('meta').notNull().default({}),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index('contract_events_contract_idx').on(t.contractId)]);
+
+export const quoteStatusEnum = pgEnum('quote_status', [
+  'draft', 'sent', 'accepted', 'rejected', 'expired',
+]);
+
+export const quotes = pgTable('quotes', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  number: text('number').notNull().unique(),
+  title: text('title').notNull(),
+  status: quoteStatusEnum('status').notNull().default('draft'),
+  notes: text('notes'),
+  validUntil: date('valid_until'),
+  sentAt: timestamp('sent_at', { withTimezone: true }),
+  acceptedAt: timestamp('accepted_at', { withTimezone: true }),
+  acceptedByUserId: uuid('accepted_by_user_id').references(() => users.id),
+  invoiceId: uuid('invoice_id').references(() => invoices.id),
+  pdfStorageKey: text('pdf_storage_key'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [
+  index('quotes_customer_idx').on(t.customerId),
+  index('quotes_status_idx').on(t.status),
+]);
+
+export const quoteItems = pgTable('quote_items', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  quoteId: uuid('quote_id').notNull().references(() => quotes.id, { onDelete: 'cascade' }),
+  description: text('description').notNull(),
+  serviceId: uuid('service_id').references(() => services.id),
+  quantity: numeric('quantity', { precision: 10, scale: 2 }).notNull().default('1'),
+  unitPriceCents: bigint('unit_price_cents', { mode: 'number' }).notNull(),
+  vatRate: numeric('vat_rate', { precision: 5, scale: 2 }).notNull().default('21.00'),
+  irpfRate: numeric('irpf_rate', { precision: 5, scale: 2 }).notNull().default('0.00'),
+  sortOrder: integer('sort_order').notNull().default(0),
+}, (t) => [index('quote_items_quote_idx').on(t.quoteId)]);
+
+export const quoteEvents = pgTable('quote_events', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  quoteId: uuid('quote_id').notNull().references(() => quotes.id, { onDelete: 'cascade' }),
+  actorUserId: uuid('actor_user_id').references(() => users.id),
+  action: text('action').notNull(),
+  ip: inet('ip'),
+  meta: jsonb('meta').notNull().default({}),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index('quote_events_quote_idx').on(t.quoteId)]);
 
 // ─── Tickets
 export const tickets = pgTable(
@@ -309,6 +432,18 @@ export const tickets = pgTable(
     index('tickets_status_idx').on(t.status),
   ],
 );
+
+export const ticketSurveys = pgTable('ticket_surveys', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  ticketId: uuid('ticket_id').notNull().references(() => tickets.id, { onDelete: 'cascade' }),
+  score: integer('score').notNull(),
+  comment: text('comment'),
+  respondentUserId: uuid('respondent_user_id').notNull().references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex('ticket_surveys_ticket_idx').on(t.ticketId),
+  check('ticket_surveys_score_check', sql`${t.score} between 0 and 10`),
+]);
 
 export const ticketMessages = pgTable(
   'ticket_messages',
@@ -391,6 +526,10 @@ export const leads = pgTable(
 // ─── Settings (singleton: una sola fila id=1)
 export const settings = pgTable('settings', {
   id: integer('id').primaryKey().default(1),
+  recurringBillingEnabled: boolean('recurring_billing_enabled').notNull().default(false),
+  recurringBillingAutoIssue: boolean('recurring_billing_auto_issue').notNull().default(false),
+  verifactuEnabled: boolean('verifactu_enabled').notNull().default(false),
+  verifactuMode: text('verifactu_mode').notNull().default('no-verifactu'),
   // Empresa
   companyLegalName: text('company_legal_name').notNull().default('Wyweb S.L.'),
   companyTradeName: text('company_trade_name'),
@@ -461,7 +600,10 @@ export const usersRelations = relations(users, ({ many }) => ({
 export const customersRelations = relations(customers, ({ many }) => ({
   users: many(customerUsers),
   services: many(services),
+  projects: many(projects),
   invoices: many(invoices),
+  contracts: many(contracts),
+  quotes: many(quotes),
   tickets: many(tickets),
   documents: many(documents),
 }));
@@ -507,3 +649,202 @@ export type Customer = typeof customers.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type Settings = typeof settings.$inferSelect;
 export type NewSettings = typeof settings.$inferInsert;
+
+export const contractsRelations = relations(contracts, ({ one, many }) => ({
+  customer: one(customers, { fields: [contracts.customerId], references: [customers.id] }),
+  signedBy: one(users, { fields: [contracts.signedByUserId], references: [users.id] }),
+  items: many(contractItems),
+  events: many(contractEvents),
+}));
+export const contractItemsRelations = relations(contractItems, ({ one }) => ({
+  contract: one(contracts, { fields: [contractItems.contractId], references: [contracts.id] }),
+  service: one(services, { fields: [contractItems.serviceId], references: [services.id] }),
+}));
+export const contractEventsRelations = relations(contractEvents, ({ one }) => ({
+  contract: one(contracts, { fields: [contractEvents.contractId], references: [contracts.id] }),
+  actor: one(users, { fields: [contractEvents.actorUserId], references: [users.id] }),
+}));
+export type Contract = typeof contracts.$inferSelect;
+export type ContractItem = typeof contractItems.$inferSelect;
+
+export const quotesRelations = relations(quotes, ({ one, many }) => ({
+  customer: one(customers, { fields: [quotes.customerId], references: [customers.id] }),
+  invoice: one(invoices, { fields: [quotes.invoiceId], references: [invoices.id] }),
+  acceptedBy: one(users, { fields: [quotes.acceptedByUserId], references: [users.id] }),
+  items: many(quoteItems),
+  events: many(quoteEvents),
+}));
+export const quoteItemsRelations = relations(quoteItems, ({ one }) => ({
+  quote: one(quotes, { fields: [quoteItems.quoteId], references: [quotes.id] }),
+  service: one(services, { fields: [quoteItems.serviceId], references: [services.id] }),
+}));
+export const quoteEventsRelations = relations(quoteEvents, ({ one }) => ({
+  quote: one(quotes, { fields: [quoteEvents.quoteId], references: [quotes.id] }),
+  actor: one(users, { fields: [quoteEvents.actorUserId], references: [users.id] }),
+}));
+export type Quote = typeof quotes.$inferSelect;
+export type QuoteItem = typeof quoteItems.$inferSelect;
+
+// ─── Monitorización
+export const siteStatusEnum = pgEnum('site_status', ['up', 'down', 'unknown']);
+export const monitoredSites = pgTable('monitored_sites', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  name: text('name').notNull(),
+  url: text('url').notNull(),
+  domain: text('domain'),
+  checkIntervalMinutes: integer('check_interval_minutes').notNull().default(5),
+  enabled: boolean('enabled').notNull().default(true),
+  lastCheckedAt: timestamp('last_checked_at', { withTimezone: true }),
+  lastStatus: siteStatusEnum('last_status').notNull().default('unknown'),
+  domainExpiresAt: date('domain_expires_at'),
+  sslExpiresAt: date('ssl_expires_at'),
+  notes: text('notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('monitored_sites_customer_idx').on(t.customerId), index('monitored_sites_enabled_idx').on(t.enabled)]);
+
+export const monitoringChecks = pgTable('monitoring_checks', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  siteId: uuid('site_id').notNull().references(() => monitoredSites.id, { onDelete: 'cascade' }),
+  checkedAt: timestamp('checked_at', { withTimezone: true }).notNull().defaultNow(),
+  up: boolean('up').notNull(),
+  httpStatus: integer('http_status'),
+  responseTimeMs: integer('response_time_ms'),
+  error: text('error'),
+}, (t) => [index('monitoring_checks_site_checked_idx').on(t.siteId, t.checkedAt)]);
+
+export const monitoringAlerts = pgTable('monitoring_alerts', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  siteId: uuid('site_id').notNull().references(() => monitoredSites.id, { onDelete: 'cascade' }),
+  type: text('type').notNull(),
+  severity: text('severity').notNull(),
+  message: text('message').notNull(),
+  acknowledgedAt: timestamp('acknowledged_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index('monitoring_alerts_site_type_idx').on(t.siteId, t.type)]);
+
+export type MonitoredSite = typeof monitoredSites.$inferSelect;
+
+// ─── Proyectos e hitos
+export const projectStatusEnum = pgEnum('project_status', ['planned', 'in_progress', 'on_hold', 'completed', 'cancelled']);
+export const milestoneStatusEnum = pgEnum('milestone_status', ['pending', 'in_progress', 'completed']);
+export const projects = pgTable('projects', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  name: text('name').notNull(),
+  description: text('description'),
+  status: projectStatusEnum('status').notNull().default('planned'),
+  startDate: date('start_date'),
+  dueDate: date('due_date'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('projects_customer_idx').on(t.customerId)]);
+export const milestones = pgTable('milestones', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  projectId: uuid('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  description: text('description'),
+  status: milestoneStatusEnum('status').notNull().default('pending'),
+  dueDate: date('due_date'),
+  completedAt: timestamp('completed_at', { withTimezone: true }),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index('milestones_project_idx').on(t.projectId)]);
+export const projectsRelations = relations(projects, ({ one, many }) => ({
+  customer: one(customers, { fields: [projects.customerId], references: [customers.id] }),
+  milestones: many(milestones),
+}));
+export const milestonesRelations = relations(milestones, ({ one }) => ({
+  project: one(projects, { fields: [milestones.projectId], references: [projects.id] }),
+}));
+
+// Historial inmutable de contratos y presupuestos.
+export type DocumentSnapshot = {
+  title: string;
+  terms?: string;
+  notes?: string | null;
+  validFrom: string | null;
+  validUntil: string | null;
+  items: { description: string; quantity: number; unitPriceCents: number; vatRate: number | null; irpfRate: number | null; serviceId: string | null }[];
+};
+export const documentVersions = pgTable('document_versions', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  entityType: text('entity_type').$type<'contract' | 'quote'>().notNull(),
+  entityId: uuid('entity_id').notNull(),
+  versionNumber: integer('version_number').notNull(),
+  snapshot: jsonb('snapshot').$type<DocumentSnapshot>().notNull(),
+  actorUserId: uuid('actor_user_id').notNull().references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  index('document_versions_entity_idx').on(t.entityType, t.entityId),
+  uniqueIndex('document_versions_number_idx').on(t.entityType, t.entityId, t.versionNumber),
+  check('document_versions_type_check', sql`${t.entityType} in ('contract', 'quote')`),
+]);
+
+// ─── Compras y proveedores
+export const expenseCategoryEnum = pgEnum('expense_category', ['hosting', 'software', 'licencias', 'servicios', 'marketing', 'material', 'otro']);
+export const purchaseStatusEnum = pgEnum('purchase_status', ['pending', 'paid']);
+export const subscriptionStatusEnum = pgEnum('subscription_status', ['active', 'paused', 'cancelled']);
+export const billingCycleEnum = pgEnum('billing_cycle', ['monthly', 'annual']);
+export const suppliers = pgTable('suppliers', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  name: text('name').notNull(), cif: text('cif'), email: text('email'), phone: text('phone'), notes: text('notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [uniqueIndex('suppliers_cif_idx').on(t.cif).where(sql`${t.cif} is not null`)]);
+export const purchaseInvoices = pgTable('purchase_invoices', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  supplierId: uuid('supplier_id').notNull().references(() => suppliers.id),
+  number: text('number').notNull(), issueDate: date('issue_date').notNull(), dueDate: date('due_date'),
+  baseCents: bigint('base_cents', { mode: 'number' }).notNull(),
+  vatRate: numeric('vat_rate', { precision: 5, scale: 2 }).notNull().default('21.00'),
+  vatCents: bigint('vat_cents', { mode: 'number' }).notNull(),
+  irpfRate: numeric('irpf_rate', { precision: 5, scale: 2 }).notNull().default('0.00'),
+  irpfCents: bigint('irpf_cents', { mode: 'number' }).notNull().default(0),
+  totalCents: bigint('total_cents', { mode: 'number' }).notNull(),
+  category: expenseCategoryEnum('category').notNull().default('servicios'),
+  status: purchaseStatusEnum('status').notNull().default('pending'),
+  paidAt: timestamp('paid_at', { withTimezone: true }), notes: text('notes'), fileStorageKey: text('file_storage_key'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('purchase_invoices_supplier_idx').on(t.supplierId), index('purchase_invoices_status_idx').on(t.status), index('purchase_invoices_issue_date_idx').on(t.issueDate)]);
+export const subscriptions = pgTable('subscriptions', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  supplierId: uuid('supplier_id').notNull().references(() => suppliers.id),
+  name: text('name').notNull(), description: text('description'),
+  costCents: bigint('cost_cents', { mode: 'number' }).notNull(),
+  billingCycle: billingCycleEnum('billing_cycle').notNull().default('monthly'),
+  nextBillingAt: date('next_billing_at').notNull(),
+  status: subscriptionStatusEnum('status').notNull().default('active'),
+  category: expenseCategoryEnum('category').notNull().default('software'), notes: text('notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('subscriptions_supplier_idx').on(t.supplierId), index('subscriptions_status_idx').on(t.status), index('subscriptions_next_billing_idx').on(t.nextBillingAt)]);
+export const suppliersRelations = relations(suppliers, ({ many }) => ({ purchaseInvoices: many(purchaseInvoices), subscriptions: many(subscriptions) }));
+export const purchaseInvoicesRelations = relations(purchaseInvoices, ({ one }) => ({ supplier: one(suppliers, { fields: [purchaseInvoices.supplierId], references: [suppliers.id] }) }));
+export const subscriptionsRelations = relations(subscriptions, ({ one }) => ({ supplier: one(suppliers, { fields: [subscriptions.supplierId], references: [suppliers.id] }) }));
+
+// ─── Activos digitales
+export const assetKindEnum = pgEnum('asset_kind', ['logo', 'image', 'document', 'video', 'other']);
+export const assets = pgTable('assets', {
+  id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+  customerId: uuid('customer_id').notNull().references(() => customers.id),
+  name: text('name').notNull(),
+  kind: assetKindEnum('kind').notNull().default('image'),
+  storageKey: text('storage_key').notNull(),
+  mimeType: text('mime_type').notNull(),
+  sizeBytes: integer('size_bytes').notNull(),
+  tags: text('tags').array().notNull().default(sql`'{}'::text[]`),
+  notes: text('notes'),
+  uploadedByUserId: uuid('uploaded_by_user_id').notNull().references(() => users.id),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp('deleted_at', { withTimezone: true }),
+}, (t) => [index('assets_customer_idx').on(t.customerId), index('assets_kind_idx').on(t.kind)]);

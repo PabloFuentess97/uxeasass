@@ -1,49 +1,50 @@
-# Wyweb
+# Wyweb — SaaS para agencias de diseño y desarrollo web
 
-Plataforma SaaS para **Wyweb**, agencia de diseño web, SaaS a medida y
-mantenimiento para autónomos, pymes y empresas españolas. Incluye web
-pública, área cliente y backoffice multi-rol, todo en un solo proyecto
-Next.js con motor de facturación propio.
+Plataforma SaaS **self-hosted** para la agencia **Wyweb** (Granada): web pública de marketing, **área de cliente** B2B y **backoffice multi-rol**, con facturación propia, contratos con firma, presupuestos, proyectos, monitorización, compras/proveedores, beneficio (P&L), backups y credenciales cifradas. Todo en un único proyecto **Next.js 16** con motor de facturación propio y factura electrónica preparada para **VeriFactu**.
 
-> 🇪🇸 100% español · 100% self-hosted · 100% código propio
+> 🇪🇸 100% en español · 100% self-hosted · sin dependencia de terceros para la operativa diaria
 
 ---
 
 ## 📋 Tabla de contenidos
 
-- [Qué incluye](#-qué-incluye)
+- [Qué es](#-qué-es)
+- [Funcionalidades](#-funcionalidades)
 - [Stack tecnológico](#-stack-tecnológico)
-- [Arquitectura](#-arquitectura)
-- [Setup local](#-setup-local)
-- [Scripts disponibles](#-scripts-disponibles)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Roles y permisos (RBAC)](#-roles-y-permisos-rbac)
+- [Configuración](#-configuración)
 - [Despliegue](#-despliegue)
+- [Setup local](#-setup-local)
+- [Roles y permisos (RBAC)](#-roles-y-permisos-rbac)
+- [Estructura del proyecto](#-estructura-del-proyecto)
 - [Documentación](#-documentación)
-- [Estado del proyecto](#-estado-del-proyecto)
 
 ---
 
-## ✨ Qué incluye
+## ✨ Qué es
+
+Wyweb es el sistema de gestión completo de una agencia de diseño web y desarrollo SaaS. Cubre el ciclo entero del negocio: **captar** (marketing + leads), **vender** (presupuestos + contratos firmables), **facturar y cobrar** (facturas + PDF + enlaces de pago Stripe + recurrentes), **entregar** (proyectos + hitos + tickets), **controlar costes** (compras + proveedores + suscripciones) y **medir** (beneficio real, NPS, monitorización).
+
+Tres interfaces en una misma aplicación:
+
+| Interfaz | Público | Acceso |
+|---|---|---|
+| **Marketing** (`/`) | Cualquiera | Web pública, blog, contacto |
+| **Área cliente** (`/area-cliente`) | Clientes | Panel B2B con todo lo suyo |
+| **Backoffice** (`/admin`) | Equipo Wyweb | Gestión completa multi-rol |
+
+---
+
+## ✨ Funcionalidades
 
 ### 🏠 Marketing público (`/`)
 
-| Página | Descripción |
-|---|---|
-| `/` | Home con hero, 6 servicios, caso destacado, blog y CTA |
-| `/grupo` | Sobre la agencia: valores, timeline 2020 → hoy |
-| `/servicios` | Hub con los 6 servicios y proceso de trabajo (4 fases) |
-| `/servicios/[slug]` | Página de servicio con features, casos, tech stack |
-| `/blog` y `/blog/[slug]` | Blog técnico MDX con categorías y tags |
-| `/contacto` | Formulario con anti-spam (honeypot + rate-limit + Zod) |
-| `/legal/*` | Aviso legal · Privacidad · Cookies (RGPD/LSSI-CE) |
-| `/robots.txt` y `/sitemap.xml` | SEO técnico generado dinámicamente |
-
-**SEO integrado:** Schema.org Organization + WebSite + Service, OpenGraph,
-Twitter cards, hreflang, canonicals, manifest.webmanifest.
-
-**Headers de seguridad:** HSTS, X-Frame-Options, CSP estricta con allowlist
-para Plausible/Sentry/MinIO, Permissions-Policy, Referrer-Policy.
+- Home con hero, servicios, caso destacado, blog y CTA.
+- `/grupo`, `/servicios`, `/servicios/[slug]` con casos y stack.
+- Blog técnico **MDX** (`/blog`, `/blog/[slug]`) con categorías y tags.
+- `/contacto` con anti-spam (honeypot + rate-limit + Zod).
+- `/legal/*`: aviso legal, privacidad, cookies (RGPD/LSSI-CE).
+- SEO técnico: `robots.txt`, `sitemap.xml`, Schema.org, OpenGraph, canonicals.
+- Cabeceras de seguridad: HSTS, CSP estricta, X-Frame-Options, Permissions-Policy.
 
 ### 👤 Área cliente (`/area-cliente`)
 
@@ -51,12 +52,17 @@ Acceso para `client_user` y `client_admin`:
 
 | Sección | Funcionalidad |
 |---|---|
-| Dashboard | KPIs personales (servicios activos, facturas pendientes, tickets abiertos) |
-| Servicios | Listado de servicios contratados + detalle con tickets, facturas y docs relacionados |
-| Facturas | Histórico filtrable + detalle con descarga PDF (URL firmada MinIO 5 min TTL) |
-| Tickets | Crear, responder y seguir tickets con SLA visible |
-| Documentos | Lista por categoría + descarga vía URL firmada |
-| Perfil | Cambiar nombre, contraseña, preferencias tema/idioma |
+| **Dashboard** | KPIs personales (servicios, facturas pendientes, tickets abiertos) |
+| **Servicios** | Servicios contratados + detalle |
+| **Facturas** | Histórico + descarga PDF (URL firmada MinIO) + pago por enlace Stripe |
+| **Presupuestos** | Ver, **aceptar/rechazar** → aceptar genera la factura |
+| **Contratos** | Ver y **firmar** (consentimiento + nombre + IP) · **firma en lote** de varios a la vez · descarga PDF |
+| **Tickets** | Crear, responder y seguir (SLA visible) · **encuesta NPS** al cerrar |
+| **Documentos** | Lista por categoría + descarga |
+| **Proyectos** | Proyectos e hitos con barra de progreso |
+| **Activos digitales** | Logos, imágenes y materiales de marca |
+| **Credenciales** | Ver sus credenciales cifradas (solo las marcadas como visibles) |
+| **Perfil** | Datos, contraseña, preferencias |
 
 ### 🛠️ Backoffice (`/admin`)
 
@@ -64,166 +70,181 @@ Acceso para `staff_agent` y `staff_admin`:
 
 | Sección | Funcionalidad |
 |---|---|
-| **Dashboard** | KPIs globales, MRR, gráficos Recharts de ingresos/tickets últimos 12 meses |
-| **Clientes** | DataTable con filtros + alta/edición + validación CIF/NIF/NIE algoritmo AEAT |
-| **Servicios** | DataTable + workflow estado (pending → active → suspended → terminated) + asignación SLA tier |
-| **Facturas** | DataTable + emisión + **PDF a medida** + workflow (draft → issued → paid/cancelled) |
-| **Tickets** | DataTable + asignación a agente + estado + notas internas + tracking SLA |
-| **Leads** | DataTable + estados + **conversión 1-click a cliente** |
+| **Dashboard** | KPIs globales, MRR, gráficos de ingresos/tickets (12 meses) |
+| **Clientes** | CRUD + validación CIF/NIF/NIE (algoritmo AEAT) |
+| **Servicios** | CRUD + workflow de estado + SLA tier |
+| **Facturas** | Emisión + PDF a medida + workflow `draft → issued → paid/cancelled` + enlace de pago |
+| **Presupuestos** | Creación → envío → aceptación → factura + **edición de borradores con versionado** |
+| **Contratos** | Creación → envío → firma + **edición de borradores con versionado** |
+| **Tickets** | Asignación, estados, notas internas, SLA |
+| **Proyectos** | Proyectos por cliente con **hitos** y progreso |
+| **Activos digitales** | Subida a MinIO, miniaturas, etiquetas, filtros |
+| **Credenciales** | Almacén de credenciales (VPS, SSH, BBDD, API…) **cifradas AES-256-GCM** con revelación auditada |
+| **Compras** | Proveedores + **facturas recibidas** (IVA soportado) + **suscripciones/licencias** con renovaciones |
+| **Beneficio (P&L)** | Ingresos − gastos, margen, IVA repercutido/soportado, serie mensual (12 meses) |
+| **Encuestas (NPS)** | NPS global, distribución, respuestas |
+| **Monitorización** | Uptime (5 min) + SSL/dominio con alertas |
+| **Backups** | Copias manuales + automáticas + **restaurar con botón** (confirmación escrita + copia previa) |
+| **Leads** | CRUD + **conversión 1-click a cliente** |
 | **Documentos** | Upload a MinIO + visibilidad por cliente |
-| **Usuarios** *(staff_admin)* | Alta staff/cliente + cambio rol + suspensión + reenvío welcome email |
-| **Auditoría** *(staff_admin)* | DataTable inmutable del `audit_log` con filtros y diff JSON expandible |
-| **Contenido** *(staff_admin)* | Listado de posts MDX + estado published/draft + link editar en GitHub |
-| **Ajustes** *(staff_admin)* | 5 pestañas: empresa, bancarios, facturación, email, plantillas |
+| **Usuarios** *(staff_admin)* | Alta staff/cliente, roles, suspensión |
+| **Auditoría** *(staff_admin)* | `audit_log` inmutable con filtros y diff |
+| **Contenido** *(staff_admin)* | Posts MDX |
+| **Ajustes** *(staff_admin)* | Empresa, bancarios, facturación, email, plantillas |
 
-### 💰 Sistema de facturación (BillingProvider)
+### 💰 Facturación (BillingProvider self-built)
 
-Interfaz abstracta con implementación **self-built**:
+- **Numeración correlativa atómica** (row-lock, idempotente bajo concurrencia).
+- **PDF español** (`@react-pdf/renderer`): emisor + cliente + líneas con IVA desglosado + IRPF + IBAN.
+- **Almacenamiento MinIO** con URLs firmadas (TTL 5 min).
+- **Facturas recurrentes** por cron (cuota mensual de servicios activos).
+- **Workflow tipado** con audit log en cada transición.
+- **Cobros Stripe**: enlace de pago por factura + webhook que marca la factura pagada automáticamente.
+- **VeriFactu base**: hash SHA-256 encadenado + QR de 35 mm + endpoint público de verificación.
 
-- **Numeración correlativa atómica**: `UPDATE ... RETURNING (next-1)` con
-  row-lock. Idempotente bajo concurrencia.
-- **Plantilla PDF española** (`@react-pdf/renderer`): emisor + cliente +
-  líneas con IVA desglosado + IRPF + IBAN + footer fixed.
-- **Almacenamiento MinIO** con URLs firmadas TTL 5 min.
-- **Workflow tipado:** `draft → issued → paid` o `→ cancelled`.
-- **Audit log automático** en cada transición de estado.
-- Switch por env var: `BILLING_PROVIDER=noop|self-built|holded|quaderno`.
+### ✍️ Contratos y presupuestos
 
-### 📧 Sistema de emails
+- **Contratos** con firma desde el área cliente (consentimiento + nombre + IP + fecha), PDF firmado en MinIO, estados `draft → sent → signed/declined/expired`.
+- **Presupuestos** con aceptación desde el área cliente; al aceptar se convierte en factura.
+- **Versionado de documentos**: los borradores se pueden editar y cada cambio queda como versión con historial (quién, cuándo y qué cambió).
+- **Firma en lote**: el cliente firma todos sus contratos pendientes de una vez.
 
-- **Resend** como provider (swappable).
-- **React Email** para plantillas (welcome staff/cliente, password reset,
-  lead notification, lead confirmation, ticket reply).
-- **Plantillas custom** sobreescribibles desde `/admin/ajustes` por cada
-  evento del sistema, con fallback al template React por defecto.
+### 📊 Proyectos, NPS y monitorización
 
-### 🔒 Autenticación y seguridad
+- **Proyectos e hitos** por cliente con progreso calculado (completados / total).
+- **NPS**: encuesta 0–10 al cerrar ticket, con NPS, promedio y distribución (detractores/pasivos/promotores).
+- **Monitorización**: comprobación de uptime cada 5 min + SSL/dominio a diario, con alertas deduplicadas.
 
-- **Auth.js v5** con Credentials provider + **Argon2id** (`@node-rs/argon2`).
-- **JWT strategy** con session enrichment (customerIds, role).
-- **Password reset** con token de un solo uso (TTL 24h).
-- **Rate limiting** por IP en login (10/15min), password reset (5/h), contacto (5/h).
-- **2FA preparado** (campos TOTP en schema, activación en F5).
-- **CSP estricta**, HSTS preload, anti-CSRF de Auth.js.
-- **Compound RBAC**: middleware en `proxy.ts` (Next 16) + per-action
-  `requireStaff()` / `requireStaffAdmin()` en cada server action.
+### 🧾 Compras, proveedores y beneficio real
 
-### 🗄️ Persistencia
+- **Proveedores** (nombre, CIF, contacto).
+- **Facturas recibidas** con base + IVA soportado + IRPF + total, categoría, estado y PDF escaneado.
+- **Suscripciones/licencias** recurrentes con próxima renovación y avisos.
+- **Beneficio (P&L)**: cruza ingresos (facturas) y gastos (compras) → beneficio y margen por mes y por categoría.
 
-- **PostgreSQL 16** con extensiones `citext` (emails case-insensitive) y
-  `pgcrypto` (UUIDs).
-- **Drizzle ORM** con migraciones versionadas en `drizzle/migrations/`.
-- **17 tablas:** users, accounts, sessions, customers, customer_users,
-  services, invoices, invoice_lines, tickets, ticket_messages,
-  ticket_attachments, documents, leads, audit_log, settings,
-  password_reset_tokens, verification_tokens.
-- **Audit log inmutable** con `actor_user_id + action + entity + diff JSONB + ip + user_agent`.
+### 🔐 Seguridad
 
-### 📊 Observabilidad
+- **Auth.js v5** con Credentials provider + **Argon2id** y estrategia JWT con session enrichment.
+- **Sin OAuth**: solo email/contraseña (a petición expresa).
+- **RBAC compuesto**: middleware (`proxy.ts`) + `requireStaff()`/`requireStaffAdmin()` por acción.
+- **Rate limiting** en login, password reset y contacto.
+- **Credenciales cifradas** en reposo con **AES-256-GCM** (IV aleatorio por secreto, clave en `APP_ENCRYPTION_KEY`): si roban la BD, no leen los secretos. La revelación queda auditada.
+- **Cabeceras de seguridad** (HSTS, CSP, X-Frame-Options, etc.) y cookies HttpOnly+Secure+SameSite.
+- **Audit log inmutable** de todas las acciones críticas.
 
-- **Plausible self-hosted** para analytics privacy-friendly (sin cookies, sin banner GDPR).
-- **Glitchtip self-hosted** (Sentry-compatible) para error tracking
-  server + cliente.
-- **Audit log** con filtros y diff JSON desde `/admin/auditoria`.
+### 📧 Email y notificaciones
 
-### 🧪 Tests E2E
-
-- **Playwright** con globalSetup que siembra fixtures determinísticas
-  (admin + customer + draft invoice).
-- **5 specs de smoke:** home, contacto, auth, admin-customer, admin-invoice
-  workflow.
-- Workflow CI condicional (solo con label `run-e2e` o `workflow_dispatch`).
+- **Resend** como proveedor (swappable) con **React Email**.
+- Plantillas para: alta de staff, confirmación de lead, aviso de lead, ticket respondido, **factura emitida, presupuesto enviado, contrato para firmar, pago recibido, recordatorio de vencida y aviso de renovación**.
+- Envíos *best-effort*: si el email falla, no bloquea la operación principal.
 
 ---
 
 ## 🛠 Stack tecnológico
 
-### Frontend
-
-| Tech | Versión | Para qué |
-|---|---|---|
-| Next.js | 16 (App Router + Turbopack) | Framework + RSC + Server Actions |
-| React | 19 | UI library |
-| TypeScript | 5+ con `noUncheckedIndexedAccess` | Tipado estricto |
-| Tailwind CSS | v4 | Estilos + design tokens |
-| Radix UI | Primitives | Componentes accesibles (dialog, popover, select, tabs...) |
-| Lucide React | latest | Iconografía |
-| TanStack Table | v8 | DataTables con filtros, sort, bulk select |
-| Recharts | v3 | Gráficos del dashboard admin |
-| React Hook Form | v7 + Zod resolver | Formularios validados |
-| Sonner | v2 | Toast notifications |
-
-### Backend / Data
-
-| Tech | Para qué |
+| Área | Tecnología |
 |---|---|
-| PostgreSQL 16 | BD principal con `citext` + `pgcrypto` |
-| Drizzle ORM | Schema typesafe + migraciones |
-| postgres-js | Driver con connection pool gestionado |
-| Auth.js v5 + Drizzle adapter | Sesiones + JWT |
-| @node-rs/argon2 | Hashing de passwords (Argon2id) |
-| Zod v4 | Validación de inputs en server actions |
-
-### Servicios externos
-
-| Tech | Para qué |
-|---|---|
-| Resend | Email transaccional (swappable a Postal autohospedado) |
-| MinIO (S3-compatible) | Storage de documentos + PDFs facturas |
-| @aws-sdk/client-s3 + presigner | Cliente S3 |
-| @react-pdf/renderer | Generación PDF facturas |
-| @react-email/components | Plantillas email JSX |
-| @content-collections | Compilación MDX para blog |
-| shiki | Syntax highlighting en posts |
-| zxcvbn | Password strength meter |
-| @sentry/nextjs | Error tracking (compatible Glitchtip) |
-
-### Infraestructura
-
-| Tech | Para qué |
-|---|---|
-| Docker (multi-stage) | Build de imagen productiva |
-| Coolify | PaaS self-hosted sobre Hetzner |
-| Hetzner CCX23 | VPS productivo (4 vCPU / 16 GB / 160 GB) |
-| Hetzner Storage Box | Backups pgBackRest off-site |
-| GitHub Actions | CI/CD (lint + typecheck + build + push GHCR) |
-| Playwright | Tests E2E |
+| Framework | **Next.js 16** (App Router) + **React 19** |
+| Lenguaje | **TypeScript** (strict, `noUncheckedIndexedAccess`) |
+| Estilos | **Tailwind CSS v4** + design tokens + **Radix UI** |
+| UI | shadcn/ui, Lucide React, TanStack Table, Recharts |
+| BD | **PostgreSQL 16** (`citext` + `pgcrypto`) |
+| ORM | **Drizzle ORM** con migraciones versionadas |
+| Auth | Auth.js v5 + Argon2id + JWT |
+| Validación | Zod v4 |
+| Storage | **MinIO** (S3-compatible) + `@aws-sdk/client-s3` |
+| PDF | `@react-pdf/renderer` |
+| Email | Resend + `@react-email/components` |
+| Pagos | **Stripe** (checkout + webhook) |
+| Colas | Redis (rate-limit, opcional) |
+| Monitor | Sentry/Glitchtip (opcional) |
+| Tests | Vitest + `tsx --test` (unitarios e integración) |
 
 ---
 
-## 🏗️ Arquitectura
+## ⚙️ Configuración
 
+Copia `.env.example` a `.env` y rellena:
+
+```bash
+cp .env.example .env
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  Cliente (browser)                                              │
-└────────────────────────┬────────────────────────────────────────┘
-                         │ HTTPS
-┌────────────────────────▼────────────────────────────────────────┐
-│  Traefik (Coolify)  ─ SSL Let's Encrypt automático              │
-└────────────────────────┬────────────────────────────────────────┘
-                         │
-┌────────────────────────▼────────────────────────────────────────┐
-│  Next.js 16 app (standalone Docker)                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐          │
-│  │  Marketing   │  │ Área cliente │  │  Backoffice  │          │
-│  │  (público)   │  │ (client_*)   │  │  (staff_*)   │          │
-│  └──────────────┘  └──────────────┘  └──────────────┘          │
-│                                                                 │
-│  Server Actions · Route handlers · Drizzle queries · Auth.js   │
-└──┬─────────────┬─────────────┬──────────────┬──────────────────┘
-   │             │             │              │
-   ▼             ▼             ▼              ▼
-┌──────┐   ┌──────────┐   ┌────────┐   ┌──────────────┐
-│ Pgsql│   │  MinIO   │   │ Redis  │   │   Resend     │
-│  16  │   │  (S3)    │   │ (opc.) │   │  (email)     │
-└──────┘   └──────────┘   └────────┘   └──────────────┘
-   │
-   ▼
-┌──────────────────┐
-│  pgBackRest      │ → Hetzner Storage Box (off-site)
-│  full + WAL      │
-└──────────────────┘
+
+### Variables de entorno
+
+| Variable | Obligatoria | Descripción |
+|---|---|---|
+| `DATABASE_URL` | ✅ | Conexión PostgreSQL, ej. `postgres://wyweb:password@localhost:5432/wyweb` |
+| `AUTH_SECRET` | ✅ | Secreto de Auth.js (≥32 chars). Genera con `openssl rand -base64 48` |
+| `AUTH_URL` | — | URL base para Auth.js |
+| `AUTH_TRUST_HOST` | — | `true` detrás de reverse proxy |
+| `RESEND_API_KEY` | — | Clave de Resend para email transaccional (sin ella, email en noop) |
+| `EMAIL_FROM` | — | Remitente, ej. `Wyweb <noreply@wyweb.net>` |
+| `EMAIL_TO_LEADS` | — | Destinatario de leads del formulario |
+| `S3_ENDPOINT` / `S3_REGION` | ✅* | Endpoint y región del storage S3 (MinIO) |
+| `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | ✅* | Credenciales del bucket |
+| `S3_BUCKET` | ✅* | Nombre del bucket |
+| `S3_PUBLIC_URL` | ✅* | URL pública del storage (debe ser accesible desde el navegador para las URLs firmadas) |
+| `REDIS_URL` | — | Redis para rate-limit (opcional) |
+| `APP_ENCRYPTION_KEY` | ✅* | Clave de cifrado de credenciales: **64 caracteres hex** (32 bytes). Genera con `openssl rand -hex 32` |
+| `CRON_SECRET` | ✅* | Secreto para endpoints de cron |
+| `BILLING_PROVIDER` | — | `noop \| self-built \| holded \| quaderno` (default `self-built`) |
+| `STRIPE_SECRET_KEY` | — | Clave secreta de Stripe (sin ella, cobros en noop) |
+| `STRIPE_WEBHOOK_SECRET` | — | Secreto del webhook de Stripe |
+| `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | — | Error tracking (opcional) |
+| `NEXT_PUBLIC_APP_URL` | ✅ | URL pública de la app |
+| `NEXT_PUBLIC_BRAND` | — | Marca (default `wyweb`) |
+| `GITHUB_REPO_URL` / `GITHUB_DEFAULT_BRANCH` | — | Para enlaces "Editar en GitHub" |
+
+\* Obligatorias para la funcionalidad asociada (facturación con PDF, cifrado, cron).
+
+### Generar secretos
+
+```bash
+# AUTH_SECRET (base64)
+openssl rand -base64 48
+
+# APP_ENCRYPTION_KEY (64 caracteres hex — 32 bytes)
+openssl rand -hex 32
+
+# CRON_SECRET
+openssl rand -base64 32
 ```
+
+### Servicios necesarios
+
+1. **PostgreSQL 16** con extensiones `citext` y `pgcrypto`.
+2. **MinIO** (S3-compatible) con un bucket para documentos y PDFs. El endpoint público (`S3_PUBLIC_URL`) debe apuntar al subdominio público (no `localhost`), o las URLs firmadas no funcionan en el navegador.
+3. **Resend** (opcional): API key + dominio remitente verificado (SPF/DKIM).
+4. **Stripe** (opcional): cuenta + clave secreta + webhook `checkout.session.completed` apuntando a `/api/webhooks/stripe`.
+
+---
+
+## 🚢 Despliegue
+
+Despliegue de referencia (VPS Ubuntu 24.04 con Caddy):
+
+1. **PostgreSQL**: base `wyweb` + rol `wyweb`.
+2. **MinIO**: servicio systemd `minio` expuesto vía subdominio público.
+3. **App**: servicio systemd `wyweb` (puerto 3009) con `EnvironmentFile=/home/hermes/wyweb/.env`.
+4. **Caddy**: reverse proxy `wyweb.floxio.org` → `localhost:3009` (HTTPS automático).
+5. **Build**: `pnpm build` (usa **Webpack**, no Turbopack, por un fallo con Google Fonts) y reinicio del servicio.
+
+```bash
+pnpm install
+pnpm db:generate && pnpm db:migrate
+pnpm build
+sudo systemctl restart wyweb
+```
+
+### Cron jobs (crontab del VPS)
+
+| Horario | Tarea |
+|---|---|
+| `0 3 * * *` | Backup automático (pg_dump + tar MinIO, retención 14 días) |
+| `5 4 * * *` | Generación de facturas recurrentes (con `CRON_SECRET`) |
+| `*/5 * * * *` | Comprobación de uptime |
+| `15 4 * * *` | Comprobación de SSL/dominio |
 
 ---
 
@@ -231,110 +252,51 @@ Interfaz abstracta con implementación **self-built**:
 
 ### Prerrequisitos
 
-- **Node.js** 20+ (LTS)
-- **pnpm** 10.33.0+ (pin en `packageManager`)
-- **PostgreSQL 16** (local o remoto) con extensiones `citext` y `pgcrypto`
-- *(Opcional)* **Docker Desktop** para levantar servicios con compose
+- **Node.js 20+** y **pnpm 10.33** (`packageManager` pin).
+- **PostgreSQL 16** con `citext` y `pgcrypto`.
 
-### 1. Clonar e instalar
+### Pasos
 
 ```bash
-git clone https://github.com/PabloFuentess97/wyweb.git
-cd wyweb
+git clone https://github.com/PabloFuentess97/wywebsassv2.git
+cd wywebsassv2
 pnpm install
+cp .env.example .env          # rellena DATABASE_URL y AUTH_SECRET
+pnpm db:generate && pnpm db:migrate
+pnpm dev                       # http://localhost:3000
 ```
 
-### 2. Variables de entorno
-
-Copia el ejemplo y genera secrets:
+### Sembrar cuentas
 
 ```bash
-cp .env.example .env
+pnpm tsx scripts/make-staff.ts   # crea admin@wyweb.net (staff_admin)
+pnpm tsx scripts/make-client.ts  # crea cliente@wyweb.net (client_admin)
 ```
 
-Genera los `*_SECRET` mínimos:
+### Scripts
 
 ```bash
-# AUTH_SECRET (48 bytes base64)
-openssl rand -base64 48
-
-# APP_ENCRYPTION_KEY (32 bytes base64)
-openssl rand -base64 32
-
-# CRON_SECRET (32 bytes base64)
-openssl rand -base64 32
+pnpm dev          # dev server
+pnpm build        # build producción (Webpack)
+pnpm typecheck    # tsc --noEmit
+pnpm lint         # ESLint
+pnpm db:generate  # genera migración
+pnpm db:migrate   # aplica migraciones
+pnpm test         # tests (Vitest / tsx --test)
 ```
-
-### 3. Servicios de soporte (opcional con Docker)
-
-Si no tienes Postgres + Redis + MinIO locales:
-
-```bash
-pnpm docker:services  # arranca db + redis + minio + bucket init
-```
-
-### 4. Migraciones de BD
-
-```bash
-pnpm db:migrate
-```
-
-### 5. Sembrar admin + cliente demo
-
-```bash
-pnpm create-staff
-# Te pide email/nombre/rol/pwd. Usa `staff_admin` para el primero.
-
-pnpm tsx scripts/seed-demo-customer.ts
-# Crea Cerámicas Granadinas SL con servicios, factura draft y ticket.
-```
-
-### 6. Arrancar dev server
-
-```bash
-pnpm dev
-```
-
-Abre **http://localhost:3000** · login con el admin que creaste arriba.
 
 ---
 
-## 📜 Scripts disponibles
+## 👥 Roles y permisos (RBAC)
 
-```bash
-# Desarrollo
-pnpm dev              # Next.js dev con Turbopack
-pnpm build            # Build de producción (standalone)
-pnpm start            # Sirve la build de producción
+| Rol | Acceso |
+|---|---|
+| `staff_admin` | Backoffice completo + usuarios, auditoría, ajustes, backups, contenido |
+| `staff_agent` | Backoffice operativo (clientes, facturas, tickets, proyectos, etc.) |
+| `client_admin` | Área cliente de su organización |
+| `client_user` | Área cliente (solo lectura en gestión de usuarios) |
 
-# Calidad
-pnpm typecheck        # tsc --noEmit
-pnpm lint             # ESLint (flat config v9)
-pnpm format           # Prettier
-
-# Base de datos
-pnpm db:generate      # Genera migración desde schema
-pnpm db:migrate       # Aplica migraciones pendientes
-pnpm db:push          # Sincroniza schema (dev only)
-pnpm db:studio        # Drizzle Studio (GUI BD)
-
-# Seeds
-pnpm create-staff     # Crea usuario staff interactivo
-
-# Tests E2E
-pnpm test:e2e         # Corre Playwright
-pnpm test:e2e:ui      # Modo interactivo
-pnpm test:e2e:install # Instala browsers
-
-# Docker
-pnpm docker:services       # Solo servicios (db/redis/minio) — app local con `pnpm dev`
-pnpm docker:up             # Stack completo, replica producción
-pnpm docker:down           # Para todo
-pnpm docker:logs           # Tail logs app
-
-# Producción
-pnpm smoke:prod       # Smoke test contra https://wyweb.net
-```
+Reforzado en dos capas: middleware de rutas (`src/proxy.ts`) + `requireStaff()` / `requireStaffAdmin()` en cada server action. Toda acción crítica escribe en `audit_log`.
 
 ---
 
@@ -342,103 +304,33 @@ pnpm smoke:prod       # Smoke test contra https://wyweb.net
 
 ```
 wyweb/
-├── .github/workflows/         # CI/CD (ci.yml, deploy.yml, e2e.yml)
-├── docker/
-│   ├── Dockerfile             # Multi-stage Node 20-alpine
-│   ├── entrypoint.sh          # Aplica migraciones al arrancar
-│   └── postgres-init/         # Extensiones citext + pgcrypto
-├── docker-compose.yml         # Dev local (db + redis + minio)
-├── docker-compose.production.yml    # Stack productivo all-in-one
-├── docker-compose.observability.yml # Plausible + Glitchtip
-├── drizzle/migrations/        # Migraciones SQL versionadas
-├── content/blog/              # Posts MDX
-├── docs/                      # deploy, backups, observability, runbook, go-live
-├── e2e/                       # Playwright specs
-├── public/                    # Assets estáticos
-├── scripts/
-│   ├── db-migrate.ts/.mjs     # Migrador (.mjs para runtime Docker)
-│   ├── create-staff.ts        # Alta admin interactivo
-│   ├── seed-demo-customer.ts  # Demo cliente con servicios/facturas/ticket
-│   └── smoke-prod.mjs         # Verificación post-deploy
-└── src/
-    ├── app/
-    │   ├── (marketing)/        # Web pública
-    │   ├── (auth)/             # Login, recuperar, restablecer
-    │   ├── (cliente)/          # Área cliente
-    │   ├── (admin)/            # Backoffice
-    │   ├── api/                # Route handlers (auth, contacto, cron, descargas)
-    │   ├── layout.tsx          # Root layout + metadata + theme
-    │   ├── manifest.ts         # PWA
-    │   ├── robots.ts           # SEO
-    │   └── sitemap.xml         # SEO dinámico
-    ├── components/
-    │   ├── ui/                 # Primitives (Button, Dialog, DataTable...)
-    │   ├── layout/             # Header, sidebar, theme toggle...
-    │   ├── marketing/          # Service pages, contact form...
-    │   ├── cliente/            # Cards y widgets área cliente
-    │   ├── admin/              # DataTable, filtros, charts
-    │   ├── providers/          # ThemeProvider custom (sin next-themes)
-    │   ├── analytics/          # Plausible script
-    │   └── icons/              # Iconos custom + SVGs servicios
-    ├── lib/
-    │   ├── db/
-    │   │   ├── schema.ts        # 17 tablas Drizzle
-    │   │   ├── index.ts         # Cliente postgres-js + monkeypatch Date
-    │   │   └── queries/         # Una query module por entidad
-    │   ├── auth/                # Auth.js config edge + node
-    │   ├── billing/             # BillingProvider + self-built + PDF template
-    │   ├── email/               # Resend client + plantillas React Email
-    │   ├── storage/             # S3 client + presigned URLs
-    │   ├── validation/          # Schemas Zod
-    │   ├── data/services.ts     # Definición de los 6 servicios públicos
-    │   ├── ui-variants.ts       # CVA tokens + status labels
-    │   ├── blog.ts              # Helpers content-collections
-    │   ├── env.ts               # @t3-oss/env-nextjs (typed env)
-    │   └── github.ts            # URLs para "Editar en GitHub"
-    ├── instrumentation.ts       # Sentry server hook
-    ├── instrumentation-client.ts # Sentry client init
-    └── proxy.ts                 # Middleware Next 16 (RBAC routes)
+├── content/blog/                 # Posts MDX
+├── docs/                         # Documentación por feature
+├── drizzle/migrations/           # Migraciones SQL versionadas
+├── e2e/                          # Tests Playwright (smoke)
+├── scripts/                      # Seeds, backups, restore, make-staff/client
+├── src/
+│   ├── app/
+│   │   ├── (marketing)/          # Web pública
+│   │   ├── (auth)/               # Login, recuperar, restablecer
+│   │   ├── (cliente)/area-cliente/   # Panel de cliente
+│   │   ├── (admin)/admin/        # Backoffice
+│   │   └── api/                  # Auth, contacto, cron, facturas, webhooks
+│   ├── components/
+│   │   ├── ui/                   # Primitives + form-parts (patrón de formularios)
+│   │   ├── admin/ · cliente/ · layout/ · marketing/
+│   │   ├── contracts/ · quotes/ · projects/ · assets/ · credentials/
+│   ├── lib/
+│   │   ├── db/                   # schema.ts (Drizzle) + queries
+│   │   ├── auth/                 # Auth.js
+│   │   ├── billing/              # BillingProvider + self-built + VeriFactu + Stripe
+│   │   ├── contracts/ · quotes/ · projects/ · purchases/ · assets/ · credentials/ · surveys/ · monitoring/ · finance/
+│   │   ├── email/                # Resend + plantillas
+│   │   ├── storage/              # S3 + presigned URLs
+│   │   ├── env.ts                # Env tipado (@t3-oss/env-nextjs)
+│   └── proxy.ts                  # Middleware RBAC
+└── tests/                        # Tests unitarios e integración
 ```
-
----
-
-## 👥 Roles y permisos (RBAC)
-
-| Rol | Acceso | Capacidades |
-|---|---|---|
-| `staff_admin` | Backoffice completo | Todo + gestión usuarios, auditoría, ajustes, contenido |
-| `staff_agent` | Backoffice operativo | Clientes, servicios, facturas, tickets, leads, documentos |
-| `client_admin` | Área cliente de su organización | Ver/responder tickets, descargar facturas/docs, perfil |
-| `client_user` | Área cliente (read-mostly) | Igual que admin pero no puede invitar otros usuarios |
-
-Reglas enforced en dos capas:
-
-1. **Middleware (`src/proxy.ts`)** redirige rutas `/admin/*` o
-   `/area-cliente/*` según rol.
-2. **Server actions** llaman `requireStaff()` o `requireStaffAdmin()` antes
-   de cualquier operación, evitando bypass.
-
-Todas las acciones críticas (alta/baja/cambio rol/emisión factura…) emiten
-una fila en `audit_log` con `actor_user_id + action + diff + ip + user_agent`.
-
----
-
-## 🚢 Despliegue
-
-Documentado paso-a-paso en [`docs/deploy.md`](./docs/deploy.md):
-
-1. **Provisioning VPS** Hetzner CCX23 con hardening básico (UFW + fail2ban + SSH key-only).
-2. **DNS** apuntando subdominios a la IP.
-3. **Coolify** instalado y configurado.
-4. **Servicios** Postgres 16 + Redis 7 + MinIO (con bucket auto-init).
-5. **App** desde Dockerfile vía Coolify, build push a GHCR.
-6. **CI/CD** con GitHub Actions:
-   - `ci.yml`: lint + typecheck + build en cada PR.
-   - `deploy.yml`: build + push imagen + webhook Coolify en push a `main`.
-   - `e2e.yml`: Playwright contra Postgres ephemeral (label `run-e2e`).
-7. **Webhook** GitHub → Coolify para deploy automático.
-
-**Coste estimado infraestructura:** ~35 €/mes (Hetzner CCX23 + Storage Box).
 
 ---
 
@@ -446,50 +338,17 @@ Documentado paso-a-paso en [`docs/deploy.md`](./docs/deploy.md):
 
 | Documento | Contenido |
 |---|---|
-| [`docs/deploy.md`](./docs/deploy.md) | Provisioning VPS + Coolify + DNS + CI/CD |
-| [`docs/backups.md`](./docs/backups.md) | pgBackRest a Hetzner Storage Box + MinIO mirror + DR drill |
-| [`docs/observability.md`](./docs/observability.md) | Plausible + Glitchtip setup |
-| [`docs/runbook.md`](./docs/runbook.md) | Incidentes Sev-0/1/2 + comandos útiles |
-| [`docs/go-live-checklist.md`](./docs/go-live-checklist.md) | Checklist T-7d / T-1d / T-0 / T+1d / T+7d / T+30d |
-
----
-
-## 📈 Estado del proyecto
-
-| Fase | Descripción | Estado |
-|---|---|---|
-| F1 | Marketing público | ✅ Live |
-| F2 | Área cliente + Auth | ✅ Live |
-| F3 | Backoffice + datos | ✅ Live |
-| F4 | Facturación + PDF + workflow | ✅ Live |
-| F5 | Deploy + observabilidad + hardening | ✅ Live |
-
-**Decisiones técnicas pendientes** (cuando se necesiten):
-
-- Activación 2FA TOTP (estructura ya preparada en schema).
-- Export AEAT SII (solo si la facturación supera 6 M€/año).
-- pgBackRest en producción real (documentado en `docs/backups.md`).
-- Sentry SaaS si Glitchtip se queda corto (plug & play vía env vars).
-
----
-
-## 🤝 Cómo contribuir
-
-Esta es la plataforma interna de Wyweb. Si encuentras un bug o tienes una
-idea, abre un issue.
-
-```bash
-# Ramas
-git checkout -b feature/loquesea
-pnpm typecheck && pnpm lint && pnpm build
-git commit -m "feat: descripción concisa"
-git push -u origin feature/loquesea
-# Abre PR contra main — CI corre lint + typecheck + build
-```
-
-Antes de mergear, **el CI debe pasar verde** (lint + typecheck + build).
-Si tocas algo crítico (auth, billing, BD), ejecuta los tests E2E
-localmente con `pnpm test:e2e` y añade la label `run-e2e` al PR.
+| `docs/contratos.md` | Contratos firmables |
+| `docs/presupuestos.md` | Presupuestos → factura |
+| `docs/versionado-documentos.md` | Historial de versiones de contratos/presupuestos |
+| `docs/activos-firma-lote.md` | Activos digitales (DAM) + firma en lote |
+| `docs/verifactu.md` | VeriFactu base (plazos y pendiente) |
+| `docs/recurring-invoices.md` | Facturas recurrentes |
+| `docs/compras.md` | Compras y proveedores |
+| `docs/beneficio-restore.md` | P&L + restore de backups |
+| `docs/credenciales.md` | Credenciales cifradas |
+| `docs/monitorizacion.md` | Monitorización uptime/SSL |
+| `docs/cobros.md` | Email (Resend) + cobros (Stripe) |
 
 ---
 
@@ -501,6 +360,6 @@ Propietario · Wyweb · Todos los derechos reservados.
 
 <div align="center">
 
-**Made with care in 🇪🇸 by [Wyweb](https://wyweb.net)**
+**Made with care in 🇪🇸 by [Wyweb](https://wyweb.floxio.org)**
 
 </div>

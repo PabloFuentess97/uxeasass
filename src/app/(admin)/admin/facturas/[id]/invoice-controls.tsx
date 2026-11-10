@@ -5,6 +5,7 @@ import {
   AlertCircle,
   Ban,
   CheckCircle2,
+  FileDown,
   Loader2,
   Send,
   XCircle,
@@ -23,6 +24,7 @@ import {
   cancelInvoiceAction,
   issueInvoiceAction,
   markInvoicePaidAction,
+  regenerateInvoicePdfAction,
   type ActionState,
 } from '../actions';
 
@@ -56,6 +58,13 @@ export function InvoiceControls({ invoiceId, status, hasPdf }: Props) {
     if (!confirm('¿Marcar como pagada? Se registrará la fecha de pago en el momento actual.')) return;
     startTransition(async () => {
       const result = await markInvoicePaidAction(invoiceId);
+      setFeedback(result);
+    });
+  }
+
+  function runRegeneratePdf() {
+    startTransition(async () => {
+      const result = await regenerateInvoicePdfAction(invoiceId);
       setFeedback(result);
     });
   }
@@ -125,13 +134,25 @@ export function InvoiceControls({ invoiceId, status, hasPdf }: Props) {
         </div>
 
         {canRegeneratePdf && !hasPdf && (
-          <aside className="flex items-start gap-2 rounded-[var(--radius-3)] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-subtle)] p-3 text-xs text-[var(--color-fg-muted)]">
-            <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" strokeWidth={1.5} />
-            <p className="leading-relaxed">
-              Esta factura está emitida pero no tiene PDF (probablemente la subida a MinIO falló).
-              La regeneración del PDF llegará en una iteración siguiente; por ahora puedes ver los
-              datos y totales en este detalle.
-            </p>
+          <aside className="flex flex-wrap items-center gap-3 rounded-[var(--radius-3)] border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-subtle)] p-3">
+            <div className="flex items-start gap-2 text-xs text-[var(--color-fg-muted)]">
+              <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" strokeWidth={1.5} />
+              <p className="leading-relaxed">
+                Esta factura está emitida pero no tiene PDF (probablemente la subida a MinIO falló
+                cuando se emitió).
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={runRegeneratePdf}
+              disabled={pending}
+              loading={pending}
+            >
+              {!pending && <FileDown className="h-4 w-4" strokeWidth={1.5} />}
+              {pending ? 'Generando…' : 'Regenerar PDF'}
+            </Button>
           </aside>
         )}
       </div>

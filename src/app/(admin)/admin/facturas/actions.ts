@@ -60,7 +60,7 @@ export async function issueInvoiceAction(
   if (authErr) return { status: 'error', message: authErr };
 
   try {
-    const provider = createBillingProvider();
+    const provider = await createBillingProvider();
     const result = await provider.issue(invoiceId, session.user.id);
     revalidateInvoice(invoiceId);
     const pdfNote = result.pdfStorageKey
@@ -82,7 +82,7 @@ export async function markInvoicePaidAction(
   if (authErr) return { status: 'error', message: authErr };
 
   try {
-    const provider = createBillingProvider();
+    const provider = await createBillingProvider();
     await provider.markPaid(invoiceId, session.user.id);
     revalidateInvoice(invoiceId);
     return { status: 'success', message: 'Factura marcada como pagada.' };
@@ -159,7 +159,7 @@ export async function createDraftInvoiceAction(
   const data = parsed.data;
   let createdId: string;
   try {
-    const provider = createBillingProvider();
+    const provider = await createBillingProvider();
     const draft = await provider.createDraft(
       {
         customerId: data.customerId,
@@ -200,10 +200,29 @@ export async function cancelInvoiceAction(
   }
 
   try {
-    const provider = createBillingProvider();
+    const provider = await createBillingProvider();
     await provider.cancel(invoiceId, session.user.id, trimmed);
     revalidateInvoice(invoiceId);
     return { status: 'success', message: 'Factura cancelada.' };
+  } catch (e) {
+    return mapBillingError(e);
+  }
+}
+
+export async function regenerateInvoicePdfAction(
+  invoiceId: string,
+): Promise<ActionState> {
+  const { error: authErr, session } = await requireStaff();
+  if (authErr) return { status: 'error', message: authErr };
+
+  try {
+    const provider = await createBillingProvider();
+    const result = await provider.regeneratePdf(invoiceId, session.user.id);
+    revalidateInvoice(invoiceId);
+    return {
+      status: 'success',
+      message: `PDF regenerado y subido (${result.number}).`,
+    };
   } catch (e) {
     return mapBillingError(e);
   }

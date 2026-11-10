@@ -1,3 +1,4 @@
+import { env } from '@/lib/env';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Building2, FileText, Landmark, Mail, MessageSquare } from 'lucide-react';
@@ -7,6 +8,7 @@ import { getSettings } from '@/lib/db/queries/settings';
 import { BankingForm } from './banking-form';
 import { CompanyForm } from './company-form';
 import { EmailForm } from './email-form';
+import { RecurringBillingForm } from './recurring-billing-form';
 import { InvoicingForm } from './invoicing-form';
 import { TemplatesForm } from './templates-form';
 
@@ -50,6 +52,11 @@ export default async function AjustesPage({
         </p>
       </header>
 
+      <p className="text-sm text-[var(--color-fg-muted)] mb-4">
+        Resend: {env.RESEND_API_KEY ? 'configurado · envío activo' : 'sin configurar · noop'}.
+        {' '}Stripe: {env.STRIPE_SECRET_KEY ? 'configurado · Checkout activo' : 'sin configurar · noop'}.
+        {' '}Webhook: {env.STRIPE_WEBHOOK_SECRET ? 'configurado' : 'sin configurar'}.
+      </p>
       <Tabs defaultValue={tab} className="flex flex-col gap-6">
         <TabsList className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
           <TabsTrigger value="empresa" className="gap-1.5">
@@ -104,7 +111,8 @@ export default async function AjustesPage({
           />
         </TabsContent>
 
-        <TabsContent value="facturacion">
+        <TabsContent value="facturacion" className="space-y-6">
+          <RecurringBillingForm enabled={s.recurringBillingEnabled} autoIssue={s.recurringBillingAutoIssue} />
           <InvoicingForm
             defaults={{
               invoicePrefix: s.invoicePrefix,
@@ -114,6 +122,8 @@ export default async function AjustesPage({
               invoiceFooter: s.invoiceFooter,
               invoiceDefaultVatRate: s.invoiceDefaultVatRate,
               invoiceDefaultPaymentTermsDays: s.invoiceDefaultPaymentTermsDays,
+              verifactuEnabled: s.verifactuEnabled,
+              verifactuMode: s.verifactuMode,
             }}
           />
         </TabsContent>

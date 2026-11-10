@@ -61,48 +61,60 @@ export interface BillingProvider {
   /** Crea factura en estado draft con líneas y totales calculados. No emite. */
   createDraft(
     params: CreateDraftParams,
-    actorUserId: string,
+    actorUserId: string | null,
   ): Promise<ProviderInvoice>;
 
   /** Emite factura: asigna número, fecha, genera PDF, sube a MinIO. */
-  issue(invoiceId: string, actorUserId: string): Promise<ProviderInvoice>;
+  issue(invoiceId: string, actorUserId: string | null): Promise<ProviderInvoice>;
 
   /** Marca como pagada (issued/overdue → paid). */
   markPaid(
     invoiceId: string,
-    actorUserId: string,
+    actorUserId: string | null,
     paidAt?: Date,
   ): Promise<ProviderInvoice>;
 
   /** Cancela factura. Bloqueada si ya está paid. */
   cancel(
     invoiceId: string,
-    actorUserId: string,
+    actorUserId: string | null,
     reason: string,
   ): Promise<ProviderInvoice>;
 
   /** Devuelve URL firmada del PDF (TTL corto). */
   getPdfUrl(invoiceId: string): Promise<string>;
 
+  /** Regenera y re-sube a MinIO el PDF de una factura ya emitida. */
+  regeneratePdf(
+    invoiceId: string,
+    actorUserId: string | null,
+  ): Promise<ProviderInvoice>;
+
   /** Para integraciones externas: sincroniza facturas. Opcional. */
   sync?(): Promise<{ imported: number }>;
 }
 
-let cached: BillingProvider | null = null;
+let cached: Promise<BillingProvider> | null = null;
 
-export function createBillingProvider(): BillingProvider {
-  if (cached) return cached;
-  const kind = env.BILLING_PROVIDER;
-  // Imports dinámicos para no arrastrar @react-pdf/renderer cuando estamos en noop
-  if (kind === 'self-built') {
-    // require síncrono para evitar hacer la factory async
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const mod = require('./self-built') as typeof import('./self-built');
-    cached = mod.createSelfBuiltProvider();
-  } else {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const mod = require('./noop') as typeof import('./noop');
-    cached = mod.createNoopProvider();
+export async function createBillingProvider(
+  transaction?: Parameters<Parameters<typeof import('@/lib/db').db.transaction>[0]>[0],
+): Promise<BillingProvider> {
+  if (transaction && env.BILLING_PROVIDER === 'self-built') {
+    const mod = await import('./self-built');
+    return mod.createSelfBuiltProvider(transaction);
+  }
+  if (!cached) {
+    cached = (async () => {
+      const kind = env.BILLING_PROVIDER;
+      // Imports dinámicos para no arrastrar @react-pdf/renderer cuando estamos en noop
+      // (y porque require() no puede leer exports de módulos async de Turbopack)
+      if (kind === 'self-built') {
+        const mod = await import('./self-built');
+        return mod.createSelfBuiltProvider();
+      }
+      const mod = await import('./noop');
+      return mod.createNoopProvider();
+    })();
   }
   return cached;
 }

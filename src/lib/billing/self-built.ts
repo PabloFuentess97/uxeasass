@@ -1,6 +1,10 @@
+import { notifyInvoice } from '@/lib/email/billing';
+import { bestEffort } from '@/lib/email/best-effort';
+import { createPaymentLink } from './stripe';
 import 'server-only';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
-import { eq } from 'drizzle-orm';
+import QRCode from 'qrcode';
+import { and, desc, eq, isNotNull, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import {
   auditLog,
@@ -13,6 +17,7 @@ import { allocateNextInvoiceNumber, getSettings } from '@/lib/db/queries/setting
 import { getS3Client } from '@/lib/storage/s3';
 import { getPresignedGetUrl } from '@/lib/storage/presigned';
 import { renderInvoicePdf } from './pdf-template';
+import { computeInvoiceHash, buildVerifactuQr } from './verifactu';
 import {
   BillingInvalidStateError,
   BillingNotFoundError,
@@ -100,6 +105,8 @@ async function renderAndStorePdf(
       vatCents: invoices.vatCents,
       irpfCents: invoices.irpfCents,
       totalCents: invoices.totalCents,
+      verifactuHash: invoices.verifactuHash,
+      verifactuQr: invoices.verifactuQr,
       customerLegalName: customers.legalName,
       customerTradeName: customers.tradeName,
       customerCif: customers.cif,
@@ -131,6 +138,11 @@ async function renderAndStorePdf(
   const stg = await getSettings();
 
   const buffer = await renderInvoicePdf({
+    verifactu: stg.verifactuEnabled && row.verifactuHash && row.verifactuQr ? {
+      hash: row.verifactuHash,
+      mode: stg.verifactuMode,
+      qrDataUrl: await QRCode.toDataURL(row.verifactuQr, { margin: 4, width: 420, errorCorrectionLevel: 'M' }),
+    } : undefined,
     company: {
       legalName: stg.companyLegalName,
       cif: stg.companyCif,
@@ -194,14 +206,18 @@ async function renderAndStorePdf(
   return { storageKey: key };
 }
 
-export function createSelfBuiltProvider(): BillingProvider {
+type BillingTransaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+// createDraft puede participar en la transacción de un presupuesto para crear y vincular
+// la factura de forma atómica, sin abrir otra conexión del pool.
+export function createSelfBuiltProvider(transaction?: BillingTransaction): BillingProvider {
   return {
     kind: 'self-built',
     supportsIssuance: true,
 
     async createDraft(
       params: CreateDraftParams,
-      actorUserId: string,
+      actorUserId: string | null,
     ): Promise<ProviderInvoice> {
       if (params.lines.length === 0) {
         throw new BillingInvalidStateError('La factura debe tener al menos una línea.');
@@ -215,7 +231,7 @@ export function createSelfBuiltProvider(): BillingProvider {
         })),
       );
 
-      return await db.transaction(async (tx) => {
+      const create = async (tx: BillingTransaction) => {
         // Verificar customer
         const [customer] = await tx
           .select({ id: customers.id })
@@ -272,18 +288,24 @@ export function createSelfBuiltProvider(): BillingProvider {
         });
 
         return toProviderInvoice(created);
-      });
+      };
+      return transaction ? create(transaction) : db.transaction(create);
     },
 
-    async issue(invoiceId: string, actorUserId: string): Promise<ProviderInvoice> {
+    async issue(invoiceId: string, actorUserId: string | null): Promise<ProviderInvoice> {
       // Fase 1: dentro de transacción → leer + reservar número + actualizar estado
-      const issuedAt = new Date();
+      await getSettings(); // Garantiza la fila singleton antes de bloquearla.
 
       const issued = await db.transaction(async (tx) => {
+        // Todas las emisiones toman este bloqueo primero: contador y cadena global atómicos.
+        const [stg] = await tx.select().from(settings).where(eq(settings.id, 1)).for('update');
+        if (!stg) throw new Error('settings row missing');
+        const issuedAt = new Date();
         const [inv] = await tx
           .select()
           .from(invoices)
           .where(eq(invoices.id, invoiceId))
+          .for('update')
           .limit(1);
         if (!inv) throw new BillingNotFoundError(invoiceId);
         if (inv.status !== 'draft') {
@@ -294,13 +316,25 @@ export function createSelfBuiltProvider(): BillingProvider {
 
         const allocation = await allocateNextInvoiceNumber(tx);
 
-        // Fecha de vencimiento desde settings
-        const [stg] = await tx
-          .select({ paymentTerms: settings.invoiceDefaultPaymentTermsDays })
-          .from(settings)
-          .where(eq(settings.id, 1))
-          .limit(1);
-        const paymentTerms = stg?.paymentTerms ?? 30;
+        const paymentTerms = stg.invoiceDefaultPaymentTermsDays;
+        let verifactuHash: string | null = null;
+        let verifactuPrevHash: string | null = null;
+        let verifactuQr: string | null = null;
+        if (stg.verifactuEnabled) {
+          if (!stg.companyCif.trim()) throw new BillingInvalidStateError('Configura el NIF del emisor antes de activar VERI*FACTU.');
+          // La fecha tiene precisión de día. Buscar la punta evita ambigüedades entre
+          // emisiones del mismo día y conserva los registros pagados/anulados.
+          const [previous] = await tx.select({ hash: invoices.verifactuHash }).from(invoices)
+            .where(and(isNotNull(invoices.verifactuHash), sql`not exists (
+              select 1 from invoices child where child.verifactu_prev_hash = ${invoices.verifactuHash}
+            )`))
+            .orderBy(desc(invoices.issuedAt), desc(invoices.createdAt), desc(invoices.id)).limit(1);
+          verifactuPrevHash = previous?.hash ?? null;
+          const record = { companyCif: stg.companyCif, series: allocation.series,
+            number: allocation.formatted, issuedAt: issuedAt.toISOString().slice(0, 10), totalCents: inv.totalCents };
+          verifactuHash = computeInvoiceHash(record, verifactuPrevHash);
+          verifactuQr = buildVerifactuQr(record, verifactuHash);
+        }
         const dueAt = new Date(issuedAt);
         dueAt.setDate(dueAt.getDate() + paymentTerms);
 
@@ -310,6 +344,9 @@ export function createSelfBuiltProvider(): BillingProvider {
             number: allocation.formatted,
             series: allocation.series,
             status: 'issued',
+            verifactuHash,
+            verifactuPrevHash,
+            verifactuQr,
             issuedAt: issuedAt.toISOString().slice(0, 10),
             dueAt: dueAt.toISOString().slice(0, 10),
             updatedAt: new Date(),
@@ -351,61 +388,30 @@ export function createSelfBuiltProvider(): BillingProvider {
             .from(invoices)
             .where(eq(invoices.id, issued.id))
             .limit(1);
-          if (refreshed) return toProviderInvoice(refreshed);
+          if (refreshed) Object.assign(issued, refreshed);
         }
       } catch (e) {
         console.error('[self-built.issue] PDF generation failed (invoice still issued):', e);
         // La factura ya está emitida en BD; el PDF se puede regenerar después
       }
 
+      await bestEffort('billing:checkout', async () => {
+        const [customer] = await db.select({ email: customers.emailBilling }).from(customers)
+          .where(eq(customers.id, issued.customerId));
+        if (!customer) return;
+        await createPaymentLink({ ...issued, customerEmail: customer.email });
+      });
+      await notifyInvoice(issued.id, 'issued');
       return toProviderInvoice(issued);
     },
 
-    async markPaid(
-      invoiceId: string,
-      actorUserId: string,
-      paidAt?: Date,
-    ): Promise<ProviderInvoice> {
-      return await db.transaction(async (tx) => {
-        const [inv] = await tx
-          .select()
-          .from(invoices)
-          .where(eq(invoices.id, invoiceId))
-          .limit(1);
-        if (!inv) throw new BillingNotFoundError(invoiceId);
-        if (inv.status !== 'issued' && inv.status !== 'overdue') {
-          throw new BillingInvalidStateError(
-            `Solo se pueden marcar como pagadas facturas emitidas o vencidas (estado actual: ${inv.status}).`,
-          );
-        }
-
-        const when = paidAt ?? new Date();
-        const [updated] = await tx
-          .update(invoices)
-          .set({ status: 'paid', paidAt: when, updatedAt: new Date() })
-          .where(eq(invoices.id, invoiceId))
-          .returning();
-        if (!updated) throw new Error('Update invoice failed');
-
-        await tx.insert(auditLog).values({
-          actorUserId,
-          action: 'invoice.paid',
-          entityType: 'invoice',
-          entityId: invoiceId,
-          diff: {
-            previousStatus: inv.status,
-            paidAt: when.toISOString(),
-            totalCents: inv.totalCents,
-          },
-        });
-
-        return toProviderInvoice(updated);
-      });
+    async markPaid(invoiceId, actorUserId, paidAt) {
+      return toProviderInvoice(await markInvoicePaid(invoiceId, actorUserId, paidAt));
     },
 
     async cancel(
       invoiceId: string,
-      actorUserId: string,
+      actorUserId: string | null,
       reason: string,
     ): Promise<ProviderInvoice> {
       return await db.transaction(async (tx) => {
@@ -462,5 +468,80 @@ export function createSelfBuiltProvider(): BillingProvider {
       });
     },
 
+    async regeneratePdf(
+      invoiceId: string,
+      actorUserId: string | null,
+    ): Promise<ProviderInvoice> {
+      const [inv] = await db
+        .select()
+        .from(invoices)
+        .where(eq(invoices.id, invoiceId))
+        .limit(1);
+      if (!inv) throw new BillingNotFoundError(invoiceId);
+      if (
+        inv.status !== 'issued' &&
+        inv.status !== 'overdue' &&
+        inv.status !== 'paid'
+      ) {
+        throw new BillingInvalidStateError(
+          'Solo se puede regenerar el PDF de facturas emitidas, vencidas o pagadas.',
+        );
+      }
+
+      const { storageKey } = await renderAndStorePdf(inv.id, inv.number);
+      if (!storageKey) {
+        throw new BillingInvalidStateError(
+          'MinIO no está configurado; no se pudo regenerar el PDF.',
+        );
+      }
+
+      const [updated] = await db
+        .update(invoices)
+        .set({ pdfStorageKey: storageKey, updatedAt: new Date() })
+        .where(eq(invoices.id, invoiceId))
+        .returning();
+      if (!updated) throw new Error('Update invoice failed');
+
+      await db.insert(auditLog).values({
+        actorUserId,
+        action: 'invoice.pdf_regenerated',
+        entityType: 'invoice',
+        entityId: invoiceId,
+        diff: { storageKey },
+      });
+
+      return toProviderInvoice(updated);
+    },
+
   };
+}
+
+/** Bloqueo de fila: una sola transición, auditoría y recibo incluso con reintentos concurrentes. */
+export async function markInvoicePaid(
+  invoiceId: string,
+  actorUserId: string | null,
+  paidAt = new Date(),
+  payment?: { id: string; method: string; sessionId: string; totalCents: number; currency: string },
+) {
+  const result = await db.transaction(async (tx) => {
+    const [inv] = await tx.select().from(invoices).where(eq(invoices.id, invoiceId)).for('update');
+    if (!inv) throw new BillingNotFoundError(invoiceId);
+    if (payment && (inv.stripeCheckoutSessionId !== payment.sessionId ||
+      inv.totalCents !== payment.totalCents || payment.currency !== 'eur')) {
+      throw new BillingInvalidStateError('El pago no coincide con la factura.');
+    }
+    if (inv.status === 'paid') return { invoice: inv, changed: false };
+    if (inv.status !== 'issued' && inv.status !== 'overdue') {
+      throw new BillingInvalidStateError('Solo se pueden pagar facturas emitidas o vencidas.');
+    }
+    const [updated] = await tx.update(invoices).set({ status: 'paid', paidAt, updatedAt: new Date(),
+      ...(payment ? { paymentId: payment.id, paymentMethod: payment.method } : {}),
+    }).where(eq(invoices.id, invoiceId)).returning();
+    await tx.insert(auditLog).values({ actorUserId, action: 'invoice.paid', entityType: 'invoice', entityId: invoiceId,
+      diff: { previousStatus: inv.status, paidAt: paidAt.toISOString(), totalCents: inv.totalCents,
+        ...(payment ? { paymentId: payment.id, paymentMethod: payment.method } : {}) } });
+    return { invoice: updated!, changed: true };
+  });
+  if (result.changed) await notifyInvoice(invoiceId, 'paid');
+  return result.invoice;
 }

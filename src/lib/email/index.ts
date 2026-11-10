@@ -5,18 +5,12 @@ import type { EmailMessage, EmailProvider, EmailResult } from './provider';
 
 export type { EmailMessage, EmailProvider, EmailResult };
 
-/**
- * Provider noop — sólo loggea el email a consola. Útil en local sin API key
- * o en tests. NUNCA debe alcanzar producción si NODE_ENV=production y no hay
- * RESEND_API_KEY configurado, en ese caso lanza error explícito.
- */
+/** Sin credenciales, noop también en producción. */
 function createNoopProvider(): EmailProvider {
   return {
     async send(message: EmailMessage): Promise<EmailResult> {
-      console.warn('[email:noop] Email NO enviado (sin RESEND_API_KEY):');
-      console.warn(`  to: ${Array.isArray(message.to) ? message.to.join(', ') : message.to}`);
-      console.warn(`  subject: ${message.subject}`);
-      if (message.text) console.warn(`  text: ${message.text.slice(0, 200)}…`);
+      void message;
+      console.info('[email:noop] Envío omitido: Resend no configurado.');
       return { id: `noop-${Date.now()}` };
     },
   };
@@ -29,11 +23,6 @@ export function getEmailProvider(): EmailProvider {
   if (env.RESEND_API_KEY) {
     cached = createResendProvider(env.RESEND_API_KEY, env.EMAIL_FROM);
   } else {
-    if (env.NODE_ENV === 'production') {
-      throw new Error(
-        'Email provider no configurado: define RESEND_API_KEY en producción.',
-      );
-    }
     cached = createNoopProvider();
   }
   return cached;

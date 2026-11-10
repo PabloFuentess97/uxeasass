@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 import { Hash } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { updateInvoicingSettingsAction, type ActionState } from './actions';
@@ -10,6 +11,8 @@ import { FormCard, FormFeedback, FormField, SaveButton } from './form-bits';
 const initial: ActionState = { status: 'idle' };
 
 export type InvoicingDefaults = {
+  verifactuEnabled: boolean;
+  verifactuMode: string;
   invoicePrefix: string;
   invoiceSeries: string;
   invoiceNextNumber: number;
@@ -46,6 +49,18 @@ export function InvoicingForm({ defaults }: { defaults: InvoicingDefaults }) {
       description="Configuración usada al emitir facturas en F4. Una vez emitida la primera, no se puede bajar el contador."
     >
       <form action={formAction} className="flex flex-col gap-5" noValidate>
+        <label htmlFor="verifactuEnabled" className="flex items-center justify-between gap-4 text-sm">
+          Activar VERI*FACTU
+          <Switch id="verifactuEnabled" name="verifactuEnabled" defaultChecked={defaults.verifactuEnabled} />
+        </label>
+        <FormField id="verifactuMode" label="Modalidad" error={fe?.verifactuMode}>
+          <select id="verifactuMode" name="verifactuMode" defaultValue={defaults.verifactuMode}
+            className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2">
+            <option value="no-verifactu">NO VERI*FACTU</option>
+            <option value="verifactu">VERI*FACTU</option>
+          </select>
+        </FormField>
+        <p className="text-sm text-[var(--color-fg-muted)]">Base preparada. Obligatorio desde 2027; la spec definitiva de AEAT puede requerir revalidación. El QR coteja datos en este sistema; todavía no hay envío ni verificación en la sede de la AEAT.</p>
         {/* Preview pegajoso */}
         <div className="flex flex-col gap-1.5 rounded-[var(--radius-3)] border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] font-semibold text-[var(--color-fg-muted)]">

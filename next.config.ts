@@ -2,8 +2,7 @@ import type { NextConfig } from 'next';
 import { withContentCollections } from '@content-collections/next';
 
 const isProd = process.env.NODE_ENV === 'production';
-const PLAUSIBLE_HOST =
-  process.env.NEXT_PUBLIC_PLAUSIBLE_HOST ?? 'https://analytics.wyweb.net';
+const PLAUSIBLE_HOST = process.env.NEXT_PUBLIC_PLAUSIBLE_HOST ?? 'https://analytics.wyweb.net';
 const SENTRY_HOST = process.env.NEXT_PUBLIC_SENTRY_DSN
   ? new URL(process.env.NEXT_PUBLIC_SENTRY_DSN).origin
   : 'https://errors.wyweb.net';
@@ -70,6 +69,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  experimental: { serverActions: { bodySizeLimit: '12mb' } },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

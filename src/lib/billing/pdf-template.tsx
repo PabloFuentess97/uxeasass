@@ -1,6 +1,7 @@
 import 'server-only';
 import {
   Document,
+  Image as PdfImage,
   Page,
   StyleSheet,
   Text,
@@ -283,6 +284,7 @@ function formatIban(iban: string | null): string | null {
 }
 
 export type RenderInvoicePdfInput = {
+  verifactu?: { hash: string; qrDataUrl: string; mode: string };
   company: PdfCompany;
   customer: PdfCustomer;
   invoice: PdfInvoice;
@@ -290,6 +292,7 @@ export type RenderInvoicePdfInput = {
 };
 
 function InvoiceDocument({
+  verifactu,
   company,
   customer,
   invoice,
@@ -434,6 +437,15 @@ function InvoiceDocument({
           <Text style={styles.notes}>{invoice.notes}</Text>
         )}
 
+        {verifactu && (
+          <View wrap={false} style={{ marginBottom: 20 }}>
+            <PdfImage src={verifactu.qrDataUrl} style={{ width: '35mm', height: '35mm' }} />
+            <Text style={{ fontSize: 9 }}>{verifactu.mode === 'verifactu' ? 'VERI*FACTU' : 'NO VERI*FACTU'}</Text>
+            <Text style={{ fontSize: 8 }}>Cotejo local de factura · Base pendiente de validación AEAT</Text>
+            <Text style={{ fontFamily: 'Courier', fontSize: 6 }}>Huella SHA-256: {verifactu.hash}</Text>
+          </View>
+        )}
+
         <Text style={styles.footer} fixed>
           {company.invoiceFooter ?? `${company.legalName} · CIF ${company.cif}`}
         </Text>
@@ -447,3 +459,6 @@ export async function renderInvoicePdf(
 ): Promise<Buffer> {
   return renderToBuffer(<InvoiceDocument {...input} />);
 }
+
+// Los documentos comerciales comparten la presentación de las facturas.
+export { styles as invoicePdfStyles };

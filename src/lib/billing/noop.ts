@@ -27,5 +27,8 @@ export function createNoopProvider(): BillingProvider {
     async getPdfUrl() {
       return fail();
     },
+    async regeneratePdf() {
+      return fail();
+    },
   };
 }

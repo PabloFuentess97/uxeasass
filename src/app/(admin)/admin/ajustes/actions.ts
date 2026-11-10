@@ -2,6 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { eq } from 'drizzle-orm';
+import { generateRecurringInvoices } from '@/lib/billing/recurring';
+import { getSettings } from '@/lib/db/queries/settings';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { auditLog, settings } from '@/lib/db/schema';
@@ -13,6 +15,7 @@ import {
   updateEmailSchema,
   updateEmailTemplateSchema,
   updateInvoicingSchema,
+  updateRecurringBillingSchema,
 } from '@/lib/validation/settings';
 
 export type ActionState =
@@ -220,6 +223,8 @@ export async function updateInvoicingSettingsAction(
           invoiceFooter: data.invoiceFooter ?? null,
           invoiceDefaultVatRate: String(data.invoiceDefaultVatRate),
           invoiceDefaultPaymentTermsDays: data.invoiceDefaultPaymentTermsDays,
+          verifactuEnabled: data.verifactuEnabled,
+          verifactuMode: data.verifactuMode,
           updatedAt: new Date(),
           updatedByUserId: session.user.id,
         })
@@ -233,6 +238,8 @@ export async function updateInvoicingSettingsAction(
         invoiceFooter: data.invoiceFooter ?? null,
         invoiceDefaultVatRate: String(data.invoiceDefaultVatRate),
         invoiceDefaultPaymentTermsDays: data.invoiceDefaultPaymentTermsDays,
+        verifactuEnabled: data.verifactuEnabled,
+        verifactuMode: data.verifactuMode,
       });
       if (Object.keys(diff).length > 0) {
         await tx.insert(auditLog).values({
@@ -421,4 +428,43 @@ export async function resetEmailTemplateAction(
 
   revalidateAll();
   return { status: 'success', message: 'Plantilla restablecida al valor por defecto.' };
+}
+
+export async function updateRecurringBillingSettingsAction(
+  _prev: ActionState, formData: FormData,
+): Promise<ActionState> {
+  const { error: authErr, session } = await requireStaffAdmin();
+  if (authErr) return { status: 'error', message: authErr };
+  const parsed = updateRecurringBillingSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return { status: 'error', message: 'Revisa las opciones de facturación recurrente.' };
+  try {
+    await getSettings();
+    await db.transaction(async (tx) => {
+      await tx.update(settings).set({ ...parsed.data, updatedAt: new Date(), updatedByUserId: session.user.id })
+        .where(eq(settings.id, ROW_ID));
+      await tx.insert(auditLog).values({ actorUserId: session.user.id,
+        action: 'settings.recurring_billing_updated', entityType: 'settings', diff: parsed.data });
+    });
+  } catch (error: unknown) {
+    console.error('[updateRecurringBillingSettings]', error);
+    return { status: 'error', message: 'No se pudieron guardar las opciones. Inténtalo de nuevo.' };
+  }
+  revalidateAll();
+  return { status: 'success', message: 'Facturación recurrente guardada.' };
+}
+
+export async function generateRecurringInvoicesAction(_prev: ActionState, _formData: FormData): Promise<ActionState> {
+  const { error: authErr, session } = await requireStaffAdmin();
+  if (authErr) return { status: 'error', message: authErr };
+  try {
+    const result = await generateRecurringInvoices(session.user.id);
+    revalidateAll();
+    revalidatePath('/admin/facturas');
+    return { status: 'success', message: result.ran
+      ? `Generadas: ${result.generated}. Emitidas: ${result.issued}. Omitidas: ${result.skipped}.`
+      : 'La facturación recurrente está desactivada.' };
+  } catch (error: unknown) {
+    console.error('[generateRecurringInvoices]', error);
+    return { status: 'error', message: 'No se pudo completar la generación. Revisa las facturas antes de reintentar.' };
+  }
 }

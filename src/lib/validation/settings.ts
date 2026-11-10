@@ -72,6 +72,8 @@ export const updateBankingSchema = z.object({
 export type UpdateBankingInput = z.input<typeof updateBankingSchema>;
 
 export const updateInvoicingSchema = z.object({
+  verifactuEnabled: z.enum(['on', 'off']).default('off').transform((v) => v === 'on'),
+  verifactuMode: z.enum(['no-verifactu', 'verifactu']),
   invoicePrefix: z
     .string()
     .min(1, 'Prefijo requerido')
@@ -160,3 +162,9 @@ export const emailTemplatesShape = z.record(
 export type EmailTemplatesMap = Partial<
   Record<EmailTemplateKey, { subject?: string; body?: string }>
 >;
+
+const switchValue = z.enum(['on', 'off']).default('off').transform((value) => value === 'on');
+export const updateRecurringBillingSchema = z.object({
+  recurringBillingEnabled: switchValue,
+  recurringBillingAutoIssue: switchValue,
+});

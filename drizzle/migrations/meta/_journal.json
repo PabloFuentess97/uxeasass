@@ -22,6 +22,90 @@
       "when": 1779135108553,
       "tag": "0002_rebrand_wyweb",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794220525293,
+      "tag": "0003_skinny_george_stacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794236005165,
+      "tag": "0004_strong_big_bertha",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794246061266,
+      "tag": "0005_pink_ozymandias",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794246674780,
+      "tag": "0006_lively_korvac",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794247182548,
+      "tag": "0007_concerned_champions",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794248251944,
+      "tag": "0008_fluffy_nova",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794248905098,
+      "tag": "0009_perpetual_drax",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794249478157,
+      "tag": "0010_crazy_tinkerer",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794250426908,
+      "tag": "0011_nifty_human_torch",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794252450293,
+      "tag": "0012_dazzling_orphan",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794256852044,
+      "tag": "0013_many_loners",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794257650421,
+      "tag": "0014_right_sinister_six",
+      "breakpoints": true
     }
   ]
 }
