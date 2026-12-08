@@ -1,5 +1,5 @@
 import 'server-only';
-import { drizzle } from 'drizzle-orm/postgres-js';
+import { drizzle, type PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import { env } from '@/lib/env';
 import * as schema from './schema';
@@ -36,30 +36,28 @@ function detectSsl(url: string): false | 'require' | 'prefer' {
   }
 }
 
-const ssl = detectSsl(env.DATABASE_URL);
-
 // Singleton del cliente postgres en development para evitar conexiones acumuladas
 // con el HMR. En production cada instancia mantiene su pool.
 declare global {
+  // eslint-disable-next-line no-var
   var __pgClient__: ReturnType<typeof postgres> | undefined;
 }
 
-// Connection pool sizing depende del entorno:
-// - dev con HMR: cada recompila puede recrear módulos. Singleton via
-//   globalThis evita múltiples clientes, pero providers con pocas
-//   conexiones (seenode, supabase/neon free) saturan rápido.
-//   max: 1 en dev fuerza serialización dentro de un único socket;
-//   postgres-js encola las queries y todo va bien.
-// - prod: con BD dedicada en Coolify hay conexiones de sobra.
 const isDev = env.NODE_ENV !== 'production';
 
 function createClient() {
-  const raw = postgres(env.DATABASE_URL, {
+  const url = env.DATABASE_URL;
+  if (!url) {
+    throw new Error(
+      'DATABASE_URL no está definido. Configura la variable de entorno DATABASE_URL.',
+    );
+  }
+  const raw = postgres(url, {
     max: isDev ? 1 : 10,
     idle_timeout: 20,
     max_lifetime: 60 * 30,
     connect_timeout: 30,
-    ssl,
+    ssl: detectSsl(url),
     onnotice: () => {
       /* silence */
     },
@@ -83,11 +81,33 @@ function createClient() {
   return raw;
 }
 
-const client = globalThis.__pgClient__ ?? createClient();
+let _client: ReturnType<typeof postgres> | undefined;
+let _db: PostgresJsDatabase<typeof schema> | undefined;
 
-if (env.NODE_ENV !== 'production') {
-  globalThis.__pgClient__ = client;
+// Inicialización perezosa: NO creamos el cliente en import (el `next build`
+// importa este módulo para recopilar datos de páginas y no hay DATABASE_URL).
+// Se crea en la primera query real, ya en runtime.
+function getDb(): PostgresJsDatabase<typeof schema> {
+  if (!_db) {
+    _client = globalThis.__pgClient__ ?? createClient();
+    if (!isDev) {
+      globalThis.__pgClient__ = _client;
+    }
+    _db = drizzle(_client, { schema });
+  }
+  return _db;
 }
 
-export const db = drizzle(client, { schema });
+// Proxy que resuelve cada acceso contra el db perezosamente inicializado.
+// Mantiene la identidad de `db.query`/`db.select` (getDb() está cacheado).
+export const db: PostgresJsDatabase<typeof schema> = new Proxy(
+  {} as PostgresJsDatabase<typeof schema>,
+  {
+    get(_target, prop: string | symbol) {
+      const real = getDb();
+      return Reflect.get(real, prop, real);
+    },
+  },
+);
+
 export { schema };

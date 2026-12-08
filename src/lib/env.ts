@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-    DATABASE_URL: z.string().url(),
+    DATABASE_URL: z.string().url().optional(),
     AUTH_SECRET: z.string().min(32).optional(),
     AUTH_URL: z.string().url().optional(),
     AUTH_TRUST_HOST: z.coerce.boolean().default(true),
