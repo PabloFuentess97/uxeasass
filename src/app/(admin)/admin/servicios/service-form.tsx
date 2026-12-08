@@ -25,7 +25,7 @@ type Defaults = {
   customerId: string;
   name: string;
   description: string;
-  category: 'web-design' | 'saas' | 'ecommerce' | 'seo' | 'maintenance' | 'branding';
+  category: 'radio-links' | 'fiber' | 'cctv' | 'network' | 'maintenance' | 'voip';
   status: 'active' | 'pending' | 'suspended' | 'terminated';
   slaTier: 'none' | 'bronze' | 'silver' | 'gold' | 'platinum';
   startedAt: string;
@@ -38,7 +38,7 @@ const EMPTY: Defaults = {
   customerId: '',
   name: '',
   description: '',
-  category: 'web-design',
+  category: 'radio-links',
   status: 'pending',
   slaTier: 'none',
   startedAt: '',
@@ -157,12 +157,12 @@ export function ServiceForm({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="web-design">Diseño web</SelectItem>
-                <SelectItem value="saas">SaaS a medida</SelectItem>
-                <SelectItem value="ecommerce">Ecommerce</SelectItem>
-                <SelectItem value="seo">SEO</SelectItem>
+                <SelectItem value="radio-links">Radio enlaces</SelectItem>
+                <SelectItem value="fiber">Fibra óptica</SelectItem>
+                <SelectItem value="cctv">Videovigilancia</SelectItem>
+                <SelectItem value="network">Redes de datos</SelectItem>
                 <SelectItem value="maintenance">Mantenimiento</SelectItem>
-                <SelectItem value="branding">Branding</SelectItem>
+                <SelectItem value="voip">Telefonía IP</SelectItem>
               </SelectContent>
             </Select>
           </Field>

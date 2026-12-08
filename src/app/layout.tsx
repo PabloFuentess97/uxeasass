@@ -23,29 +23,17 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://uxea.net';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Uxea Soluciones — Agencia web y SaaS a medida',
+    default: 'Uxea Soluciones — Infraestructura de telecomunicaciones',
     template: '%s | Uxea',
   },
   description:
-    'Diseño web, desarrollo de SaaS, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas. Soluciones a medida con resultados medibles.',
+    'Radio enlaces, fibra óptica, cámaras, redes de datos y telefonía IP para empresas.',
   metadataBase: new URL(APP_URL),
-  applicationName: 'Uxea',
+  applicationName: 'Uxea Soluciones',
   authors: [{ name: 'Uxea', url: APP_URL }],
-  creator: 'Uxea',
-  publisher: 'Uxea',
-  keywords: [
-    'agencia web',
-    'diseño web',
-    'desarrollo web a medida',
-    'SaaS',
-    'ecommerce',
-    'SEO',
-    'mantenimiento web',
-    'autónomos',
-    'pymes',
-    'empresas',
-    'España',
-  ],
+  creator: 'Uxea Soluciones',
+  publisher: 'Uxea Soluciones',
+  keywords: ['radio enlaces', 'fibra óptica', 'cámaras', 'redes de datos', 'telefonía IP', 'VoIP', 'videovigilancia'],
   alternates: {
     canonical: '/',
     languages: {
@@ -56,24 +44,24 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     url: APP_URL,
-    siteName: 'Uxea',
-    title: 'Uxea — Agencia web y SaaS a medida',
+    siteName: 'Uxea Soluciones',
+    title: 'Uxea Soluciones — Infraestructura de telecomunicaciones',
     description:
-      'Diseño web, SaaS a medida, ecommerce, SEO y mantenimiento. Para autónomos, pymes y empresas.',
+      'Radio enlaces, fibra óptica, videovigilancia, redes de datos y telefonía IP para empresas.',
     images: [
       {
         url: '/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Uxea — Agencia web y SaaS a medida',
+        alt: 'Uxea Soluciones — Infraestructura de telecomunicaciones',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Uxea — Agencia web y SaaS a medida',
+    title: 'Uxea Soluciones — Infraestructura de telecomunicaciones',
     description:
-      'Diseño web, SaaS, ecommerce, SEO y mantenimiento para empresas españolas.',
+      'Infraestructura de telecomunicaciones y mantenimiento para empresas españolas.',
     images: ['/og-default.png'],
   },
   robots: {

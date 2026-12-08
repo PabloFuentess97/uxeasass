@@ -3,60 +3,18 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
-import {
-  ChevronDown,
-  Code2,
-  LayoutDashboard,
-  Menu,
-  Palette,
-  Search,
-  ShoppingBag,
-  Wrench,
-} from 'lucide-react';
+import { ChevronDown, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { MarkerUxea } from '@/components/icons/marker-uxea';
+import { serviceList } from '@/lib/data/services';
 import { cn } from '@/lib/utils';
 
-const services = [
-  {
-    href: '/servicios/diseno-web',
-    title: 'Diseño web a medida',
-    description: 'Webs corporativas y landings que convierten',
-    Icon: LayoutDashboard,
-  },
-  {
-    href: '/servicios/saas',
-    title: 'SaaS y aplicaciones',
-    description: 'Plataformas internas y productos a medida',
-    Icon: Code2,
-  },
-  {
-    href: '/servicios/ecommerce',
-    title: 'Ecommerce',
-    description: 'Tiendas online con pasarela y logística',
-    Icon: ShoppingBag,
-  },
-  {
-    href: '/servicios/seo',
-    title: 'SEO y rendimiento',
-    description: 'Posicionamiento técnico y Core Web Vitals',
-    Icon: Search,
-  },
-  {
-    href: '/servicios/mantenimiento',
-    title: 'Mantenimiento',
-    description: 'Soporte, hosting gestionado y mejoras continuas',
-    Icon: Wrench,
-  },
-  {
-    href: '/servicios/branding',
-    title: 'Branding e identidad',
-    description: 'Logotipo, sistema visual y guidelines',
-    Icon: Palette,
-  },
-] as const;
+const services = serviceList.map((service) => ({
+  href: `/servicios/${service.slug}`, title: service.titleShort,
+  description: service.lead, Icon: service.Icon,
+}));
 
 export function MarketingHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -95,7 +53,7 @@ export function MarketingHeader() {
             delayDuration={150}
           >
             <NavigationMenu.List className="flex items-center gap-1">
-              <NavItem href="/grupo">Agencia</NavItem>
+              <NavItem href="/grupo">Empresa</NavItem>
 
               <NavigationMenu.Item>
                 <NavigationMenu.Trigger className={navTriggerClass}>

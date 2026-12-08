@@ -51,10 +51,9 @@ export default function AvisoLegalPage() {
 
       <h2>2. Objeto del sitio web</h2>
       <p>
-        El sitio <strong>uxea.es</strong> es la web institucional de Uxea (en
+        El sitio <strong>uxea.es</strong> es la web institucional de Uxea Soluciones (en
         adelante, &ldquo;Uxea&rdquo;). Su finalidad es informar sobre la
-        actividad y los servicios profesionales —diseño y desarrollo web, SaaS a
-        medida, ecommerce, SEO, mantenimiento y branding— así como facilitar la
+        actividad y los servicios de infraestructura de telecomunicaciones, así como facilitar la
         comunicación con clientes, potenciales clientes y terceros interesados.
       </p>
 

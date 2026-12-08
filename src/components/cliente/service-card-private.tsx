@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  Code2,
-  LayoutDashboard,
-  Palette,
-  Search,
-  ShoppingBag,
+  Cable,
+  Radio,
+  Phone,
+  Network,
+  Cctv,
   Wrench,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -19,12 +19,12 @@ import {
 import type { ServiceListItem } from '@/lib/db/queries/services';
 
 const CATEGORY_ICONS = {
-  'web-design': LayoutDashboard,
-  saas: Code2,
-  ecommerce: ShoppingBag,
-  seo: Search,
+  'radio-links': Radio,
+  fiber: Cable,
+  cctv: Cctv,
+  network: Network,
   maintenance: Wrench,
-  branding: Palette,
+  voip: Phone,
 } as const;
 
 const SLA_TONE: Record<string, string> = {

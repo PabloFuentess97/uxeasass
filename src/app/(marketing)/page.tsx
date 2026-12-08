@@ -1,13 +1,5 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Code2,
-  LayoutDashboard,
-  Palette,
-  Search,
-  ShoppingBag,
-  Wrench,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,92 +7,32 @@ import { ConnectedNodes } from '@/components/marketing/connected-nodes';
 import { SectionHeader } from '@/components/marketing/section-header';
 import { ServiceCard } from '@/components/marketing/service-card';
 import { CaseCard } from '@/components/marketing/case-card';
+import { serviceList } from '@/lib/data/services';
 import { CtaBlock } from '@/components/marketing/cta-block';
 
 export const metadata: Metadata = {
-  title: 'Agencia web y SaaS a medida',
+  title: 'Infraestructura de telecomunicaciones',
   description:
-    'Diseño web, desarrollo de SaaS, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas. Soluciones a medida con resultados medibles.',
+    'Radio enlaces, fibra óptica, cámaras, redes de datos y telefonía IP para empresas.',
   alternates: { canonical: '/' },
 };
 
 const stats = [
-  { value: '2020', label: 'Año fundación' },
-  { value: '+60', label: 'Proyectos entregados' },
-  { value: '<2s', label: 'LCP medio' },
-  { value: '100%', label: 'Remoto' },
+  { value: '+150', label: 'Enlaces desplegados' },
+  { value: '+500km', label: 'Fibra desplegada' },
+  { value: '24/7', label: 'Monitorización' },
+  { value: '100%', label: 'España' },
 ] as const;
 
-const services = [
-  {
-    index: '01',
-    title: 'Diseño web',
-    description:
-      'Webs corporativas, landings y portales hechos a medida con foco en conversión y Core Web Vitals en verde.',
-    href: '/servicios/diseno-web',
-    Icon: LayoutDashboard,
-    tags: ['Next.js', 'Tailwind', 'A11y', 'CWV'],
-  },
-  {
-    index: '02',
-    title: 'SaaS a medida',
-    description:
-      'Plataformas internas y productos a medida con auth, multi-tenant, pagos e integraciones.',
-    href: '/servicios/saas',
-    Icon: Code2,
-    tags: ['Auth.js', 'PostgreSQL', 'Stripe'],
-  },
-  {
-    index: '03',
-    title: 'Ecommerce',
-    description:
-      'Tiendas online con pasarela española, envíos integrados y SEO técnico para vender de verdad.',
-    href: '/servicios/ecommerce',
-    Icon: ShoppingBag,
-    tags: ['Stripe', 'Redsys', 'Shopify', 'Medusa'],
-  },
-  {
-    index: '04',
-    title: 'SEO y rendimiento',
-    description:
-      'Auditoría técnica, on-page, datos estructurados y monitorización mensual de posiciones.',
-    href: '/servicios/seo',
-    Icon: Search,
-    tags: ['Lighthouse', 'GSC', 'GA4'],
-  },
-  {
-    index: '05',
-    title: 'Mantenimiento',
-    description:
-      'Hosting gestionado, monitorización 24/7, backups y bolsa de horas para mejoras continuas.',
-    href: '/servicios/mantenimiento',
-    Icon: Wrench,
-    tags: ['Coolify', 'Hetzner', 'Backups'],
-  },
-] as const;
+const services = serviceList.map((service) => ({
+  index: service.index, title: service.titleShort, description: service.lead,
+  href: `/servicios/${service.slug}`, Icon: service.Icon, tags: service.techStack,
+}));
 
 const blogTeasers = [
-  {
-    slug: 'core-web-vitals-en-pyme',
-    category: 'Diseño web',
-    title: 'Core Web Vitals en una pyme: el plan mínimo que mueve la aguja',
-    date: '2026-04-12',
-    readTime: '6 min',
-  },
-  {
-    slug: 'cuando-saas-y-cuando-no',
-    category: 'SaaS',
-    title: 'Cuándo construir un SaaS a medida — y cuándo no merece la pena',
-    date: '2026-03-28',
-    readTime: '8 min',
-  },
-  {
-    slug: 'mantenimiento-web-paga',
-    category: 'Mantenimiento',
-    title: 'Mantenimiento web mensual: por qué deja de ser gasto y pasa a inversión',
-    date: '2026-03-10',
-    readTime: '5 min',
-  },
+  { slug: 'como-elegir-fibra-o-radio-enlace', category: 'Conectividad', title: 'Cómo elegir entre fibra y radio enlace', date: '2026-04-12', readTime: '4 min' },
+  { slug: 'videovigilancia-ip-frente-a-analogica', category: 'Videovigilancia', title: 'Videovigilancia IP frente a analógica', date: '2026-03-28', readTime: '4 min' },
+  { slug: 'mantenimiento-preventivo-infraestructura', category: 'Mantenimiento', title: 'Mantenimiento preventivo: por qué avisar antes de que falle', date: '2026-03-10', readTime: '4 min' },
 ] as const;
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://uxea.net';
@@ -109,13 +41,13 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${APP_URL}/#organization`,
-  name: 'Uxea',
+  name: 'Uxea Soluciones',
   url: APP_URL,
   logo: `${APP_URL}/og-default.png`,
   email: 'hola@uxea.net',
   foundingDate: '2020',
   description:
-    'Agencia de diseño web, SaaS a medida, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas.',
+    'Infraestructura de telecomunicaciones: radio enlaces, fibra óptica, videovigilancia, redes de datos y telefonía IP.',
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'ES',
@@ -128,7 +60,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   '@id': `${APP_URL}/#website`,
   url: APP_URL,
-  name: 'Uxea',
+  name: 'Uxea Soluciones',
   inLanguage: 'es-ES',
   publisher: { '@id': `${APP_URL}/#organization` },
 } as const;
@@ -152,15 +84,13 @@ export default function HomePage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[var(--color-accent)] flex items-center gap-2">
               <span>01</span>
               <span className="h-px w-8 bg-[var(--color-border-strong)]" aria-hidden />
-              <span>AGENCIA WEB Y SAAS</span>
+              <span>INFRAESTRUCTURA DE TELECOMUNICACIONES</span>
             </p>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.03em] text-[var(--color-fg-strong)] leading-[1.02]">
-              Webs y SaaS a medida para negocios que no quieren plantillas.
+              Conectividad fiable para negocios que no pueden parar.
             </h1>
             <p className="text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-2xl">
-              Diseñamos y construimos webs corporativas, ecommerce y plataformas a
-              medida con foco en rendimiento, conversión y mantenimiento real.
-              Para autónomos, pymes y empresas con expectativas altas.
+              Radio enlaces, fibra óptica, videovigilancia, redes de datos y telefonía IP. Diseñamos, instalamos y mantenemos la infraestructura de telecomunicaciones de tu empresa.
             </p>
             <div className="flex flex-wrap gap-3 mt-2">
               <Button variant="accent" size="lg" asChild>
@@ -212,7 +142,7 @@ export default function HomePage() {
             number="02"
             eyebrow="QUÉ HACEMOS"
             title="Servicios cerrados, equipo propio, entrega medible."
-            description="De los wireframes al deploy y el mantenimiento mensual. Sin subcontratar lo crítico ni dejar la web abandonada tras el primer pago."
+            description="Del estudio de viabilidad a la instalación, certificación y mantenimiento de tu infraestructura."
             actions={
               <Button variant="secondary" size="md" asChild>
                 <Link href="/servicios">
@@ -227,31 +157,6 @@ export default function HomePage() {
             {services.map((s) => (
               <ServiceCard key={s.href} {...s} />
             ))}
-            <article className="hidden lg:flex flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-dashed border-[var(--color-border-strong)] p-6 bg-[var(--color-bg-subtle)]">
-              <div className="flex flex-col gap-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--color-fg-subtle)] font-semibold">
-                  06 / BRANDING
-                </p>
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-[var(--color-fg-strong)] leading-tight">
-                  Identidad visual
-                </h3>
-                <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-                  Naming, logotipo, paleta, tipografía y plantillas operativas. La
-                  marca que aguanta más allá del logo.
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                asChild
-                className="self-start -ml-2"
-              >
-                <Link href="/servicios/branding">
-                  Ver branding
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </Link>
-              </Button>
-            </article>
           </div>
         </div>
       </section>
@@ -262,22 +167,22 @@ export default function HomePage() {
           <SectionHeader
             number="03"
             eyebrow="CASO DESTACADO"
-            title="De WordPress lento a Next.js rápido — y más leads."
+            title="Conectividad entre sedes con respaldo."
           />
           <CaseCard
-            industry="Servicios profesionales"
-            customer="Despacho legal Méndez & Asociados"
-            title="Migración de WordPress a Next.js: -68% TTFB y +42% leads orgánicos."
-            quote="Tardábamos seis segundos en cargar. Ahora medio. Los formularios reciben más consultas y dejamos de pagar mantenimiento de plugins que nadie usaba."
+            industry="Telecomunicaciones"
+            customer="Grupo logístico · Nave y oficina"
+            title="Radio enlace de 12 km entre nave y oficina central: +95% uptime y respaldo 4G."
+            quote="La nave y la oficina trabajan conectadas, y el respaldo 4G mantiene el servicio cuando falla el enlace principal."
             attribution={{
-              name: 'Carlos Méndez',
-              role: 'Socio · Méndez & Asociados',
+              name: 'Responsable de operaciones',
+              role: 'Grupo logístico',
             }}
             stats={[
-              { value: '0.6s', label: 'TTFB medio' },
-              { value: '+42%', label: 'Leads orgánicos' },
-              { value: '100', label: 'Lighthouse SEO' },
-              { value: '6 sem', label: 'Tiempo de entrega' },
+              { value: '12km', label: 'Enlace' },
+              { value: '99.5%', label: 'Disponibilidad' },
+              { value: '-3 días', label: 'Sin conexión al mes' },
+              { value: '4G', label: 'Respaldo' },
             ]}
           />
         </div>

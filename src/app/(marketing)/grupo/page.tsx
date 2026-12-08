@@ -22,9 +22,9 @@ import { SectionHeader } from '@/components/marketing/section-header';
 import { CtaBlock } from '@/components/marketing/cta-block';
 
 export const metadata: Metadata = {
-  title: 'La agencia',
+  title: 'La empresa',
   description:
-    'Uxea es una agencia de diseño web, SaaS a medida y mantenimiento. Equipo pequeño, foco técnico y entrega medible.',
+    'Uxea Soluciones diseña, instala y mantiene infraestructura de telecomunicaciones para empresas.',
   alternates: { canonical: '/grupo' },
 };
 
@@ -57,47 +57,22 @@ const values = [
     Icon: Sparkles,
     title: 'Iteración continua',
     description:
-      'Entregar la web no es el final. Medimos, ajustamos y mejoramos cada mes con datos reales.',
+      'Supervisamos y mantenemos cada instalación para anticipar incidencias.',
   },
   {
     Icon: Wrench,
     title: 'Ingeniería sólida',
     description:
-      'Stack moderno, tipado, accesible y testado. Nada de plantillas ni builders que generan deuda.',
+      'Equipos adecuados, instalaciones certificadas y documentación para facilitar su mantenimiento.',
   },
 ] as const;
 
 const timeline = [
-  {
-    year: '2020',
-    title: 'Uxea nace',
-    description:
-      'Empezamos como freelance haciendo webs para autónomos y pymes locales. Una al mes, todo a mano.',
-  },
-  {
-    year: '2022',
-    title: 'Equipo de tres',
-    description:
-      'Se incorporan dos personas más: diseño UI/UX y desarrollo backend. Stack en Next.js como estándar.',
-  },
-  {
-    year: '2023',
-    title: 'Primer SaaS a medida',
-    description:
-      'Entregamos la primera plataforma multi-tenant: autenticación, facturación recurrente y panel admin.',
-  },
-  {
-    year: '2024',
-    title: 'Mantenimiento como producto',
-    description:
-      'Lanzamos el servicio mensual con hosting gestionado y bolsa de horas. Más del 70% de clientes lo contrata.',
-  },
-  {
-    year: '2026',
-    title: 'Hoy',
-    description:
-      'Equipo de 5 personas 100% remoto, +60 proyectos entregados, foco en pymes españolas que quieren producto serio.',
-  },
+  { year: '01', title: 'Estudio', description: 'Analizamos la instalación y las necesidades de conectividad.' },
+  { year: '02', title: 'Diseño', description: 'Definimos equipos, trazados y una propuesta técnica.' },
+  { year: '03', title: 'Instalación', description: 'Desplegamos y configuramos la infraestructura.' },
+  { year: '04', title: 'Certificación', description: 'Medimos los enlaces y documentamos la instalación.' },
+  { year: '05', title: 'Seguimiento', description: 'Mantenemos y supervisamos el servicio.' },
 ] as const;
 
 export default function GrupoPage() {
@@ -111,7 +86,7 @@ export default function GrupoPage() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>La agencia</BreadcrumbPage>
+              <BreadcrumbPage>La empresa</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -124,15 +99,13 @@ export default function GrupoPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[var(--color-accent)] flex items-center gap-2">
               <span>00</span>
               <span className="h-px w-8 bg-[var(--color-border-strong)]" aria-hidden />
-              <span>LA AGENCIA</span>
+              <span>LA EMPRESA</span>
             </p>
             <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-[var(--color-fg-strong)] leading-[1.05]">
               Equipo pequeño, foco técnico, entrega medible.
             </h1>
             <p className="text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-2xl">
-              Diseñamos y construimos webs y SaaS a medida desde 2020. Sin plantillas
-              genéricas ni promesas de ranking. Lo que decimos en la primera reunión
-              es lo que entregamos.
+              Diseñamos, instalamos y mantenemos radio enlaces, fibra óptica, cámaras, redes de datos y telefonía IP para empresas.
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-col gap-3 lg:items-end">
@@ -185,8 +158,8 @@ export default function GrupoPage() {
         <div className="mx-auto w-full max-w-[var(--container-2xl)] px-[var(--container-padding)]">
           <SectionHeader
             number="02"
-            eyebrow="HISTORIA"
-            title="De freelance a agencia, paso a paso."
+            eyebrow="NUESTRO PROCESO"
+            title="Infraestructura preparada para durar."
           />
           <ol className="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-6">
             {timeline.map((t) => (

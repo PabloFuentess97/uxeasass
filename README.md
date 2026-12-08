@@ -1,6 +1,6 @@
-# Uxea — SaaS para agencias de diseño y desarrollo web
+# Uxea Soluciones — infraestructura de telecomunicaciones
 
-Plataforma SaaS **self-hosted** para la agencia **Uxea** (Granada): web pública de marketing, **área de cliente** B2B y **backoffice multi-rol**, con facturación propia, contratos con firma, presupuestos, proyectos, monitorización, compras/proveedores, beneficio (P&L), backups y credenciales cifradas. Todo en un único proyecto **Next.js 16** con motor de facturación propio y factura electrónica preparada para **VeriFactu**.
+Plataforma **self-hosted** para **Uxea Soluciones**, empresa de infraestructura de telecomunicaciones: web pública de marketing, **área de cliente** B2B y **backoffice multi-rol**, con facturación propia, contratos con firma, presupuestos, proyectos, monitorización, compras/proveedores, beneficio (P&L), backups y credenciales cifradas. Todo en un único proyecto **Next.js 16** con motor de facturación propio y factura electrónica preparada para **VeriFactu**.
 
 > 🇪🇸 100% en español · 100% self-hosted · sin dependencia de terceros para la operativa diaria
 
@@ -22,7 +22,7 @@ Plataforma SaaS **self-hosted** para la agencia **Uxea** (Granada): web pública
 
 ## ✨ Qué es
 
-Uxea es el sistema de gestión completo de una agencia de diseño web y desarrollo SaaS. Cubre el ciclo entero del negocio: **captar** (marketing + leads), **vender** (presupuestos + contratos firmables), **facturar y cobrar** (facturas + PDF + enlaces de pago Stripe + recurrentes), **entregar** (proyectos + hitos + tickets), **controlar costes** (compras + proveedores + suscripciones) y **medir** (beneficio real, NPS, monitorización).
+Uxea es el sistema de gestión de una empresa de infraestructura de telecomunicaciones: radio enlaces, fibra óptica, videovigilancia, redes de datos y telefonía IP. Cubre el ciclo entero del negocio: **captar** (marketing + leads), **vender** (presupuestos + contratos firmables), **facturar y cobrar** (facturas + PDF + enlaces de pago Stripe + recurrentes), **entregar** (proyectos + hitos + tickets), **controlar costes** (compras + proveedores + suscripciones) y **medir** (beneficio real, NPS, monitorización).
 
 Tres interfaces en una misma aplicación:
 

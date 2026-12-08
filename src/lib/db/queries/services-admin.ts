@@ -10,7 +10,7 @@ export type AdminServiceListItem = {
   customerId: string;
   customerName: string;
   customerCif: string;
-  category: 'web-design' | 'saas' | 'ecommerce' | 'seo' | 'maintenance' | 'branding';
+  category: 'radio-links' | 'fiber' | 'cctv' | 'network' | 'maintenance' | 'voip';
   status: 'active' | 'pending' | 'suspended' | 'terminated';
   slaTier: 'none' | 'bronze' | 'silver' | 'gold' | 'platinum';
   startedAt: string | null;

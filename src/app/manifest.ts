@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Uxea',
     short_name: 'Uxea',
     description:
-      'Agencia web y SaaS a medida: diseño web, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas.',
+      'Infraestructura de telecomunicaciones: radio enlaces, fibra, videovigilancia, redes y telefonía IP.',
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',

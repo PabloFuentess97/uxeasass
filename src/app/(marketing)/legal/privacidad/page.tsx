@@ -23,7 +23,7 @@ export default function PrivacidadPage() {
       <h2>1. Responsable del tratamiento</h2>
       <dl>
         <dt>Identidad</dt>
-        <dd>Uxea (datos identificativos en /admin/ajustes)</dd>
+        <dd>Uxea Soluciones (datos identificativos en /admin/ajustes)</dd>
         <dt>Domicilio</dt>
         <dd>
           <address>

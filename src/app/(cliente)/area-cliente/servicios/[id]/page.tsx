@@ -4,16 +4,16 @@ import type { Metadata } from 'next';
 import {
   ArrowLeft,
   Activity,
-  Code2,
+  Cable,
   Download,
   ExternalLink,
   FileText,
   HeadphonesIcon,
-  LayoutDashboard,
-  Palette,
+  Radio,
+  Phone,
   Receipt,
-  Search,
-  ShoppingBag,
+  Network,
+  Cctv,
   Wrench,
 } from 'lucide-react';
 import { auth } from '@/lib/auth';
@@ -37,12 +37,12 @@ import {
 import { formatEuros } from '@/lib/utils';
 
 const CATEGORY_ICONS = {
-  'web-design': LayoutDashboard,
-  saas: Code2,
-  ecommerce: ShoppingBag,
-  seo: Search,
+  'radio-links': Radio,
+  fiber: Cable,
+  cctv: Cctv,
+  network: Network,
   maintenance: Wrench,
-  branding: Palette,
+  voip: Phone,
 } as const;
 
 export async function generateMetadata({

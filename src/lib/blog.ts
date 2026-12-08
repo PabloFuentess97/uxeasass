@@ -6,28 +6,11 @@ export const POSTS_PER_PAGE = 12;
 
 const isProd = process.env.NODE_ENV === 'production';
 
-export const POST_CATEGORIES = [
-  'diseno-web',
-  'saas',
-  'ecommerce',
-  'seo',
-  'mantenimiento',
-  'branding',
-  'casos',
-  'agencia',
-] as const;
-
+export const POST_CATEGORIES = ['radio-enlaces', 'fibra-optica', 'videovigilancia', 'redes-de-datos', 'telefonia-ip', 'mantenimiento', 'casos', 'empresa'] as const;
 export type PostCategory = (typeof POST_CATEGORIES)[number];
-
 export const CATEGORY_LABELS: Record<PostCategory, string> = {
-  'diseno-web': 'Diseño web',
-  saas: 'SaaS',
-  ecommerce: 'Ecommerce',
-  seo: 'SEO',
-  mantenimiento: 'Mantenimiento',
-  branding: 'Branding',
-  casos: 'Casos',
-  agencia: 'Agencia',
+  'radio-enlaces': 'Radio enlaces', 'fibra-optica': 'Fibra óptica', videovigilancia: 'Videovigilancia',
+  'redes-de-datos': 'Redes de datos', 'telefonia-ip': 'Telefonía IP', mantenimiento: 'Mantenimiento', casos: 'Casos', empresa: 'Empresa',
 };
 
 /** Posts publicados ordenados por fecha desc. Excluye drafts en producción. */

@@ -43,7 +43,7 @@ const DEMO = {
   services: [
     {
       code: 'SVC-2026-001',
-      category: 'web-design' as const,
+      category: 'radio-links' as const,
       name: 'Web corporativa multi-idioma',
       description: 'Rediseño completo con Next.js, accesibilidad WCAG 2.2 y Core Web Vitals en verde.',
       slaTier: 'gold' as const,
@@ -61,7 +61,7 @@ const DEMO = {
     },
     {
       code: 'SVC-2026-003',
-      category: 'seo' as const,
+      category: 'network' as const,
       name: 'SEO técnico y contenidos',
       description: 'Auditoría inicial, optimización on-page, informe mensual y reunión.',
       slaTier: 'silver' as const,

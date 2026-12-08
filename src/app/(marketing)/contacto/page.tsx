@@ -12,7 +12,7 @@ import {
 import { ContactForm } from '@/components/marketing/contact-form';
 
 export const metadata: Metadata = {
-  title: 'Contacto · Uxea',
+  title: 'Contacto · Uxea Soluciones',
   description:
     'Cuéntanos qué necesitas. Te respondemos en menos de 24h hábiles. Auditoría inicial sin compromiso.',
   alternates: { canonical: '/contacto' },
@@ -47,11 +47,10 @@ export default function ContactoPage() {
             <span>HABLEMOS</span>
           </p>
           <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-[var(--color-fg-strong)] leading-[1.04]">
-            Cuéntanos en qué andas.
+            Cuéntanos qué necesita tu infraestructura.
           </h1>
           <p className="text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-2xl">
-            Primera reunión sin compromiso. Si encaja, te planteamos diseño, plazos y
-            presupuesto. Si no, te decimos a quién recurrir.
+            Estudiamos tus necesidades de conectividad, instalaciones y mantenimiento para preparar una propuesta con plazos y presupuesto.
           </p>
         </div>
       </section>
@@ -112,7 +111,7 @@ export default function ContactoPage() {
                 <ContactRow
                   icon={<MapPin strokeWidth={1.5} />}
                   label="Equipo"
-                  value="España · 100% remoto"
+                  value="España · atención en instalaciones"
                 />
                 <ContactRow
                   icon={<Clock strokeWidth={1.5} />}

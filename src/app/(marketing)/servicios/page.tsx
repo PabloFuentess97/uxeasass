@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { SectionHeader } from '@/components/marketing/section-header';
 import { CtaBlock } from '@/components/marketing/cta-block';
@@ -9,9 +8,9 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { serviceList } from '@/lib/data/services';
 
 export const metadata: Metadata = {
-  title: 'Servicios · diseño web, SaaS, ecommerce y SEO',
+  title: 'Servicios · radio enlaces, fibra, cámaras, redes y telefonía IP',
   description:
-    'Seis servicios cerrados: diseño web, SaaS a medida, ecommerce, SEO, mantenimiento y branding. Para autónomos, pymes y empresas.',
+    'Radio enlaces, fibra óptica, videovigilancia, redes de datos, telefonía IP y mantenimiento para empresas.',
   alternates: { canonical: '/servicios' },
 };
 
@@ -44,13 +43,11 @@ export default function ServiciosHub() {
             <span>HUB · SERVICIOS</span>
           </p>
           <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-[var(--color-fg-strong)] leading-[1.04]">
-            Seis capacidades que combinamos
-            <br className="hidden md:block" /> según tu proyecto.
+            Infraestructura de telecomunicaciones
+            <br className="hidden md:block" /> para cada proyecto.
           </h1>
           <p className="text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-3xl">
-            Diseño web, SaaS a medida, ecommerce, SEO, mantenimiento y branding. La
-            mayoría de proyectos mezclan tres o cuatro — te ayudamos a decidir cuáles
-            encajan en tu caso.
+            Radio enlaces, fibra óptica, videovigilancia, redes de datos, telefonía IP y mantenimiento. Diseñamos una solución adaptada a cada instalación.
           </p>
         </div>
       </section>
@@ -126,27 +123,27 @@ export default function ServiciosHub() {
             {[
               {
                 step: '01',
-                title: 'Auditoría inicial',
+                title: 'Auditoría y estudio',
                 description:
                   'Visitamos, medimos, documentamos lo que hay y entendemos los objetivos reales.',
               },
               {
                 step: '02',
-                title: 'Diseño + propuesta',
+                title: 'Diseño y propuesta',
                 description:
                   'Arquitectura propuesta, alternativas con tradeoffs, plazos y precio cerrado.',
               },
               {
                 step: '03',
-                title: 'Despliegue',
+                title: 'Instalación y despliegue',
                 description:
                   'Instalación, configuración, pruebas y entrega. Documentación viva al final.',
               },
               {
                 step: '04',
-                title: 'Mantenimiento',
+                title: 'Mantenimiento y monitorización',
                 description:
-                  'Hosting gestionado, monitorización 24/7 y bolsa de horas mensuales para iterar.',
+                  'Mantenimiento preventivo y correctivo, monitorización remota y soporte con SLA.',
               },
             ].map((phase) => (
               <li

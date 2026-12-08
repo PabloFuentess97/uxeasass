@@ -157,12 +157,12 @@ const filters: FilterChip[] = [
     columnId: 'category',
     label: 'Categoría',
     options: [
-      { value: 'web-design', label: 'Diseño web' },
-      { value: 'saas', label: 'SaaS a medida' },
-      { value: 'ecommerce', label: 'Ecommerce' },
-      { value: 'seo', label: 'SEO' },
+      { value: 'radio-links', label: 'Radio enlaces' },
+      { value: 'fiber', label: 'Fibra óptica' },
+      { value: 'cctv', label: 'Videovigilancia' },
+      { value: 'network', label: 'Redes de datos' },
       { value: 'maintenance', label: 'Mantenimiento' },
-      { value: 'branding', label: 'Branding' },
+      { value: 'voip', label: 'Telefonía IP' },
     ],
   },
   {

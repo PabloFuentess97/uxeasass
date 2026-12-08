@@ -120,7 +120,7 @@ export type CustomerDetail = {
     id: string;
     code: string;
     name: string;
-    category: 'web-design' | 'saas' | 'ecommerce' | 'seo' | 'maintenance' | 'branding';
+    category: 'radio-links' | 'fiber' | 'cctv' | 'network' | 'maintenance' | 'voip';
     status: 'active' | 'pending' | 'suspended' | 'terminated';
     slaTier: 'none' | 'bronze' | 'silver' | 'gold' | 'platinum';
     monthlyFeeCents: number | null;

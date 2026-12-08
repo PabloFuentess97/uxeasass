@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
 export const SERVICE_CATEGORY = [
-  'web-design',
-  'saas',
-  'ecommerce',
-  'seo',
+  'radio-links',
+  'fiber',
+  'cctv',
+  'network',
   'maintenance',
-  'branding',
+  'voip',
 ] as const;
 
 export const SERVICE_STATUS = [

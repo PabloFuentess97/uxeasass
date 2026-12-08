@@ -10,12 +10,12 @@ import {
 } from '@/lib/db/schema';
 
 export type ServiceCategory =
-  | 'web-design'
-  | 'saas'
-  | 'ecommerce'
-  | 'seo'
+  | 'radio-links'
+  | 'fiber'
+  | 'cctv'
+  | 'network'
   | 'maintenance'
-  | 'branding';
+  | 'voip';
 
 export type ServiceStatus = 'active' | 'pending' | 'suspended' | 'terminated';
 

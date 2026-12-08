@@ -86,7 +86,7 @@ export default async function BlogIndex({
             Notas técnicas, casos y aprendizajes.
           </h1>
           <p className="text-lg md:text-xl text-[var(--color-fg-muted)] leading-relaxed max-w-3xl">
-            Lo que aprendemos en cada despliegue. Sin SEO basura, sin recetas genéricas:
+            Lo que aprendemos en cada despliegue de infraestructura:
             decisiones reales y los criterios que aplicamos al tomarlas.
           </p>
         </div>

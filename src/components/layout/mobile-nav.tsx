@@ -6,9 +6,7 @@ import { ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { MarkerUxea } from '@/components/icons/marker-uxea';
-import type { ComponentType, SVGAttributes } from 'react';
-
-type IconType = ComponentType<SVGAttributes<SVGSVGElement> & { title?: string }>;
+import type { LucideIcon as IconType } from '@/lib/data/services';
 
 type ServiceItem = {
   href: string;
@@ -58,7 +56,7 @@ export function MobileNav({ open, onOpenChange, services }: Props) {
 
           <nav className="flex-1 overflow-y-auto px-[var(--container-padding)] py-6">
             <MobileLink href="/grupo" onNavigate={() => onOpenChange(false)}>
-              Agencia
+              Empresa
             </MobileLink>
 
             <MobileSection title="Servicios">

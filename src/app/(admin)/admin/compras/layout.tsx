@@ -15,7 +15,7 @@ export default function PurchasesLayout({ children }: { children: React.ReactNod
           Compras y proveedores
         </h1>
         <p className="mt-2 text-sm text-[var(--color-fg-muted)]">
-          Gastos de la agencia, IVA soportado y renovaciones.
+          Gastos de la empresa, IVA soportado y renovaciones.
         </p>
       </header>
       <nav

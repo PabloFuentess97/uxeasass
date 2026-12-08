@@ -30,7 +30,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <footer className="relative">
         <div className="mx-auto w-full max-w-[var(--container-2xl)] px-[var(--container-padding)] py-6 flex items-center justify-between text-sm gap-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-subtle)] font-semibold">
-            UXEA · AGENCIA WEB Y SAAS · ES
+            UXEA SOLUCIONES · TELECOMUNICACIONES · ES
           </p>
           <nav className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-muted)]">
             <Link

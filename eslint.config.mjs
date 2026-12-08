@@ -5,6 +5,7 @@ export default [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     rules: {
       '@typescript-eslint/no-unused-vars': [
         'warn',
@@ -30,7 +31,7 @@ export default [
   },
   {
     // Scripts CLI usan require/console.log abundantemente
-    files: ['scripts/**/*.{ts,mts,mjs,js,cjs}'],
+    files: ['scripts/**/*.{ts,mts,mjs,js,cjs}', 'tests/fixtures/**/*.cjs'],
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
       'no-console': 'off',

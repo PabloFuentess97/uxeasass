@@ -99,15 +99,15 @@ export const SLA_TIER_LABEL: Record<
 };
 
 export const SERVICE_CATEGORY_LABEL: Record<
-  'web-design' | 'saas' | 'ecommerce' | 'seo' | 'maintenance' | 'branding',
+  'radio-links' | 'fiber' | 'cctv' | 'network' | 'maintenance' | 'voip',
   string
 > = {
-  'web-design': 'Diseño web',
-  saas: 'SaaS a medida',
-  ecommerce: 'Ecommerce',
-  seo: 'SEO',
+  'radio-links': 'Radio enlaces',
+  fiber: 'Fibra óptica',
+  cctv: 'Videovigilancia',
+  network: 'Redes de datos',
   maintenance: 'Mantenimiento',
-  branding: 'Branding',
+  voip: 'Telefonía IP',
 };
 
 export const LEAD_STATUS_LABEL: Record<

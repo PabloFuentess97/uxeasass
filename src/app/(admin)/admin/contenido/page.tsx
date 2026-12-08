@@ -26,14 +26,14 @@ const CATEGORY_TONE: Record<
   string,
   'accent' | 'info' | 'success' | 'warning' | 'default' | 'outline'
 > = {
-  'diseno-web': 'info',
-  saas: 'accent',
-  ecommerce: 'success',
-  seo: 'warning',
-  mantenimiento: 'default',
-  branding: 'outline',
-  casos: 'default',
-  agencia: 'outline',
+  'radio-enlaces': 'accent',
+  'fibra-optica': 'success',
+  videovigilancia: 'warning',
+  'redes-de-datos': 'outline',
+  'telefonia-ip': 'outline',
+  mantenimiento: 'outline',
+  casos: 'outline',
+  empresa: 'outline',
 };
 
 export default async function ContenidoPage({

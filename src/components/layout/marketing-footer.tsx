@@ -7,16 +7,16 @@ const cols = [
   {
     title: 'Servicios',
     links: [
-      { label: 'Diseño web', href: '/servicios/diseno-web' },
-      { label: 'SaaS a medida', href: '/servicios/saas' },
-      { label: 'Ecommerce', href: '/servicios/ecommerce' },
-      { label: 'SEO y rendimiento', href: '/servicios/seo' },
-      { label: 'Mantenimiento', href: '/servicios/mantenimiento' },
-      { label: 'Branding', href: '/servicios/branding' },
+      { label: "Radio enlaces", href: '/servicios/radio-enlaces' },
+      { label: "Fibra óptica", href: '/servicios/fibra-optica' },
+      { label: "Videovigilancia", href: '/servicios/videovigilancia' },
+      { label: "Redes de datos", href: '/servicios/redes-de-datos' },
+      { label: "Telefonía IP", href: '/servicios/telefonia-ip' },
+      { label: "Mantenimiento", href: '/servicios/mantenimiento' },
     ],
   },
   {
-    title: 'Agencia',
+    title: 'Empresa',
     links: [
       { label: 'Sobre nosotros', href: '/grupo' },
       { label: 'Blog', href: '/blog' },
@@ -49,14 +49,13 @@ export function MarketingFooter() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-[var(--color-fg-muted)] max-w-xs leading-relaxed">
-              Agencia de diseño web, SaaS a medida y mantenimiento. Soluciones
-              prácticas para autónomos, pymes y empresas.
+              Infraestructura de telecomunicaciones: radio enlaces, fibra, videovigilancia, redes y telefonía IP.
             </p>
 
             <ul className="mt-6 flex flex-col gap-2 text-sm text-[var(--color-fg-muted)]">
               <li className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                <span>España · 100% remoto</span>
+                <span>España</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />

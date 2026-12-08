@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState, useMemo, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { AlertCircle, FilePlus2, Plus, Trash2 } from 'lucide-react';
@@ -128,12 +129,12 @@ export function NewInvoiceForm({
           {customers.length === 0 && (
             <p className="text-xs text-[var(--color-fg-muted)] mt-1">
               No hay clientes activos. Crea uno en{' '}
-              <a
+              <Link
                 href="/admin/clientes/nuevo"
                 className="text-[var(--color-accent)] underline-offset-4 hover:underline"
               >
                 /admin/clientes/nuevo
-              </a>
+              </Link>
               .
             </p>
           )}
@@ -201,7 +202,7 @@ export function NewInvoiceForm({
                     onChange={(e) =>
                       updateLine(idx, { description: e.target.value })
                     }
-                    placeholder="Diseño web corporativa…"
+                    placeholder="Instalación de fibra óptica…"
                     maxLength={500}
                     invalid={!!fe?.[`lines.${idx}.description`]}
                     required
@@ -370,7 +371,7 @@ export function NewInvoiceForm({
 
       <footer className="flex flex-wrap items-center justify-end gap-3">
         <Button asChild variant="ghost" size="md">
-          <a href="/admin/facturas">Cancelar</a>
+          <Link href="/admin/facturas">Cancelar</Link>
         </Button>
         <SubmitButton hasCustomers={customers.length > 0} />
       </footer>

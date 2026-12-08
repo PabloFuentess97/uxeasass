@@ -47,12 +47,12 @@ export const customerStatusEnum = pgEnum('customer_status', [
 export const customerRoleEnum = pgEnum('customer_role', ['admin', 'viewer']);
 export const brandEnum = pgEnum('brand', ['uxea']);
 export const serviceCategoryEnum = pgEnum('service_category', [
-  'web-design',
-  'saas',
-  'ecommerce',
-  'seo',
+  'radio-links',
+  'fiber',
+  'cctv',
+  'network',
+  'voip',
   'maintenance',
-  'branding',
 ]);
 export const serviceStatusEnum = pgEnum('service_status', [
   'active',
