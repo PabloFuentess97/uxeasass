@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Blog · Notas técnicas, casos y aprendizajes',
   description:
-    'Conectividad, redes, IoT, telefonía IP. Notas técnicas y casos reales del equipo de Wyweb.',
+    'Conectividad, redes, IoT, telefonía IP. Notas técnicas y casos reales del equipo de Uxea.',
   alternates: { canonical: '/blog' },
 };
 

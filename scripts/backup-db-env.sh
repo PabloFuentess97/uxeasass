@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Compartido por backup y restore. Credenciales solo en el entorno del proceso.
-WYWEB_NODE=/home/hermes/uxea-cloud/.tools/node-v24.22.2-linux-x64/bin/node
-DATABASE_URL="$("$WYWEB_NODE" --env-file=/home/hermes/wyweb/.env -e 'if (!process.env.DATABASE_URL) process.exit(1); process.stdout.write(process.env.DATABASE_URL)')"
+UXEA_NODE=/home/hermes/uxea-cloud/.tools/node-v24.22.2-linux-x64/bin/node
+DATABASE_URL="$("$UXEA_NODE" --env-file=/home/hermes/uxea/.env -e 'if (!process.env.DATABASE_URL) process.exit(1); process.stdout.write(process.env.DATABASE_URL)')"
 export DATABASE_URL
-mapfile -d '' -t DB_FIELDS < <("$WYWEB_NODE" -e '
+mapfile -d '' -t DB_FIELDS < <("$UXEA_NODE" -e '
 let u;
 try { u = new URL(process.env.DATABASE_URL); } catch { process.exit(1); }
 if (!["postgres:", "postgresql:"].includes(u.protocol)) process.exit(1);

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const BACKUP_DIR = '/home/hermes/backups/wyweb';
+const BACKUP_DIR = '/home/hermes/backups/uxea';
 
 type BackupFile = { name: string; size: number; mtime: Date };
 

@@ -30,7 +30,7 @@ export function PasswordResetEmail({ name, resetUrl, expiresAt }: Props) {
   return (
     <Html lang="es">
       <Head />
-      <Preview>Restablece tu contraseña en Wyweb</Preview>
+      <Preview>Restablece tu contraseña en Uxea</Preview>
       <Tailwind>
         <Body className="bg-[#FAFAF9] font-sans text-[#0E1120] py-10">
           <Container className="max-w-[600px] bg-white border border-[#E7E5E0] rounded-[10px] p-8 mx-auto">
@@ -46,7 +46,7 @@ export function PasswordResetEmail({ name, resetUrl, expiresAt }: Props) {
             <Section className="mt-4">
               <Text className="m-0 text-[16px] leading-[1.65] text-[#0E1120]">
                 Hemos recibido una solicitud para restablecer la contraseña de tu cuenta
-                en Wyweb. Pulsa el botón inferior para fijar una nueva.
+                en Uxea. Pulsa el botón inferior para fijar una nueva.
               </Text>
             </Section>
 
@@ -77,10 +77,10 @@ export function PasswordResetEmail({ name, resetUrl, expiresAt }: Props) {
                 <strong>El enlace caduca el {expiresStr}.</strong> Si no fuiste tú quien
                 solicitó este cambio, ignora este correo y avísanos en{' '}
                 <Link
-                  href="mailto:hola@wyweb.net"
+                  href="mailto:hola@uxea.net"
                   className="text-[#3B5BDB] underline-offset-4"
                 >
-                  hola@wyweb.net
+                  hola@uxea.net
                 </Link>
                 .
               </Text>

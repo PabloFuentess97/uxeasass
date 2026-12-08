@@ -32,7 +32,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { MarkerWyweb } from '@/components/icons/marker-wyweb';
+import { MarkerUxea } from '@/components/icons/marker-uxea';
 import { UserMenu } from '@/components/layout/user-menu';
 import { cn } from '@/lib/utils';
 
@@ -197,11 +197,11 @@ export function PrivateSidebar({
           href={variant === 'staff' ? '/admin' : '/area-cliente'}
           className="flex items-center gap-2 -m-1 p-1 rounded-[var(--radius-2)] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
         >
-          <MarkerWyweb className="h-5 w-5 text-[var(--color-accent)] shrink-0" />
+          <MarkerUxea className="h-5 w-5 text-[var(--color-accent)] shrink-0" />
           {!collapsed && (
             <div className="flex flex-col gap-0 min-w-0">
               <span className="font-mono text-[12px] tracking-[0.16em] uppercase font-semibold text-[var(--color-fg-strong)] leading-none">
-                WYWEB
+                UXEA
               </span>
               <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--color-fg-subtle)] leading-none mt-0.5">
                 {variant === 'staff' ? 'BACKOFFICE' : 'ÁREA CLIENTE'}

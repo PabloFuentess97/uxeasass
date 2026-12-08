@@ -5,7 +5,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
-import { MarkerWyweb } from '@/components/icons/marker-wyweb';
+import { MarkerUxea } from '@/components/icons/marker-uxea';
 import type { ComponentType, SVGAttributes } from 'react';
 
 type IconType = ComponentType<SVGAttributes<SVGSVGElement> & { title?: string }>;
@@ -40,9 +40,9 @@ export function MobileNav({ open, onOpenChange, services }: Props) {
               onClick={() => onOpenChange(false)}
               className="flex items-center gap-2"
             >
-              <MarkerWyweb className="h-5 w-5 text-[var(--color-accent)]" />
+              <MarkerUxea className="h-5 w-5 text-[var(--color-accent)]" />
               <span className="font-mono text-sm tracking-[0.16em] uppercase font-semibold text-[var(--color-fg-strong)]">
-                WYWEB
+                UXEA
               </span>
             </Link>
             <DialogPrimitive.Close asChild>

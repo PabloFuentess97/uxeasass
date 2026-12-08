@@ -5,7 +5,7 @@ import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 
 /**
- * Piezas canónicas de formulario de wyweb.
+ * Piezas canónicas de formulario de uxea.
  * USAR SIEMPRE estas piezas en formularios nuevos para mantener el diseño
  * profesional: secciones con cabecera mono, etiquetas uppercase, feedback
  * de éxito/error y botón de envío con loading.

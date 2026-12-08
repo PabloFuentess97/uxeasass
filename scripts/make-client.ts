@@ -11,8 +11,8 @@ async function main() {
   const client = postgres(url, { max: 1 });
   const db = drizzle(client);
 
-  const email = 'cliente@wyweb.net';
-  const passwordHash = await hash('ClienteWyweb123!', {
+  const email = 'cliente@uxea.net';
+  const passwordHash = await hash('ClienteUxea123!', {
     algorithm: 2,
     memoryCost: 19456,
     timeCost: 2,

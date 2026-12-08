@@ -52,7 +52,7 @@ export function NewStaffForm() {
           type="email"
           required
           maxLength={200}
-          placeholder="marta@wyweb.es"
+          placeholder="marta@uxea.es"
           invalid={!!fieldErrors?.email}
         />
       </Field>

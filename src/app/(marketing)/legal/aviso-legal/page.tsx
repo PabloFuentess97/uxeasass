@@ -4,7 +4,7 @@ import { LegalLayout, legalNav } from '@/components/marketing/legal-layout';
 export const metadata: Metadata = {
   title: 'Aviso legal',
   description:
-    'Información legal y de identificación de Wyweb conforme a la LSSI-CE.',
+    'Información legal y de identificación de Uxea conforme a la LSSI-CE.',
   alternates: { canonical: '/legal/aviso-legal' },
   robots: { index: true, follow: true },
 };
@@ -20,7 +20,7 @@ export default function AvisoLegalPage() {
       eyebrow="LSSI-CE · LEY 34/2002"
       title="Aviso legal"
       lastUpdated="1 de mayo de 2026"
-      intro="Información legal del titular del sitio wyweb.es en cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE)."
+      intro="Información legal del titular del sitio uxea.es en cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE)."
       related={related}
     >
       <h2>1. Datos identificativos del titular</h2>
@@ -30,7 +30,7 @@ export default function AvisoLegalPage() {
       </p>
       <dl>
         <dt>Nombre comercial</dt>
-        <dd>Wyweb</dd>
+        <dd>Uxea Soluciones</dd>
         <dt>Razón social</dt>
         <dd>[Pendiente de configurar en /admin/ajustes]</dd>
         <dt>CIF / NIF</dt>
@@ -41,18 +41,18 @@ export default function AvisoLegalPage() {
         </dd>
         <dt>Email de contacto</dt>
         <dd>
-          <a href="mailto:hola@wyweb.es">hola@wyweb.es</a>
+          <a href="mailto:hola@uxea.es">hola@uxea.es</a>
         </dd>
         <dt>Sitio web</dt>
         <dd>
-          <a href="https://wyweb.es">https://wyweb.es</a>
+          <a href="https://uxea.es">https://uxea.es</a>
         </dd>
       </dl>
 
       <h2>2. Objeto del sitio web</h2>
       <p>
-        El sitio <strong>wyweb.es</strong> es la web institucional de Wyweb (en
-        adelante, &ldquo;Wyweb&rdquo;). Su finalidad es informar sobre la
+        El sitio <strong>uxea.es</strong> es la web institucional de Uxea (en
+        adelante, &ldquo;Uxea&rdquo;). Su finalidad es informar sobre la
         actividad y los servicios profesionales —diseño y desarrollo web, SaaS a
         medida, ecommerce, SEO, mantenimiento y branding— así como facilitar la
         comunicación con clientes, potenciales clientes y terceros interesados.
@@ -69,7 +69,7 @@ export default function AvisoLegalPage() {
       <ul>
         <li>
           Utilizar el sitio para fines ilícitos, lesivos de derechos o intereses
-          de Wyweb o de terceros.
+          de Uxea o de terceros.
         </li>
         <li>
           Realizar actividades publicitarias o de explotación comercial no
@@ -77,7 +77,7 @@ export default function AvisoLegalPage() {
         </li>
         <li>
           Introducir o difundir contenidos o programas (virus, código malicioso,
-          etc.) que puedan causar daños en los sistemas informáticos de Wyweb o
+          etc.) que puedan causar daños en los sistemas informáticos de Uxea o
           de terceros.
         </li>
         <li>
@@ -90,7 +90,7 @@ export default function AvisoLegalPage() {
       <p>
         Todos los contenidos del sitio (textos, fotografías, gráficos, imágenes,
         iconos, tecnología, software, así como su diseño gráfico y códigos
-        fuente) son titularidad exclusiva de Wyweb o de terceros que han
+        fuente) son titularidad exclusiva de Uxea o de terceros que han
         autorizado su uso, y están protegidos por la normativa de propiedad
         intelectual e industrial.
       </p>
@@ -98,18 +98,18 @@ export default function AvisoLegalPage() {
         Queda prohibida cualquier reproducción, distribución, comunicación
         pública, transformación o cualquier otra actividad que pueda realizarse
         con los contenidos del sitio sin la previa autorización expresa de
-        Wyweb, salvo que la legislación vigente autorice alguno de estos usos
+        Uxea, salvo que la legislación vigente autorice alguno de estos usos
         sin necesidad de consentimiento.
       </p>
       <p>
-        La marca <strong>Wyweb</strong> y los signos distintivos asociados son
+        La marca <strong>Uxea</strong> y los signos distintivos asociados son
         titularidad de la empresa y se encuentran protegidos por la legislación
         aplicable.
       </p>
 
       <h2>5. Enlaces a sitios de terceros</h2>
       <p>
-        El sitio puede contener enlaces a recursos externos. Wyweb no se
+        El sitio puede contener enlaces a recursos externos. Uxea no se
         responsabiliza del contenido, la disponibilidad ni el tratamiento de
         datos que realicen estos sitios. Recomendamos al usuario revisar las
         condiciones legales y políticas de privacidad de cada uno antes de
@@ -118,9 +118,9 @@ export default function AvisoLegalPage() {
 
       <h2>6. Exclusión de garantías y responsabilidad</h2>
       <p>
-        Wyweb trabaja para mantener el sitio operativo y libre de errores, pero
+        Uxea trabaja para mantener el sitio operativo y libre de errores, pero
         no garantiza la disponibilidad ininterrumpida ni la ausencia total de
-        fallos técnicos. Wyweb no será responsable de los daños o perjuicios
+        fallos técnicos. Uxea no será responsable de los daños o perjuicios
         derivados de interrupciones, virus o desconexiones que escapen a su
         diligencia razonable.
       </p>
@@ -132,7 +132,7 @@ export default function AvisoLegalPage() {
 
       <h2>7. Modificaciones</h2>
       <p>
-        Wyweb se reserva el derecho a modificar este aviso legal en cualquier
+        Uxea se reserva el derecho a modificar este aviso legal en cualquier
         momento. Las modificaciones serán efectivas desde su publicación en este
         sitio. Recomendamos consultar este documento periódicamente.
       </p>
@@ -150,7 +150,7 @@ export default function AvisoLegalPage() {
       <h2>9. Contacto</h2>
       <p>
         Cualquier consulta sobre este aviso legal puede dirigirse a:{' '}
-        <a href="mailto:hola@wyweb.es">hola@wyweb.es</a>.
+        <a href="mailto:hola@uxea.es">hola@uxea.es</a>.
       </p>
     </LegalLayout>
   );

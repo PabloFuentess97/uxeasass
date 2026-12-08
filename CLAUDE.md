@@ -1,6 +1,6 @@
-# Wyweb.net
+# Uxea.net
 
-App web Next.js 15 para Grupo Wyweb (Granada). Marketing público + área cliente + backoffice staff. Self-hosted en VPS propio. Español de España.
+App web Next.js 15 para Grupo Uxea (Granada). Marketing público + área cliente + backoffice staff. Self-hosted en VPS propio. Español de España.
 
 ## Commands
 

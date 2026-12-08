@@ -63,10 +63,10 @@ export default async function AreaClienteDashboard() {
               Tu cuenta de usuario aún no está vinculada a un cliente. Contacta con
               soporte en{' '}
               <a
-                href="mailto:hola@wyweb.net"
+                href="mailto:hola@uxea.net"
                 className="text-[var(--color-accent)] underline-offset-4 hover:underline"
               >
-                hola@wyweb.net
+                hola@uxea.net
               </a>{' '}
               para que activen tu acceso.
             </p>

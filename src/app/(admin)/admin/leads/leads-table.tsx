@@ -116,7 +116,7 @@ const columns: ColumnDef<AdminLeadListItem>[] = [
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <a href={`mailto:${row.original.email}?subject=Tu%20consulta%20a%20Wyweb`}>
+          <a href={`mailto:${row.original.email}?subject=Tu%20consulta%20a%20Uxea`}>
             <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
             Responder por email
           </a>

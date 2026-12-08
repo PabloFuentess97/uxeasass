@@ -220,7 +220,7 @@ export default async function PostPage({
             }
             description="Auditoría sin compromiso. Si encaja, te hacemos propuesta concreta."
             primaryCta={{ label: 'Solicitar propuesta', href: '/contacto' }}
-            secondaryCta={{ label: 'hola@wyweb.es', href: 'mailto:hola@wyweb.es' }}
+            secondaryCta={{ label: 'hola@uxea.es', href: 'mailto:hola@uxea.es' }}
           />
         </div>
       </section>
@@ -242,12 +242,12 @@ export default async function PostPage({
             },
             publisher: {
               '@type': 'Organization',
-              name: 'Wyweb',
-              url: 'https://wyweb.es',
+              name: 'Uxea',
+              url: 'https://uxea.es',
             },
             mainEntityOfPage: {
               '@type': 'WebPage',
-              '@id': `https://wyweb.es/blog/${post.slug}`,
+              '@id': `https://uxea.es/blog/${post.slug}`,
             },
             keywords: post.tags.join(', '),
             articleSection: CATEGORY_LABELS[post.category],

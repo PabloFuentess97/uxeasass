@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils';
 type Props = React.HTMLAttributes<HTMLDivElement>;
 
 /**
- * Wordmark gigante "WYWEB" para el footer.
+ * Wordmark gigante "UXEA" para el footer.
  * Tamaño fluido con clamp(), tracking ajustado, domina visualmente sin
  * desbordar.
  */
-export function WordmarkWyweb({ className, ...props }: Props) {
+export function WordmarkUxea({ className, ...props }: Props) {
   return (
     <div
       aria-hidden="true"
@@ -26,7 +26,7 @@ export function WordmarkWyweb({ className, ...props }: Props) {
           fontFeatureSettings: '"ss01"',
         }}
       >
-        WYWEB
+        UXEA
       </span>
       <span className="absolute right-2 -bottom-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--color-fg-subtle)]">
         ES · {new Date().getFullYear()}

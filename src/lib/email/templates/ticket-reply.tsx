@@ -32,7 +32,7 @@ export function TicketReplyEmail({
   ticketUrl,
 }: Props) {
   const firstName = recipientName.split(' ')[0] ?? recipientName;
-  const fromLabel = authorRole === 'staff' ? 'Equipo Wyweb' : 'Cliente';
+  const fromLabel = authorRole === 'staff' ? 'Equipo Uxea' : 'Cliente';
 
   return (
     <Html lang="es">

@@ -67,7 +67,7 @@ async function sendWelcomeEmail(opts: {
   );
   await sendEmail({
     to: opts.email,
-    subject: 'Bienvenido a Wyweb · Fija tu contraseña',
+    subject: 'Bienvenido a Uxea · Fija tu contraseña',
     html,
   });
 }

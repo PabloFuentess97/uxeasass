@@ -304,7 +304,7 @@ function InvoiceDocument({
       title={`Factura ${invoice.number}`}
       author={company.legalName}
       creator={company.legalName}
-      producer="Wyweb Self-Built BillingProvider"
+      producer="Uxea Self-Built BillingProvider"
     >
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>

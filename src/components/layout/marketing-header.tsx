@@ -16,7 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { MobileNav } from '@/components/layout/mobile-nav';
-import { MarkerWyweb } from '@/components/icons/marker-wyweb';
+import { MarkerUxea } from '@/components/icons/marker-uxea';
 import { cn } from '@/lib/utils';
 
 const services = [
@@ -84,9 +84,9 @@ export function MarketingHeader() {
             href="/"
             className="flex items-center gap-2 -m-1 p-1 rounded-[var(--radius-2)] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
           >
-            <MarkerWyweb className="h-5 w-5 text-[var(--color-accent)]" />
+            <MarkerUxea className="h-5 w-5 text-[var(--color-accent)]" />
             <span className="font-mono text-sm tracking-[0.16em] uppercase font-semibold text-[var(--color-fg-strong)]">
-              WYWEB
+              UXEA
             </span>
           </Link>
 

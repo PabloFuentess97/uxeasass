@@ -12,7 +12,7 @@ import {
 import { ContactForm } from '@/components/marketing/contact-form';
 
 export const metadata: Metadata = {
-  title: 'Contacto · Wyweb',
+  title: 'Contacto · Uxea',
   description:
     'Cuéntanos qué necesitas. Te respondemos en menos de 24h hábiles. Auditoría inicial sin compromiso.',
   alternates: { canonical: '/contacto' },
@@ -90,10 +90,10 @@ export default function ContactoPage() {
                   label="Email"
                   value={
                     <a
-                      href="mailto:hola@wyweb.net"
+                      href="mailto:hola@uxea.net"
                       className="text-[var(--color-fg-strong)] hover:text-[var(--color-accent)] transition-colors font-medium"
                     >
-                      hola@wyweb.net
+                      hola@uxea.net
                     </a>
                   }
                 />

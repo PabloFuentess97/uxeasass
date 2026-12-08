@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { ComponentType, SVGAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
-type Brand = 'uxea-soluciones' | 'wyweb' | 'uxea-cloud';
+type Brand = 'uxea-soluciones' | 'uxea' | 'uxea-cloud';
 
 type Props = {
   brand: Brand;

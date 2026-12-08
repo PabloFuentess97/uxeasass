@@ -96,7 +96,7 @@ export function CompanyForm({ defaults }: { defaults: CompanyDefaults }) {
               type="url"
               defaultValue={defaults.companyWebsite ?? ''}
               maxLength={200}
-              placeholder="https://wyweb.es"
+              placeholder="https://uxea.es"
               invalid={!!fe?.companyWebsite}
             />
           </FormField>
@@ -114,7 +114,7 @@ export function CompanyForm({ defaults }: { defaults: CompanyDefaults }) {
             type="url"
             defaultValue={defaults.companyLogoUrl ?? ''}
             maxLength={500}
-            placeholder="https://cdn.wyweb.es/logo.svg"
+            placeholder="https://cdn.uxea.es/logo.svg"
             invalid={!!fe?.companyLogoUrl}
           />
         </FormField>

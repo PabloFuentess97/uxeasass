@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     );
     await sendEmail({
       to: env.EMAIL_TO_LEADS,
-      subject: `[Wyweb] Nuevo lead web · ${data.name}${data.company ? ` (${data.company})` : ''}`,
+      subject: `[Uxea] Nuevo lead web · ${data.name}${data.company ? ` (${data.company})` : ''}`,
       html,
       replyTo: data.email,
     });
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
     );
     await sendEmail({
       to: data.email,
-      subject: 'Hemos recibido tu mensaje · Wyweb',
+      subject: 'Hemos recibido tu mensaje · Uxea',
       html,
     });
   } catch (err) {

@@ -38,17 +38,17 @@ export function LeadConfirmationEmail({ name, appUrl }: Props) {
 
             <Section className="mt-4">
               <Text className="m-0 text-[16px] leading-[1.65] text-[#0E1120]">
-                Tu mensaje ha llegado al equipo de Wyweb. Lo leemos en cuanto
+                Tu mensaje ha llegado al equipo de Uxea. Lo leemos en cuanto
                 podamos y te respondemos personalmente, normalmente <strong>en menos de
                 24 horas hábiles</strong>.
               </Text>
               <Text className="mt-3 mb-0 text-[16px] leading-[1.65] text-[#0E1120]">
                 Si lo prefieres, puedes escribirnos directamente a{' '}
                 <Link
-                  href="mailto:hola@wyweb.net"
+                  href="mailto:hola@uxea.net"
                   className="text-[#3B5BDB] underline-offset-4"
                 >
-                  hola@wyweb.net
+                  hola@uxea.net
                 </Link>{' '}
                 o llamarnos al <strong>+34 958 000 000</strong>.
               </Text>
@@ -93,7 +93,7 @@ export function LeadConfirmationEmail({ name, appUrl }: Props) {
               UXEA · GRUPO UXEA SOLUCIONES SL · GRANADA · ES
             </Text>
             <Text className="mt-1 text-[11px] text-[#78716C] m-0">
-              Recibes este email porque has rellenado el formulario en wyweb.net.
+              Recibes este email porque has rellenado el formulario en uxea.net.
             </Text>
           </Container>
         </Body>

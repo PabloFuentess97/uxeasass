@@ -2,13 +2,13 @@
 
 ## Activación
 
-1. Crear cuenta Resend. Añadir y verificar el dominio remitente (`wyweb.net` o un subdominio propio), publicando los registros DNS que indique Resend (SPF/DKIM; se recomienda DMARC). Crear una API key con permiso de envío para ese dominio.
+1. Crear cuenta Resend. Añadir y verificar el dominio remitente (`uxea.net` o un subdominio propio), publicando los registros DNS que indique Resend (SPF/DKIM; se recomienda DMARC). Crear una API key con permiso de envío para ese dominio.
 2. Crear/activar la cuenta Stripe, completar los datos de negocio y cuenta bancaria para recibir fondos. Probar primero con claves de test; en producción utilizar las claves del modo live.
 3. Configurar en `.env` del servidor:
 
 ```dotenv
 RESEND_API_KEY=re_...
-EMAIL_FROM="Wyweb <noreply@wyweb.net>"
+EMAIL_FROM="Uxea <noreply@uxea.net>"
 STRIPE_SECRET_KEY=sk_live_...
 STRIPE_WEBHOOK_SECRET=whsec_...
 NEXT_PUBLIC_APP_URL=https://tu-dominio-publico

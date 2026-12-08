@@ -21,14 +21,14 @@ Solo staff_admin. Cada dump tiene un botón Restaurar con dos pasos:
 escribir exactamente RESTAURAR y confirmar definitivamente. La acción vuelve
 a validar ambos datos y rechaza llamadas sin confirmación. Los únicos archivos
 permitidos son nombres simples .dump existentes, no vacíos, regulares y sin
-enlaces simbólicos dentro de /home/hermes/backups/wyweb.
+enlaces simbólicos dentro de /home/hermes/backups/uxea.
 
 Se restaura también minio-<misma fecha>.tar.gz si existe; el diálogo avisa cuando
 no hay pareja y se conserva MinIO. El script admite un tar opcional:
 
 ```sh
-bash scripts/restore-backup.sh /home/hermes/backups/wyweb/postgres-FECHA.dump \
-  /home/hermes/backups/wyweb/minio-FECHA.tar.gz
+bash scripts/restore-backup.sh /home/hermes/backups/uxea/postgres-FECHA.dump \
+  /home/hermes/backups/uxea/minio-FECHA.tar.gz
 ```
 
 No ejecutar este comando como prueba. Para una restauración real, detener las
@@ -51,7 +51,7 @@ del .env y se pasan mediante PGPASSWORD, sin incluirlas en argumentos ni logs.
 Un bloqueo evita dos restores simultáneos. El límite de la acción es 600 segundos;
 el proceso timeout termina el grupo de subprocesos a los 590 segundos.
 
-Log: /home/hermes/backups/wyweb/restore.log. Si falla MinIO tras restaurar la
+Log: /home/hermes/backups/uxea/restore.log. Si falla MinIO tras restaurar la
 base de datos, no hay rollback automático conjunto: revisar el log y usar la
 pareja pre-restore para recuperar ambos recursos. La acción invalida el layout
 /admin tras completar la restauración.

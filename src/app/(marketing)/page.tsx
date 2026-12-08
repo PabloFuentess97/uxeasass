@@ -103,16 +103,16 @@ const blogTeasers = [
   },
 ] as const;
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://wyweb.net';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://uxea.net';
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${APP_URL}/#organization`,
-  name: 'Wyweb',
+  name: 'Uxea',
   url: APP_URL,
   logo: `${APP_URL}/og-default.png`,
-  email: 'hola@wyweb.net',
+  email: 'hola@uxea.net',
   foundingDate: '2020',
   description:
     'Agencia de diseño web, SaaS a medida, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas.',
@@ -128,7 +128,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   '@id': `${APP_URL}/#website`,
   url: APP_URL,
-  name: 'Wyweb',
+  name: 'Uxea',
   inLanguage: 'es-ES',
   publisher: { '@id': `${APP_URL}/#organization` },
 } as const;
@@ -343,7 +343,7 @@ export default function HomePage() {
             }
             description="Primera reunión sin compromiso. Si encaja, te planteamos diseño, plazos y presupuesto. Si no, te decimos a quién recurrir."
             primaryCta={{ label: 'Solicitar propuesta', href: '/contacto' }}
-            secondaryCta={{ label: 'hola@wyweb.net', href: 'mailto:hola@wyweb.net' }}
+            secondaryCta={{ label: 'hola@uxea.net', href: 'mailto:hola@uxea.net' }}
           />
         </div>
       </section>

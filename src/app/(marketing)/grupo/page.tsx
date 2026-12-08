@@ -24,7 +24,7 @@ import { CtaBlock } from '@/components/marketing/cta-block';
 export const metadata: Metadata = {
   title: 'La agencia',
   description:
-    'Wyweb es una agencia de diseño web, SaaS a medida y mantenimiento. Equipo pequeño, foco técnico y entrega medible.',
+    'Uxea es una agencia de diseño web, SaaS a medida y mantenimiento. Equipo pequeño, foco técnico y entrega medible.',
   alternates: { canonical: '/grupo' },
 };
 
@@ -70,7 +70,7 @@ const values = [
 const timeline = [
   {
     year: '2020',
-    title: 'Wyweb nace',
+    title: 'Uxea nace',
     description:
       'Empezamos como freelance haciendo webs para autónomos y pymes locales. Una al mes, todo a mano.',
   },
@@ -218,8 +218,8 @@ export default function GrupoPage() {
             description="Primera reunión sin compromiso. Si encaja, te planteamos diseño, plazos y presupuesto."
             primaryCta={{ label: 'Solicitar propuesta', href: '/contacto' }}
             secondaryCta={{
-              label: 'hola@wyweb.net',
-              href: 'mailto:hola@wyweb.net',
+              label: 'hola@uxea.net',
+              href: 'mailto:hola@uxea.net',
             }}
           />
         </div>

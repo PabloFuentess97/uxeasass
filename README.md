@@ -1,6 +1,6 @@
-# Wyweb — SaaS para agencias de diseño y desarrollo web
+# Uxea — SaaS para agencias de diseño y desarrollo web
 
-Plataforma SaaS **self-hosted** para la agencia **Wyweb** (Granada): web pública de marketing, **área de cliente** B2B y **backoffice multi-rol**, con facturación propia, contratos con firma, presupuestos, proyectos, monitorización, compras/proveedores, beneficio (P&L), backups y credenciales cifradas. Todo en un único proyecto **Next.js 16** con motor de facturación propio y factura electrónica preparada para **VeriFactu**.
+Plataforma SaaS **self-hosted** para la agencia **Uxea** (Granada): web pública de marketing, **área de cliente** B2B y **backoffice multi-rol**, con facturación propia, contratos con firma, presupuestos, proyectos, monitorización, compras/proveedores, beneficio (P&L), backups y credenciales cifradas. Todo en un único proyecto **Next.js 16** con motor de facturación propio y factura electrónica preparada para **VeriFactu**.
 
 > 🇪🇸 100% en español · 100% self-hosted · sin dependencia de terceros para la operativa diaria
 
@@ -22,7 +22,7 @@ Plataforma SaaS **self-hosted** para la agencia **Wyweb** (Granada): web públic
 
 ## ✨ Qué es
 
-Wyweb es el sistema de gestión completo de una agencia de diseño web y desarrollo SaaS. Cubre el ciclo entero del negocio: **captar** (marketing + leads), **vender** (presupuestos + contratos firmables), **facturar y cobrar** (facturas + PDF + enlaces de pago Stripe + recurrentes), **entregar** (proyectos + hitos + tickets), **controlar costes** (compras + proveedores + suscripciones) y **medir** (beneficio real, NPS, monitorización).
+Uxea es el sistema de gestión completo de una agencia de diseño web y desarrollo SaaS. Cubre el ciclo entero del negocio: **captar** (marketing + leads), **vender** (presupuestos + contratos firmables), **facturar y cobrar** (facturas + PDF + enlaces de pago Stripe + recurrentes), **entregar** (proyectos + hitos + tickets), **controlar costes** (compras + proveedores + suscripciones) y **medir** (beneficio real, NPS, monitorización).
 
 Tres interfaces en una misma aplicación:
 
@@ -30,7 +30,7 @@ Tres interfaces en una misma aplicación:
 |---|---|---|
 | **Marketing** (`/`) | Cualquiera | Web pública, blog, contacto |
 | **Área cliente** (`/area-cliente`) | Clientes | Panel B2B con todo lo suyo |
-| **Backoffice** (`/admin`) | Equipo Wyweb | Gestión completa multi-rol |
+| **Backoffice** (`/admin`) | Equipo Uxea | Gestión completa multi-rol |
 
 ---
 
@@ -174,12 +174,12 @@ cp .env.example .env
 
 | Variable | Obligatoria | Descripción |
 |---|---|---|
-| `DATABASE_URL` | ✅ | Conexión PostgreSQL, ej. `postgres://wyweb:password@localhost:5432/wyweb` |
+| `DATABASE_URL` | ✅ | Conexión PostgreSQL, ej. `postgres://uxea:password@localhost:5432/uxea` |
 | `AUTH_SECRET` | ✅ | Secreto de Auth.js (≥32 chars). Genera con `openssl rand -base64 48` |
 | `AUTH_URL` | — | URL base para Auth.js |
 | `AUTH_TRUST_HOST` | — | `true` detrás de reverse proxy |
 | `RESEND_API_KEY` | — | Clave de Resend para email transaccional (sin ella, email en noop) |
-| `EMAIL_FROM` | — | Remitente, ej. `Wyweb <noreply@wyweb.net>` |
+| `EMAIL_FROM` | — | Remitente, ej. `Uxea <noreply@uxea.net>` |
 | `EMAIL_TO_LEADS` | — | Destinatario de leads del formulario |
 | `S3_ENDPOINT` / `S3_REGION` | ✅* | Endpoint y región del storage S3 (MinIO) |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | ✅* | Credenciales del bucket |
@@ -193,7 +193,7 @@ cp .env.example .env
 | `STRIPE_WEBHOOK_SECRET` | — | Secreto del webhook de Stripe |
 | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | — | Error tracking (opcional) |
 | `NEXT_PUBLIC_APP_URL` | ✅ | URL pública de la app |
-| `NEXT_PUBLIC_BRAND` | — | Marca (default `wyweb`) |
+| `NEXT_PUBLIC_BRAND` | — | Marca (default `uxea`) |
 | `GITHUB_REPO_URL` / `GITHUB_DEFAULT_BRANCH` | — | Para enlaces "Editar en GitHub" |
 
 \* Obligatorias para la funcionalidad asociada (facturación con PDF, cifrado, cron).
@@ -224,17 +224,17 @@ openssl rand -base64 32
 
 Despliegue de referencia (VPS Ubuntu 24.04 con Caddy):
 
-1. **PostgreSQL**: base `wyweb` + rol `wyweb`.
+1. **PostgreSQL**: base `uxea` + rol `uxea`.
 2. **MinIO**: servicio systemd `minio` expuesto vía subdominio público.
-3. **App**: servicio systemd `wyweb` (puerto 3009) con `EnvironmentFile=/home/hermes/wyweb/.env`.
-4. **Caddy**: reverse proxy `wyweb.floxio.org` → `localhost:3009` (HTTPS automático).
+3. **App**: servicio systemd `uxea` (puerto 3009) con `EnvironmentFile=/home/hermes/uxea/.env`.
+4. **Caddy**: reverse proxy `uxea.floxio.org` → `localhost:3009` (HTTPS automático).
 5. **Build**: `pnpm build` (usa **Webpack**, no Turbopack, por un fallo con Google Fonts) y reinicio del servicio.
 
 ```bash
 pnpm install
 pnpm db:generate && pnpm db:migrate
 pnpm build
-sudo systemctl restart wyweb
+sudo systemctl restart uxea
 ```
 
 ### Cron jobs (crontab del VPS)
@@ -258,8 +258,8 @@ sudo systemctl restart wyweb
 ### Pasos
 
 ```bash
-git clone https://github.com/PabloFuentess97/wywebsassv2.git
-cd wywebsassv2
+git clone https://github.com/PabloFuentess97/uxeasassv2.git
+cd uxeasassv2
 pnpm install
 cp .env.example .env          # rellena DATABASE_URL y AUTH_SECRET
 pnpm db:generate && pnpm db:migrate
@@ -269,8 +269,8 @@ pnpm dev                       # http://localhost:3000
 ### Sembrar cuentas
 
 ```bash
-pnpm tsx scripts/make-staff.ts   # crea admin@wyweb.net (staff_admin)
-pnpm tsx scripts/make-client.ts  # crea cliente@wyweb.net (client_admin)
+pnpm tsx scripts/make-staff.ts   # crea admin@uxea.net (staff_admin)
+pnpm tsx scripts/make-client.ts  # crea cliente@uxea.net (client_admin)
 ```
 
 ### Scripts
@@ -303,7 +303,7 @@ Reforzado en dos capas: middleware de rutas (`src/proxy.ts`) + `requireStaff()` 
 ## 📁 Estructura del proyecto
 
 ```
-wyweb/
+uxea/
 ├── content/blog/                 # Posts MDX
 ├── docs/                         # Documentación por feature
 ├── drizzle/migrations/           # Migraciones SQL versionadas
@@ -354,12 +354,12 @@ wyweb/
 
 ## 📝 Licencia
 
-Propietario · Wyweb · Todos los derechos reservados.
+Propietario · Uxea · Todos los derechos reservados.
 
 ---
 
 <div align="center">
 
-**Made with care in 🇪🇸 by [Wyweb](https://wyweb.floxio.org)**
+**Made with care in 🇪🇸 by [Uxea](https://uxea.floxio.org)**
 
 </div>

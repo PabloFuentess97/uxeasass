@@ -97,7 +97,7 @@ async function main() {
         ...DEMO.customer,
         country: 'ES',
         status: 'active',
-        brand: 'wyweb',
+        brand: 'uxea',
       })
       .returning({ id: customers.id });
     customerId = created!.id;

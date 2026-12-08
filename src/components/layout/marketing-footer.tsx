@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { MarkerWyweb } from '@/components/icons/marker-wyweb';
-import { WordmarkWyweb } from '@/components/marketing/wordmark-wyweb';
+import { MarkerUxea } from '@/components/icons/marker-uxea';
+import { WordmarkUxea } from '@/components/marketing/wordmark-uxea';
 
 const cols = [
   {
@@ -43,9 +43,9 @@ export function MarketingFooter() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2">
-              <MarkerWyweb className="h-6 w-6 text-[var(--color-accent)]" />
+              <MarkerUxea className="h-6 w-6 text-[var(--color-accent)]" />
               <span className="font-mono text-base tracking-[0.16em] uppercase font-semibold text-[var(--color-fg-strong)]">
-                WYWEB
+                UXEA
               </span>
             </Link>
             <p className="mt-4 text-sm text-[var(--color-fg-muted)] max-w-xs leading-relaxed">
@@ -61,10 +61,10 @@ export function MarketingFooter() {
               <li className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
                 <a
-                  href="mailto:hola@wyweb.net"
+                  href="mailto:hola@uxea.net"
                   className="hover:text-[var(--color-fg-strong)] transition-colors"
                 >
-                  hola@wyweb.net
+                  hola@uxea.net
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -119,13 +119,13 @@ export function MarketingFooter() {
 
         {/* Wordmark gigante */}
         <div className="mt-20 border-t border-[var(--color-border)] pt-8">
-          <WordmarkWyweb />
+          <WordmarkUxea />
         </div>
 
         {/* Legal bar */}
         <div className="mt-8 flex flex-col gap-3 border-t border-[var(--color-border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-subtle)]">
-            © {year} · Wyweb · CIF pendiente de configurar
+            © {year} · Uxea Soluciones · CIF pendiente de configurar
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-subtle)]">
             Hecho en España

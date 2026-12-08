@@ -1,4 +1,4 @@
-# Runbook · Wyweb
+# Runbook · Uxea
 
 Procedimientos operativos para incidentes y mantenimiento. Imprime esto el
 día del go-live y tenlo a mano. Actualízalo cada vez que descubras algo nuevo
@@ -21,14 +21,14 @@ durante un incidente.
 
 | Recurso              | Cómo entrar                                          |
 | -------------------- | ---------------------------------------------------- |
-| VPS Hetzner SSH      | `ssh deploy@wyweb.net` (clave en gestor de contraseñas) |
-| Coolify panel        | https://coolify.wyweb.net (admin pwd en vault)        |
+| VPS Hetzner SSH      | `ssh deploy@uxea.net` (clave en gestor de contraseñas) |
+| Coolify panel        | https://coolify.uxea.net (admin pwd en vault)        |
 | Hetzner Robot        | https://robot.hetzner.com (cuenta org + 2FA)         |
 | Cloudflare DNS       | https://dash.cloudflare.com (cuenta org + 2FA)       |
 | Resend (email)       | https://resend.com (cuenta org + 2FA)                |
-| MinIO consola        | https://s3-console.wyweb.net (basic auth + creds)     |
-| Glitchtip            | https://errors.wyweb.net                              |
-| Plausible            | https://analytics.wyweb.net                           |
+| MinIO consola        | https://s3-console.uxea.net (basic auth + creds)     |
+| Glitchtip            | https://errors.uxea.net                              |
+| Plausible            | https://analytics.uxea.net                           |
 
 ---
 
@@ -40,11 +40,11 @@ durante un incidente.
 2. Si los logs están vacíos: el container está caído. **Restart** desde Coolify.
 3. Si logs muestran `connection refused` a DB:
    ```bash
-   ssh deploy@wyweb.net
-   docker ps | grep wyweb-net-db
-   docker logs --tail 100 wyweb-net-db
+   ssh deploy@uxea.net
+   docker ps | grep uxea-net-db
+   docker logs --tail 100 uxea-net-db
    ```
-   Si DB está caída → `docker restart wyweb-net-db` → la app se recupera sola
+   Si DB está caída → `docker restart uxea-net-db` → la app se recupera sola
    en ≤ 30s gracias al healthcheck.
 4. Si DB OK pero app sigue fallando: rollback a la versión anterior:
    - Coolify → app → **Deployments** → click en el deploy previo → **Restore**.
@@ -89,7 +89,7 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
 
 1. Verifica con un usuario de prueba:
    ```bash
-   curl -X POST https://wyweb.net/api/auth/callback/credentials \
+   curl -X POST https://uxea.net/api/auth/callback/credentials \
      -d 'email=tu@email.com&password=correcta'
    ```
 2. Logs de la app → busca errores en el callback `signIn`.
@@ -111,8 +111,8 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
    ```
 3. Si MinIO está caído → la emisión funciona pero el PDF no se genera. Revisa:
    ```bash
-   docker logs wyweb-net-minio --tail 100
-   curl https://s3.wyweb.net/minio/health/live
+   docker logs uxea-net-minio --tail 100
+   curl https://s3.uxea.net/minio/health/live
    ```
 4. **No bajes manualmente el contador** — emite en una nueva serie si necesitas
    un número provisional.
@@ -121,14 +121,14 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
 
 1. Verifica que el bucket existe:
    ```bash
-   docker exec wyweb-net-minio mc alias set local http://localhost:9000 \
+   docker exec uxea-net-minio mc alias set local http://localhost:9000 \
      $MINIO_ROOT_USER $MINIO_ROOT_PASSWORD
-   docker exec wyweb-net-minio mc ls local/wyweb-net/invoices/ | head
+   docker exec uxea-net-minio mc ls local/uxea-net/invoices/ | head
    ```
 2. Si los archivos están pero las URLs firmadas dan 403:
-   - Revisa `MINIO_SERVER_URL` env var (debe ser `https://s3.wyweb.net`).
+   - Revisa `MINIO_SERVER_URL` env var (debe ser `https://s3.uxea.net`).
    - Revisa que la service account de S3 que usa la app tiene permisos
-     `s3:GetObject` sobre `wyweb-net/*`.
+     `s3:GetObject` sobre `uxea-net/*`.
 3. Re-emite la factura → genera nuevo PDF (la anterior queda emitida pero
    sin PDF — anota issue para limpiar luego).
 
@@ -141,8 +141,8 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
 1. Resend dashboard → **Logs** → buscar fallos del último día.
 2. Verifica DKIM/SPF/DMARC del dominio:
    ```bash
-   dig TXT wyweb.net
-   dig TXT _dmarc.wyweb.net
+   dig TXT uxea.net
+   dig TXT _dmarc.uxea.net
    ```
 3. Si Resend está OK → el problema puede ser greylisting del receptor.
    Reintentar manualmente desde el panel de Resend.
@@ -154,7 +154,7 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
 1. Coolify logs del último deploy → busca `[db-migrate]` o `migration failed`.
 2. Si el error es por columna duplicada o constraint:
    ```bash
-   docker exec -it wyweb-net-db psql -U wyweb -d wyweb
+   docker exec -it uxea-net-db psql -U uxea -d uxea
    # Compara schema actual vs esperado
    \d <tabla_problema>
    ```
@@ -170,7 +170,7 @@ Sigue [docs/backups.md §7](./backups.md#7-runbook-de-incidente-pérdida-de-dato
 1. Coolify no incluye cron jobs nativos para apps. Si usas un cron externo
    (ej. `cron-job.org` o un cron en el host) verifica que llama a:
    ```
-   POST https://wyweb.net/api/cron/sla-check
+   POST https://uxea.net/api/cron/sla-check
    Authorization: Bearer <CRON_SECRET>
    ```
 2. Logs de la app → busca `[cron/sla]`.
@@ -211,7 +211,7 @@ Frecuencia: trimestral.
 
 Recomendado para aplicar updates del kernel:
 ```bash
-ssh deploy@wyweb.net
+ssh deploy@uxea.net
 sudo apt-get update && sudo apt-get upgrade -y
 sudo reboot
 ```
@@ -225,10 +225,10 @@ Si quieres zero-downtime puedes mover el DNS a un VPS standby por 5 min.
 
 ```bash
 # Ver logs de la app en vivo
-ssh deploy@wyweb.net "docker logs -f wyweb-net-app --tail 100"
+ssh deploy@uxea.net "docker logs -f uxea-net-app --tail 100"
 
 # Conectar a la BD
-ssh deploy@wyweb.net "docker exec -it wyweb-net-db psql -U wyweb -d wyweb"
+ssh deploy@uxea.net "docker exec -it uxea-net-db psql -U uxea -d uxea"
 
 # Ver clientes activos
 SELECT count(*) FROM customers WHERE status = 'active' AND deleted_at IS NULL;
@@ -239,17 +239,17 @@ FROM audit_log
 ORDER BY created_at DESC LIMIT 10;
 
 # Disco usado por DB
-docker exec wyweb-net-db psql -U wyweb -d wyweb -c \
+docker exec uxea-net-db psql -U uxea -d uxea -c \
   "SELECT pg_size_pretty(pg_database_size('uxea_net'));"
 
 # Disco del VPS
-ssh deploy@wyweb.net "df -h"
+ssh deploy@uxea.net "df -h"
 
 # RAM/CPU
-ssh deploy@wyweb.net "docker stats --no-stream"
+ssh deploy@uxea.net "docker stats --no-stream"
 
 # Reiniciar app
-ssh deploy@wyweb.net "docker restart wyweb-net-app"
+ssh deploy@uxea.net "docker restart uxea-net-app"
 
 # Smoke test producción (fuera del VPS, desde tu local)
 pnpm smoke:prod

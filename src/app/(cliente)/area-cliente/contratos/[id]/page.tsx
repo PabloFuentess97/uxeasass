@@ -27,7 +27,7 @@ export default async function ContractPage({ params }: { params: Promise<{ id: s
         data.contract.status === 'sent' ? (
           expired ? (
             <p role="status" className="text-sm text-[var(--color-warning)]">
-              La vigencia de este contrato ha finalizado. Contacta con Wyweb para solicitar uno
+              La vigencia de este contrato ha finalizado. Contacta con Uxea para solicitar uno
               actualizado.
             </p>
           ) : (

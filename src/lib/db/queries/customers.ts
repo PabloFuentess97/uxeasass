@@ -103,7 +103,7 @@ export type CustomerDetail = {
     country: string;
     iban: string | null;
     status: CustomerStatus;
-    brand: 'uxea-soluciones' | 'wyweb' | 'uxea-cloud';
+    brand: 'uxea-soluciones' | 'uxea' | 'uxea-cloud';
     notes: string | null;
     createdAt: Date;
     updatedAt: Date;

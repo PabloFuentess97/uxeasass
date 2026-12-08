@@ -34,7 +34,7 @@ export default async function NuevoStaffPage() {
           Crear cuenta staff
         </h1>
         <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-          Para miembros del equipo de Wyweb. La cuenta se crea sin contraseña — el
+          Para miembros del equipo de Uxea. La cuenta se crea sin contraseña — el
           usuario recibe un email para fijar la suya en 7 días.
         </p>
       </header>

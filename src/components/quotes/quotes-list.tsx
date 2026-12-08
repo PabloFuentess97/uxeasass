@@ -22,7 +22,7 @@ export function QuotesList({
         description={
           staff
             ? 'Crea un presupuesto y envíalo al cliente para que pueda aceptarlo.'
-            : 'Aquí aparecerán los presupuestos que Wyweb te envíe para su revisión.'
+            : 'Aquí aparecerán los presupuestos que Uxea te envíe para su revisión.'
         }
       />
     );

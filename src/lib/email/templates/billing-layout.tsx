@@ -43,7 +43,7 @@ export function BillingLayout({
           }}
         >
           <Text style={{ color: '#3B5BDB', fontSize: 28, fontWeight: 800 }}>
-            wyweb<span style={{ color: '#0E1120' }}>.</span>
+            uxea<span style={{ color: '#0E1120' }}>.</span>
           </Text>
           <Heading>{title}</Heading>
           {children}
@@ -52,7 +52,7 @@ export function BillingLayout({
               Ir al área de cliente
             </Link>
           </Text>
-          <Text style={{ color: '#78716C', fontSize: 12 }}>Wyweb · Grupo UXEA Soluciones SL</Text>
+          <Text style={{ color: '#78716C', fontSize: 12 }}>Uxea · Grupo UXEA Soluciones SL</Text>
         </Container>
       </Body>
     </Html>

@@ -26,14 +26,14 @@ No editar manualmente las huellas ni compartir esta cadena entre emisores difere
 ## Formato local v1
 
 SHA-256 UTF-8 de JSON.stringify de la tupla ordenada:
-`["wyweb-verifactu-v1", companyCif, series, number, issuedAt, totalCents, prevHash || ""]`.
+`["uxea-verifactu-v1", companyCif, series, number, issuedAt, totalCents, prevHash || ""]`.
 Fecha YYYY-MM-DD persistida, importe entero en céntimos, huella hexadecimal minúscula.
 Este formato es determinista y evita colisiones por separadores; no implementa la
 cadena canónica oficial AEAT. El NIF forma parte del cálculo pero no se congela en
 una columna fiscal independiente: el archivo fiscal definitivo requerirá una instantánea del emisor.
 
 QR PNG con margen de cuatro módulos y corrección M, a 35 × 35 mm en el PDF.
-URL fija HTTPS `https://wyweb.floxio.org/api/verifactu/verificar`:
+URL fija HTTPS `https://uxea.floxio.org/api/verifactu/verificar`:
 - `n`: JSON de `[series, number]`, codificado con URLSearchParams. El número del repo ya contiene serie.
 - `h`: huella completa.
 - `t`: total en céntimos.

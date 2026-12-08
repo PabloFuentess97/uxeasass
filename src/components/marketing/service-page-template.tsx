@@ -194,7 +194,7 @@ export function ServicePageTemplate({ service }: Props) {
             }
             description="Sin compromiso ni alta. Si encaja, planteamos arquitectura, plazos y SLA. Si no, te decimos a quién recurrir."
             primaryCta={{ label: 'Solicitar propuesta', href: '/contacto' }}
-            secondaryCta={{ label: 'hola@wyweb.net', href: 'mailto:hola@wyweb.net' }}
+            secondaryCta={{ label: 'hola@uxea.net', href: 'mailto:hola@uxea.net' }}
           />
         </div>
       </section>
@@ -210,9 +210,9 @@ export function ServicePageTemplate({ service }: Props) {
             description: service.lead,
             provider: {
               '@type': 'Organization',
-              name: 'Wyweb',
-              url: 'https://wyweb.net',
-              email: 'hola@wyweb.net',
+              name: 'Uxea',
+              url: 'https://uxea.net',
+              email: 'hola@uxea.net',
               address: {
                 '@type': 'PostalAddress',
                 addressCountry: 'ES',

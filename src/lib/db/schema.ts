@@ -45,7 +45,7 @@ export const customerStatusEnum = pgEnum('customer_status', [
   'archived',
 ]);
 export const customerRoleEnum = pgEnum('customer_role', ['admin', 'viewer']);
-export const brandEnum = pgEnum('brand', ['wyweb']);
+export const brandEnum = pgEnum('brand', ['uxea']);
 export const serviceCategoryEnum = pgEnum('service_category', [
   'web-design',
   'saas',
@@ -181,7 +181,7 @@ export const customers = pgTable(
     country: text('country').notNull().default('ES'),
     iban: text('iban'),
     status: customerStatusEnum('status').notNull().default('active'),
-    brand: brandEnum('brand').notNull().default('wyweb'),
+    brand: brandEnum('brand').notNull().default('uxea'),
     notes: text('notes'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -531,7 +531,7 @@ export const settings = pgTable('settings', {
   verifactuEnabled: boolean('verifactu_enabled').notNull().default(false),
   verifactuMode: text('verifactu_mode').notNull().default('no-verifactu'),
   // Empresa
-  companyLegalName: text('company_legal_name').notNull().default('Wyweb S.L.'),
+  companyLegalName: text('company_legal_name').notNull().default('Uxea S.L.'),
   companyTradeName: text('company_trade_name'),
   companyCif: text('company_cif').notNull().default(''),
   companyEmail: citext('company_email').notNull().default(''),
@@ -561,8 +561,8 @@ export const settings = pgTable('settings', {
     .notNull()
     .default(30),
   // Email
-  emailFromName: text('email_from_name').notNull().default('Wyweb'),
-  emailFromAddress: citext('email_from_address').notNull().default('no-reply@wyweb.net'),
+  emailFromName: text('email_from_name').notNull().default('Uxea'),
+  emailFromAddress: citext('email_from_address').notNull().default('no-reply@uxea.net'),
   emailReplyTo: citext('email_reply_to'),
   emailFooterHtml: text('email_footer_html'),
   // Plantillas custom: { [key]: { subject: string, body: string } }

@@ -19,20 +19,20 @@ const mono = JetBrains_Mono({
   weight: ['400', '500', '600'],
 });
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://wyweb.net';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://uxea.net';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Wyweb — Agencia web y SaaS a medida',
-    template: '%s | Wyweb',
+    default: 'Uxea Soluciones — Agencia web y SaaS a medida',
+    template: '%s | Uxea',
   },
   description:
     'Diseño web, desarrollo de SaaS, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas. Soluciones a medida con resultados medibles.',
   metadataBase: new URL(APP_URL),
-  applicationName: 'Wyweb',
-  authors: [{ name: 'Wyweb', url: APP_URL }],
-  creator: 'Wyweb',
-  publisher: 'Wyweb',
+  applicationName: 'Uxea',
+  authors: [{ name: 'Uxea', url: APP_URL }],
+  creator: 'Uxea',
+  publisher: 'Uxea',
   keywords: [
     'agencia web',
     'diseño web',
@@ -56,8 +56,8 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_ES',
     url: APP_URL,
-    siteName: 'Wyweb',
-    title: 'Wyweb — Agencia web y SaaS a medida',
+    siteName: 'Uxea',
+    title: 'Uxea — Agencia web y SaaS a medida',
     description:
       'Diseño web, SaaS a medida, ecommerce, SEO y mantenimiento. Para autónomos, pymes y empresas.',
     images: [
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
         url: '/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Wyweb — Agencia web y SaaS a medida',
+        alt: 'Uxea — Agencia web y SaaS a medida',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wyweb — Agencia web y SaaS a medida',
+    title: 'Uxea — Agencia web y SaaS a medida',
     description:
       'Diseño web, SaaS, ecommerce, SEO y mantenimiento para empresas españolas.',
     images: ['/og-default.png'],

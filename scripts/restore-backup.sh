@@ -2,7 +2,7 @@
 # Uso: restore-backup.sh archivo.dump [minio.tar.gz]
 set -euo pipefail
 umask 077
-BACKUP_DIR=/home/hermes/backups/wyweb
+BACKUP_DIR=/home/hermes/backups/uxea
 mkdir -p "$BACKUP_DIR"
 exec >>"$BACKUP_DIR/restore.log" 2>&1
 trap 'echo "[$(date -Is)] ERROR: restauración incompleta; revisar copia pre-restore."' ERR
@@ -38,11 +38,11 @@ with tarfile.open(sys.argv[1], 'r:gz') as archive:
             raise ValueError('Miembro MinIO no permitido')
 PY
 fi
-source /home/hermes/wyweb/scripts/backup-db-env.sh
+source /home/hermes/uxea/scripts/backup-db-env.sh
 pg_restore --list "$DUMP" >/dev/null
 # No continuar si falla cualquiera de las dos copias previas.
 echo "[$(date -Is)] Inicio de restauración: $(basename -- "$DUMP")"
-bash /home/hermes/wyweb/scripts/backup.sh --pre-restore
+bash /home/hermes/uxea/scripts/backup.sh --pre-restore
 pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction -d "$DB_CONNECTION" "$DUMP"
 if [[ -n "${ARCHIVE:-}" ]]; then
   tar --extract --gzip --file="$ARCHIVE" --directory=/srv/minio --no-same-owner --no-same-permissions

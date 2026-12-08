@@ -9,8 +9,8 @@ type Props = {
 };
 
 export function BrowserFrame({
-  url = 'wyweb.com',
-  title = 'Wyweb · Diseño y desarrollo web',
+  url = 'uxea.com',
+  title = 'Uxea · Diseño y desarrollo web',
   children,
   className,
 }: Props) {

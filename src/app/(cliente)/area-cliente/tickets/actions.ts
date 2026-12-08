@@ -151,7 +151,7 @@ export async function createTicketAction(
     );
     await sendEmail({
       to: env.EMAIL_TO_LEADS,
-      subject: `[Wyweb] Nuevo ticket ${number} · ${data.priority.toUpperCase()} · ${data.subject}`,
+      subject: `[Uxea] Nuevo ticket ${number} · ${data.priority.toUpperCase()} · ${data.subject}`,
       html,
       replyTo: session.user.email,
     });
@@ -238,7 +238,7 @@ export async function addTicketMessageAction(
   // Email al staff asignado (si lo hay) o al buzón general
   try {
     let recipientEmail = env.EMAIL_TO_LEADS;
-    let recipientName = 'Equipo Wyweb';
+    let recipientName = 'Equipo Uxea';
     if (detail.assignedToUserId) {
       const [assignee] = await db
         .select({ email: users.email, name: users.name })
@@ -265,7 +265,7 @@ export async function addTicketMessageAction(
 
     await sendEmail({
       to: recipientEmail,
-      subject: `[Wyweb] Respuesta cliente · ${detail.number} · ${detail.subject}`,
+      subject: `[Uxea] Respuesta cliente · ${detail.number} · ${detail.subject}`,
       html,
       replyTo: session.user.email,
     });

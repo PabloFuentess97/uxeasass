@@ -61,7 +61,7 @@ export async function recuperarAction(
       );
       await sendEmail({
         to: email,
-        subject: 'Restablece tu contraseña · Wyweb',
+        subject: 'Restablece tu contraseña · Uxea',
         html,
       });
     } catch (err) {

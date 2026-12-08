@@ -39,7 +39,7 @@ test('exige confirmación escrita exacta y segunda confirmación', () => {
     assert.equal(hasRestoreConfirmation(word, second), false);
 });
 test('solo permite archivos existentes no vacíos; rechaza enlaces y directorios', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'wyweb-restore-'));
+  const dir = await mkdtemp(join(tmpdir(), 'uxea-restore-'));
   try {
     await writeFile(join(dir, 'ok.dump'), 'backup');
     await writeFile(join(dir, 'empty.dump'), '');

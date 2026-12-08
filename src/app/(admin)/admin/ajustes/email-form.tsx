@@ -55,7 +55,7 @@ export function EmailForm({ defaults }: { defaults: EmailDefaults }) {
               defaultValue={defaults.emailFromAddress}
               required
               maxLength={200}
-              placeholder="no-reply@wyweb.es"
+              placeholder="no-reply@uxea.es"
               invalid={!!fe?.emailFromAddress}
             />
           </FormField>
@@ -73,7 +73,7 @@ export function EmailForm({ defaults }: { defaults: EmailDefaults }) {
             type="email"
             defaultValue={defaults.emailReplyTo ?? ''}
             maxLength={200}
-            placeholder="soporte@wyweb.es"
+            placeholder="soporte@uxea.es"
             invalid={!!fe?.emailReplyTo}
           />
         </FormField>
@@ -91,7 +91,7 @@ export function EmailForm({ defaults }: { defaults: EmailDefaults }) {
             maxLength={5000}
             rows={5}
             className="font-mono text-xs"
-            placeholder="Wyweb · <a href='https://wyweb.es'>wyweb.es</a>"
+            placeholder="Uxea · <a href='https://uxea.es'>uxea.es</a>"
             invalid={!!fe?.emailFooterHtml}
           />
         </FormField>

@@ -347,7 +347,7 @@ export function mapQuoteError(error: unknown): { status: 'error'; message: strin
   return {
     status: 'error',
     message:
-      'No se ha podido completar la operación. Inténtalo de nuevo; si persiste, contacta con Wyweb.',
+      'No se ha podido completar la operación. Inténtalo de nuevo; si persiste, contacta con Uxea.',
   };
 }
 

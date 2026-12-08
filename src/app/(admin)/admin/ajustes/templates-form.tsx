@@ -197,6 +197,6 @@ function defaultBodyPlaceholder(key: EmailTemplateKey): string {
     case 'lead_received':
       return 'Nuevo lead: {{leadName}} ({{leadEmail}}) — {{leadCompany}}\n\n{{leadMessage}}';
     case 'welcome_client':
-      return 'Bienvenido a Wyweb, {{userName}}.\n\nAccede al área de cliente: {{loginUrl}}';
+      return 'Bienvenido a Uxea, {{userName}}.\n\nAccede al área de cliente: {{loginUrl}}';
   }
 }

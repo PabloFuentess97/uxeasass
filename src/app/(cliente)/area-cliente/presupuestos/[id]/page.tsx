@@ -28,7 +28,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           <>
             {expired && (
               <p role="status" className="mb-4 text-sm text-[var(--color-warning)]">
-                La validez de este presupuesto ha finalizado. Contacta con Wyweb para solicitar uno
+                La validez de este presupuesto ha finalizado. Contacta con Uxea para solicitar uno
                 actualizado.
               </p>
             )}

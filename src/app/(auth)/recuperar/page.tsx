@@ -4,7 +4,7 @@ import { RecuperarForm } from './recuperar-form';
 
 export const metadata: Metadata = {
   title: 'Recuperar contraseña',
-  description: 'Solicita un enlace para fijar nueva contraseña en Wyweb.',
+  description: 'Solicita un enlace para fijar nueva contraseña en Uxea.',
   robots: { index: false, follow: false },
 };
 

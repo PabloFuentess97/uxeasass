@@ -4,7 +4,7 @@ import { LegalLayout, legalNav } from '@/components/marketing/legal-layout';
 export const metadata: Metadata = {
   title: 'Política de cookies',
   description:
-    'Información sobre el uso de cookies y tecnologías similares en wyweb.es.',
+    'Información sobre el uso de cookies y tecnologías similares en uxea.es.',
   alternates: { canonical: '/legal/cookies' },
   robots: { index: true, follow: true },
 };
@@ -17,7 +17,7 @@ export default function CookiesPage() {
       eyebrow="LSSI · ART. 22.2"
       title="Política de cookies"
       lastUpdated="1 de mayo de 2026"
-      intro="Información transparente sobre las cookies y tecnologías similares utilizadas en wyweb.es. Diseñamos el sitio para minimizar el uso de cookies — no necesitas aceptar nada para navegar."
+      intro="Información transparente sobre las cookies y tecnologías similares utilizadas en uxea.es. Diseñamos el sitio para minimizar el uso de cookies — no necesitas aceptar nada para navegar."
       related={related}
     >
       <h2>1. Qué es una cookie</h2>
@@ -30,7 +30,7 @@ export default function CookiesPage() {
 
       <h2>2. Nuestro enfoque</h2>
       <p>
-        En <strong>wyweb.es</strong> aplicamos el principio de minimización: solo usamos
+        En <strong>uxea.es</strong> aplicamos el principio de minimización: solo usamos
         cookies estrictamente necesarias para el funcionamiento del sitio y para que
         recuerde tus preferencias. <strong>No utilizamos cookies de marketing,
         publicidad, perfilado ni de seguimiento de terceros.</strong>
@@ -151,7 +151,7 @@ export default function CookiesPage() {
       <h2>6. Contacto</h2>
       <p>
         Para cualquier consulta sobre esta política, escríbenos a{' '}
-        <a href="mailto:privacidad@wyweb.es">privacidad@wyweb.es</a>.
+        <a href="mailto:privacidad@uxea.es">privacidad@uxea.es</a>.
       </p>
     </LegalLayout>
   );

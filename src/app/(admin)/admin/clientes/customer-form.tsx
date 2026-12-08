@@ -320,7 +320,7 @@ export function CustomerForm({ mode, defaults, customerId, fromLeadId }: Props) 
             rows={4}
             defaultValue={d.notes}
             invalid={!!fieldErrors?.notes}
-            placeholder="Visibles solo para el equipo Wyweb. Contexto, decisiones, contactos relevantes…"
+            placeholder="Visibles solo para el equipo Uxea. Contexto, decisiones, contactos relevantes…"
             maxLength={5000}
           />
         </Field>

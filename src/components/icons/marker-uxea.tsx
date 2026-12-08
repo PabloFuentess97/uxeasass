@@ -2,7 +2,7 @@ type Props = React.SVGAttributes<SVGSVGElement> & {
   title?: string;
 };
 
-export function MarkerWyweb({ title = 'Wyweb', ...props }: Props) {
+export function MarkerUxea({ title = 'Uxea', ...props }: Props) {
   return (
     <svg
       viewBox="0 0 24 24"

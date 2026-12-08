@@ -1,6 +1,6 @@
 import { lstat, realpath } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
-export const BACKUP_DIR = '/home/hermes/backups/wyweb';
+export const BACKUP_DIR = '/home/hermes/backups/uxea';
 export function isBackupFilename(
   filename: unknown,
   extension: '.dump' | '.tar.gz' = '.dump',

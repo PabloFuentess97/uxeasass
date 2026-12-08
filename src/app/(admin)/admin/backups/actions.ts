@@ -17,7 +17,7 @@ export async function runBackupAction(): Promise<BackupState> {
   try {
     const { stdout } = await execFileAsync(
       'bash',
-      ['/home/hermes/wyweb/scripts/backup.sh', '--manual'],
+      ['/home/hermes/uxea/scripts/backup.sh', '--manual'],
       { timeout: 300_000 },
     );
     revalidatePath('/admin/backups');
@@ -66,7 +66,7 @@ export async function restoreBackupAction(
         '--kill-after=5s',
         '590s',
         'bash',
-        '/home/hermes/wyweb/scripts/restore-backup.sh',
+        '/home/hermes/uxea/scripts/restore-backup.sh',
         dump,
         ...(archive ? [archive] : []),
       ],

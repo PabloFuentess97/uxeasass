@@ -13,7 +13,7 @@
 # Asume que existe una red `coolify` (la crea Coolify automáticamente al
 # importar el stack — no la definas a mano).
 
-name: wyweb-net-prod
+name: uxea-net-prod
 
 x-restart: &default-restart
   restart: unless-stopped
@@ -31,13 +31,13 @@ services:
   # ──────────────────────────────────────────────────────────────────────
   app:
     <<: [*default-restart, *default-logging]
-    image: ghcr.io/pablofuentess97/wyweb:${IMAGE_TAG:-latest}
+    image: ghcr.io/pablofuentess97/uxea:${IMAGE_TAG:-latest}
     # Alternativa: build inline (Coolify lo soporta, pero pierdes registry)
     # build:
     #   context: .
     #   dockerfile: docker/Dockerfile
     #   args:
-    #     NEXT_PUBLIC_APP_URL: https://wyweb.net
+    #     NEXT_PUBLIC_APP_URL: https://uxea.net
     depends_on:
       db:
         condition: service_healthy
@@ -50,36 +50,36 @@ services:
     environment:
       # Core
       NODE_ENV: production
-      NEXT_PUBLIC_APP_URL: https://wyweb.net
+      NEXT_PUBLIC_APP_URL: https://uxea.net
       NEXT_PUBLIC_BRAND: uxea-soluciones
       # Auth
       AUTH_SECRET: ${AUTH_SECRET:?Falta AUTH_SECRET}
-      AUTH_URL: https://wyweb.net
+      AUTH_URL: https://uxea.net
       AUTH_TRUST_HOST: "true"
       # DB / Redis (URLs internas — los nombres de servicio dentro de la red)
-      DATABASE_URL: postgres://wyweb:${POSTGRES_PASSWORD:?}@db:5432/wyweb
+      DATABASE_URL: postgres://uxea:${POSTGRES_PASSWORD:?}@db:5432/uxea
       REDIS_URL: redis://redis:6379
       # Storage (apunta al servicio MinIO interno; el bucket lo prepara minio-init)
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
       S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?}
       S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?}
-      S3_BUCKET: wyweb-net
-      S3_PUBLIC_URL: https://s3.wyweb.net
+      S3_BUCKET: uxea-net
+      S3_PUBLIC_URL: https://s3.uxea.net
       # Email
       RESEND_API_KEY: ${RESEND_API_KEY:?}
-      EMAIL_FROM: ${EMAIL_FROM:-Wyweb <noreply@wyweb.net>}
-      EMAIL_TO_LEADS: ${EMAIL_TO_LEADS:-info@wyweb.net}
+      EMAIL_FROM: ${EMAIL_FROM:-Uxea <noreply@uxea.net>}
+      EMAIL_TO_LEADS: ${EMAIL_TO_LEADS:-info@uxea.net}
       # App
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
       CRON_SECRET: ${CRON_SECRET:?}
       BILLING_PROVIDER: self-built
-      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/wyweb}
+      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxea}
       GITHUB_DEFAULT_BRANCH: ${GITHUB_DEFAULT_BRANCH:-main}
       # Observabilidad (rellena cuando tengas Plausible/Glitchtip arriba)
       SENTRY_DSN: ${SENTRY_DSN:-}
       NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
-      NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${NEXT_PUBLIC_PLAUSIBLE_DOMAIN:-wyweb.net}
+      NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${NEXT_PUBLIC_PLAUSIBLE_DOMAIN:-uxea.net}
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--spider", "--tries=1", "http://127.0.0.1:3000/"]
       interval: 30s
@@ -90,7 +90,7 @@ services:
     # Si lo despliegas fuera de Coolify, descomenta:
     # labels:
     #   - "traefik.enable=true"
-    #   - "traefik.http.routers.uxea-app.rule=Host(`wyweb.net`) || Host(`www.wyweb.net`)"
+    #   - "traefik.http.routers.uxea-app.rule=Host(`uxea.net`) || Host(`www.uxea.net`)"
     #   - "traefik.http.routers.uxea-app.entrypoints=websecure"
     #   - "traefik.http.routers.uxea-app.tls.certresolver=letsencrypt"
     #   - "traefik.http.services.uxea-app.loadbalancer.server.port=3000"
@@ -102,9 +102,9 @@ services:
     <<: [*default-restart, *default-logging]
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: wyweb
+      POSTGRES_USER: uxea
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
-      POSTGRES_DB: wyweb
+      POSTGRES_DB: uxea
     volumes:
       - postgres-data:/var/lib/postgresql/data
       - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
@@ -116,7 +116,7 @@ services:
       start_period: 20s
     # Lo ideal: NO exponer al host. Solo accesible vía red interna.
     # Si necesitas acceso desde herramientas externas, usa SSH tunnel:
-    #   ssh -L 5432:localhost:5432 deploy@wyweb.net
+    #   ssh -L 5432:localhost:5432 deploy@uxea.net
     # ports:
     #   - "127.0.0.1:5432:5432"
 
@@ -143,7 +143,7 @@ services:
       retries: 5
 
   # ──────────────────────────────────────────────────────────────────────
-  # MinIO (S3 self-hosted) — expón s3.wyweb.net y s3-console.wyweb.net en Coolify
+  # MinIO (S3 self-hosted) — expón s3.uxea.net y s3-console.uxea.net en Coolify
   # ──────────────────────────────────────────────────────────────────────
   minio:
     <<: [*default-restart, *default-logging]
@@ -153,8 +153,8 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:?}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?}
       # Necesarios para que las URLs firmadas apunten al dominio público
-      MINIO_SERVER_URL: https://s3.wyweb.net
-      MINIO_BROWSER_REDIRECT_URL: https://s3-console.wyweb.net
+      MINIO_SERVER_URL: https://s3.uxea.net
+      MINIO_BROWSER_REDIRECT_URL: https://s3-console.uxea.net
     volumes:
       - minio-data:/data
     healthcheck:
@@ -175,9 +175,9 @@ services:
     entrypoint: >
       /bin/sh -c "
       mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD} &&
-      mc mb -p local/wyweb-net || true &&
-      mc anonymous set none local/wyweb-net &&
-      echo '✓ Bucket wyweb-net listo';
+      mc mb -p local/uxea-net || true &&
+      mc anonymous set none local/uxea-net &&
+      echo '✓ Bucket uxea-net listo';
       "
     restart: "no"
 

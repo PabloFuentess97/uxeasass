@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Backup de Wyweb: PostgreSQL (pg_dump) + MinIO (tar), con retención.
+# Backup de Uxea: PostgreSQL (pg_dump) + MinIO (tar), con retención.
 # Uso: backup.sh [--manual|--pre-restore]
 set -euo pipefail
 umask 077
 
-BACKUP_DIR="/home/hermes/backups/wyweb"
+BACKUP_DIR="/home/hermes/backups/uxea"
 RETENTION_DAYS=14
 STAMP="$(date +%Y%m%d-%H%M%S-%N)"
 MODE="${1:-auto}"
 
 mkdir -p "$BACKUP_DIR"
-cd /home/hermes/wyweb
+cd /home/hermes/uxea
 
 # Credenciales desde .env (sin imprimirlas)
-source /home/hermes/wyweb/scripts/backup-db-env.sh
+source /home/hermes/uxea/scripts/backup-db-env.sh
 if [[ "$MODE" == "--pre-restore" ]]; then STAMP="pre-restore-${STAMP}"; fi
 
 # 1) PostgreSQL — formato custom comprimido (restorable con pg_restore)

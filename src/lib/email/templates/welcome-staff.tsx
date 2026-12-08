@@ -31,7 +31,7 @@ export function WelcomeStaffEmail({ name, setupUrl, role, expiresAt }: Props) {
   return (
     <Html lang="es">
       <Head />
-      <Preview>Bienvenido a Wyweb — fija tu contraseña</Preview>
+      <Preview>Bienvenido a Uxea — fija tu contraseña</Preview>
       <Tailwind>
         <Body className="bg-[#FAFAF9] font-sans text-[#0E1120] py-10">
           <Container className="max-w-[600px] bg-white border border-[#E7E5E0] rounded-[10px] p-8 mx-auto">
@@ -46,7 +46,7 @@ export function WelcomeStaffEmail({ name, setupUrl, role, expiresAt }: Props) {
 
             <Section className="mt-4">
               <Text className="m-0 text-[16px] leading-[1.65] text-[#0E1120]">
-                Tu cuenta de <strong>{role}</strong> en Wyweb está lista. Para
+                Tu cuenta de <strong>{role}</strong> en Uxea está lista. Para
                 empezar, fija una contraseña pulsando el botón inferior.
               </Text>
             </Section>
@@ -78,10 +78,10 @@ export function WelcomeStaffEmail({ name, setupUrl, role, expiresAt }: Props) {
                 <strong>El enlace caduca el {expiresStr}.</strong> Si tienes dudas o no
                 esperabas este correo, escribe a{' '}
                 <Link
-                  href="mailto:hola@wyweb.net"
+                  href="mailto:hola@uxea.net"
                   className="text-[#3B5BDB] underline-offset-4"
                 >
-                  hola@wyweb.net
+                  hola@uxea.net
                 </Link>
                 .
               </Text>

@@ -84,7 +84,7 @@ export function LeadNotificationEmail({
               </Text>
               <Text className="mt-2 mb-0 text-[14px]">
                 <Link
-                  href={`mailto:${email}?subject=Re:%20Tu%20consulta%20a%20Wyweb`}
+                  href={`mailto:${email}?subject=Re:%20Tu%20consulta%20a%20Uxea`}
                   className="text-[#3B5BDB] underline-offset-4"
                 >
                   Responder por email

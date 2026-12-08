@@ -4,7 +4,7 @@ import { LoginForm } from './login-form';
 
 export const metadata: Metadata = {
   title: 'Iniciar sesión',
-  description: 'Acceso al área cliente y al backoffice de Wyweb.',
+  description: 'Acceso al área cliente y al backoffice de Uxea.',
   robots: { index: false, follow: false },
 };
 
@@ -27,13 +27,13 @@ export default async function LoginPage({
           Inicia sesión
         </h1>
         <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-          Acceso para clientes con servicio activo y para el equipo de Wyweb. Si necesitas
+          Acceso para clientes con servicio activo y para el equipo de Uxea. Si necesitas
           una cuenta, escríbenos a{' '}
           <a
-            href="mailto:hola@wyweb.net"
+            href="mailto:hola@uxea.net"
             className="text-[var(--color-accent)] underline-offset-4 hover:underline"
           >
-            hola@wyweb.net
+            hola@uxea.net
           </a>
           .
         </p>

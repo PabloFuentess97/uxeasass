@@ -957,7 +957,7 @@
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": true,
-          "default": "'wyweb'"
+          "default": "'uxea'"
         },
         "notes": {
           "name": "notes",
@@ -3226,7 +3226,7 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "default": "'Wyweb S.L.'"
+          "default": "'Uxea S.L.'"
         },
         "company_trade_name": {
           "name": "company_trade_name",
@@ -3378,14 +3378,14 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "default": "'Wyweb'"
+          "default": "'Uxea'"
         },
         "email_from_address": {
           "name": "email_from_address",
           "type": "citext",
           "primaryKey": false,
           "notNull": true,
-          "default": "'no-reply@wyweb.net'"
+          "default": "'no-reply@uxea.net'"
         },
         "email_reply_to": {
           "name": "email_reply_to",
@@ -4354,7 +4354,7 @@
       "name": "brand",
       "schema": "public",
       "values": [
-        "wyweb"
+        "uxea"
       ]
     },
     "public.contract_status": {

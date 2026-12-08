@@ -151,7 +151,7 @@ export default async function FacturaDetailPage({
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <MetaCard title="Emisor" Icon={Building2}>
           <p className="text-sm font-medium text-[var(--color-fg-strong)]">
-            Wyweb
+            Uxea
           </p>
           <p className="text-xs text-[var(--color-fg-muted)] font-mono tnum">
             CIF B-XXXXXXXX
@@ -315,10 +315,10 @@ export default async function FacturaDetailPage({
           Esta factura se emite conforme a la normativa española vigente. Si necesitas
           una corrección o tienes dudas, contacta con{' '}
           <a
-            href="mailto:facturacion@wyweb.es"
+            href="mailto:facturacion@uxea.es"
             className="text-[var(--color-accent)] underline-offset-4 hover:underline"
           >
-            facturacion@wyweb.es
+            facturacion@uxea.es
           </a>
           .
         </p>

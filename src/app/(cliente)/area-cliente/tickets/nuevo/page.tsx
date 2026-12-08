@@ -48,7 +48,7 @@ export default async function NuevoTicketPage({
           Cuéntanos qué pasa
         </h1>
         <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
-          Lo recibe el equipo de soporte de Wyweb. Te respondemos según el SLA del
+          Lo recibe el equipo de soporte de Uxea. Te respondemos según el SLA del
           servicio implicado.
         </p>
       </header>
@@ -66,10 +66,10 @@ export default async function NuevoTicketPage({
             <p className="text-sm text-[var(--color-fg)] leading-relaxed">
               Tu cuenta aún no está vinculada a un cliente. Contacta con soporte en{' '}
               <a
-                href="mailto:hola@wyweb.es"
+                href="mailto:hola@uxea.es"
                 className="text-[var(--color-accent)] underline-offset-4 hover:underline"
               >
-                hola@wyweb.es
+                hola@uxea.es
               </a>{' '}
               para activar tu acceso.
             </p>

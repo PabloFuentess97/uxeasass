@@ -10,7 +10,7 @@ async function main() {
   const client = postgres(url, { max: 1 });
   const db = drizzle(client);
 
-  const passwordHash = await hash('WywebAdmin123!', {
+  const passwordHash = await hash('UxeaAdmin123!', {
     algorithm: 2,
     memoryCost: 19456,
     timeCost: 2,
@@ -20,7 +20,7 @@ async function main() {
   const [created] = await db
     .insert(users)
     .values({
-      email: 'admin@wyweb.net',
+      email: 'admin@uxea.net',
       name: 'Pablo Fuentes',
       role: 'staff_admin',
       passwordHash,

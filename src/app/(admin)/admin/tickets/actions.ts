@@ -310,7 +310,7 @@ export async function addAdminMessageAction(
       );
       await sendEmail({
         to: detail.ticket.openedByEmail,
-        subject: `[Wyweb] Respuesta al ticket ${detail.ticket.number}`,
+        subject: `[Uxea] Respuesta al ticket ${detail.ticket.number}`,
         html,
         replyTo: session.user.email,
       });

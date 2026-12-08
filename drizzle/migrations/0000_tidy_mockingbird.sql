@@ -1,6 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS "citext";--> statement-breakpoint
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";--> statement-breakpoint
-CREATE TYPE "public"."brand" AS ENUM('uxea-soluciones', 'wyweb', 'uxea-cloud');--> statement-breakpoint
+CREATE TYPE "public"."brand" AS ENUM('uxea-soluciones', 'uxea', 'uxea-cloud');--> statement-breakpoint
 CREATE TYPE "public"."customer_role" AS ENUM('admin', 'viewer');--> statement-breakpoint
 CREATE TYPE "public"."customer_status" AS ENUM('active', 'suspended', 'archived');--> statement-breakpoint
 CREATE TYPE "public"."doc_category" AS ENUM('contract', 'certificate', 'report', 'other');--> statement-breakpoint

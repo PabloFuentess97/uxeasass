@@ -7,7 +7,7 @@ El cron del VPS debe llamar al endpoint diariamente (solo documentación; no se 
 
 ```cron
 # diario a las 04:05 (tras el backup de 03:00)
-5 4 * * * curl -s -H "Authorization: Bearer $CRON_SECRET" https://wyweb.floxio.org/api/cron/recurring-invoices
+5 4 * * * curl -s -H "Authorization: Bearer $CRON_SECRET" https://uxea.floxio.org/api/cron/recurring-invoices
 ```
 
 Exportar `CRON_SECRET` en el entorno del cron y configurar el mismo secreto en la aplicación.

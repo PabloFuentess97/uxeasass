@@ -191,7 +191,7 @@ export default async function LeadDetailPage({
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="secondary" size="sm">
               <a
-                href={`mailto:${lead.email}?subject=${encodeURIComponent(`Tu consulta a Wyweb`)}`}
+                href={`mailto:${lead.email}?subject=${encodeURIComponent(`Tu consulta a Uxea`)}`}
               >
                 <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Responder por email

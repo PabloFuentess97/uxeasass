@@ -21,7 +21,7 @@ export function ContractsList({
         description={
           staff
             ? 'Crea un contrato y envíalo al cliente para que pueda firmarlo.'
-            : 'Aquí aparecerán los contratos que Wyweb te envíe para su firma.'
+            : 'Aquí aparecerán los contratos que Uxea te envíe para su firma.'
         }
       />
     );

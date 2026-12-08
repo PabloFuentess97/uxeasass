@@ -1,5 +1,5 @@
 {
-  "name": "wyweb-net",
+  "name": "uxea-net",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -20,7 +20,7 @@
     "docker:up": "docker compose --profile app up -d --build",
     "docker:down": "docker compose --profile app down",
     "docker:logs": "docker compose logs -f app",
-    "docker:build": "docker build -f docker/Dockerfile -t wyweb-net:latest .",
+    "docker:build": "docker build -f docker/Dockerfile -t uxea-net:latest .",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:install": "playwright install --with-deps chromium",

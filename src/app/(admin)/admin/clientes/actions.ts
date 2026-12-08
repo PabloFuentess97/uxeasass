@@ -79,7 +79,7 @@ export async function createCustomerAction(
           country: data.country,
           iban: data.iban,
           status: data.status,
-          brand: 'wyweb',
+          brand: 'uxea',
           notes: data.notes,
         })
         .returning({ id: customers.id });

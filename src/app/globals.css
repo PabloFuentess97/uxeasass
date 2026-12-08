@@ -22,7 +22,7 @@
 
   /* ─── Accents per brand */
   --accent-uxea:  #3B5BDB;
-  --accent-wyweb: #E8590C;
+  --accent-uxea: #E8590C;
   --accent-cloud: #0CA678;
 
   /* ─── Semantic */
@@ -112,7 +112,7 @@
   --brand-fog:      #1A2138;
 
   --accent-uxea:  #7C9CFF;
-  --accent-wyweb: #FF8A4C;
+  --accent-uxea: #FF8A4C;
   --accent-cloud: #3DDC97;
 
   --shadow-2: 0 1px 2px rgba(0, 0, 0, .35);
@@ -122,7 +122,7 @@
 }
 
 [data-brand="uxea-soluciones"] { --color-accent: var(--accent-uxea); }
-[data-brand="wyweb"]           { --color-accent: var(--accent-wyweb); }
+[data-brand="uxea"]           { --color-accent: var(--accent-uxea); }
 [data-brand="uxea-cloud"]      { --color-accent: var(--accent-cloud); }
 
 @theme {

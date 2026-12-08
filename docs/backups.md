@@ -1,4 +1,4 @@
-# Backups · Wyweb
+# Backups · Uxea
 
 Estrategia de backups de Postgres + storage MinIO. Asume que ya está
 desplegada la infraestructura del [deploy.md](./deploy.md).
@@ -36,8 +36,8 @@ sobra para los primeros años.
    password (visible al crearlo, **guárdalo en un gestor de contraseñas**).
 4. **External Reachability → Enable SSH support** (lo necesitas para SFTP/rsync/borg).
 5. **Sub-accounts** → crea uno con scope a una carpeta concreta:
-   - `/wyweb-net-backups/postgres`
-   - `/wyweb-net-backups/minio-mirror`
+   - `/uxea-net-backups/postgres`
+   - `/uxea-net-backups/minio-mirror`
    - Esto evita que un compromiso del VPS borre snapshots viejos si el
      sub-account es read-only para los antiguos.
 
@@ -67,12 +67,12 @@ services:
       # Comparte el mismo socket que el contenedor postgres:
       # En Coolify, el postgres expone su socket en un volumen nombrado.
       # Cambia el nombre del volumen al que corresponda en tu instancia.
-      - wyweb-net-db-data:/var/lib/postgresql/data:ro
+      - uxea-net-db-data:/var/lib/postgresql/data:ro
     environment:
       PGBACKREST_REPO1_TYPE: sftp
       PGBACKREST_REPO1_SFTP_HOST: u123456.your-storagebox.de
       PGBACKREST_REPO1_SFTP_HOST_USER: u123456-sub1
-      PGBACKREST_REPO1_PATH: /wyweb-net-backups/postgres
+      PGBACKREST_REPO1_PATH: /uxea-net-backups/postgres
       PGBACKREST_REPO1_RETENTION_FULL: "4"          # 4 semanas de fulls
       PGBACKREST_REPO1_RETENTION_DIFF: "7"
       PGBACKREST_REPO1_BUNDLE: "y"                   # Empaqueta WAL pequeños
@@ -84,7 +84,7 @@ services:
 volumes:
   pgbackrest-config:
   pgbackrest-logs:
-  wyweb-net-db-data:
+  uxea-net-db-data:
     external: true                                   # gestionado por Coolify
 
 secrets:
@@ -101,10 +101,10 @@ Dentro del contenedor pgbackrest:
 
 ```bash
 # Crea la stanza (= proyecto en pgBackRest)
-pgbackrest --stanza=wyweb-net stanza-create
+pgbackrest --stanza=uxea-net stanza-create
 
 # Verifica
-pgbackrest --stanza=wyweb-net check
+pgbackrest --stanza=uxea-net check
 ```
 
 Y dentro del Postgres, edita `postgresql.conf` (Coolify → DB → Settings →
@@ -113,7 +113,7 @@ custom config):
 ```ini
 # Archivado WAL → pgBackRest
 archive_mode = on
-archive_command = 'pgbackrest --stanza=wyweb-net archive-push %p'
+archive_command = 'pgbackrest --stanza=uxea-net archive-push %p'
 archive_timeout = 60
 max_wal_senders = 3
 wal_level = replica
@@ -128,11 +128,11 @@ pgBackRest no se programa solo — añade un cron en el contenedor sidecar:
 ```cron
 # /etc/cron.d/pgbackrest
 # Full backup todos los domingos 02:00
-0 2 * * 0 root pgbackrest --stanza=wyweb-net --type=full backup
+0 2 * * 0 root pgbackrest --stanza=uxea-net --type=full backup
 # Diff diario L–S 02:00
-0 2 * * 1-6 root pgbackrest --stanza=wyweb-net --type=diff backup
+0 2 * * 1-6 root pgbackrest --stanza=uxea-net --type=diff backup
 # Verifica integridad cada día a las 06:00
-0 6 * * * root pgbackrest --stanza=wyweb-net verify
+0 6 * * * root pgbackrest --stanza=uxea-net verify
 ```
 
 ### 2.4 Restauración (DR drill)
@@ -145,21 +145,21 @@ real medido.
 docker compose stop db
 
 # 2. Borra los datos actuales (¡sí, borrar!)
-docker run --rm -v wyweb-net-db-data:/data alpine sh -c "rm -rf /data/*"
+docker run --rm -v uxea-net-db-data:/data alpine sh -c "rm -rf /data/*"
 
 # 3. Restaura el último backup
-docker exec -it pgbackrest pgbackrest --stanza=wyweb-net \
+docker exec -it pgbackrest pgbackrest --stanza=uxea-net \
   --delta restore
 
 # Para PITR a un instante específico:
-docker exec -it pgbackrest pgbackrest --stanza=wyweb-net \
+docker exec -it pgbackrest pgbackrest --stanza=uxea-net \
   --type=time --target='2026-05-01 14:30:00' restore
 
 # 4. Arranca de nuevo
 docker compose start db
 
 # 5. Verifica
-docker exec wyweb-net-db psql -U wyweb -d wyweb -c "SELECT count(*) FROM users;"
+docker exec uxea-net-db psql -U uxea -d uxea -c "SELECT count(*) FROM users;"
 ```
 
 ---
@@ -183,7 +183,7 @@ services:
     volumes:
       - pg-dumps:/backups
     environment:
-      PGHOST: wyweb-net-db
+      PGHOST: uxea-net-db
       PGUSER: uxea
       PGPASSWORD: ${POSTGRES_PASSWORD}
       PGDATABASE: uxea_net
@@ -196,11 +196,11 @@ services:
         #!/bin/bash
         set -e
         TS=$$(date -u +%Y%m%dT%H%M%SZ)
-        FILE="/backups/wyweb_$${TS}.sql.gz"
+        FILE="/backups/uxea_$${TS}.sql.gz"
         echo "▸ Dumping to $$FILE"
         pg_dump --format=custom --no-owner --no-acl | gzip > "$$FILE"
         echo "▸ Uploading via rclone"
-        rclone copy "$$FILE" hetzner:wyweb-net-backups/postgres/
+        rclone copy "$$FILE" hetzner:uxea-net-backups/postgres/
         echo "▸ Cleaning local files >7d"
         find /backups -name "*.sql.gz" -mtime +7 -delete
         echo "✓ Done: $$FILE"
@@ -239,11 +239,11 @@ contenedor.
 
 ```bash
 # Descarga el último dump
-rclone copy hetzner:wyweb-net-backups/postgres/wyweb_20260501T020000Z.sql.gz /tmp/
+rclone copy hetzner:uxea-net-backups/postgres/uxea_20260501T020000Z.sql.gz /tmp/
 
 # Restaura
-gunzip < /tmp/wyweb_*.sql.gz | \
-  docker exec -i wyweb-net-db psql -U wyweb -d wyweb
+gunzip < /tmp/uxea_*.sql.gz | \
+  docker exec -i uxea-net-db psql -U uxea -d uxea
 ```
 
 ---
@@ -270,9 +270,9 @@ services:
         mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD
         cat <<'EOF' > /usr/local/bin/mirror.sh
         #!/bin/bash
-        echo "▸ Sincronizando bucket wyweb-net → Storage Box"
-        mc mirror --overwrite --remove local/wyweb-net /tmp/mirror/
-        rclone sync /tmp/mirror/ hetzner:wyweb-net-backups/minio-mirror/
+        echo "▸ Sincronizando bucket uxea-net → Storage Box"
+        mc mirror --overwrite --remove local/uxea-net /tmp/mirror/
+        rclone sync /tmp/mirror/ hetzner:uxea-net-backups/minio-mirror/
         echo "✓ Mirror OK"
         EOF
         chmod +x /usr/local/bin/mirror.sh
@@ -301,10 +301,10 @@ docker run -d --name pg-verify \
   postgres:16-alpine
 sleep 10
 
-rclone cat hetzner:wyweb-net-backups/postgres/wyweb_LATEST.sql.gz | \
-  gunzip | docker exec -i pg-verify psql -U wyweb -d wyweb
+rclone cat hetzner:uxea-net-backups/postgres/uxea_LATEST.sql.gz | \
+  gunzip | docker exec -i pg-verify psql -U uxea -d uxea
 
-docker exec pg-verify psql -U wyweb -d wyweb -c "
+docker exec pg-verify psql -U uxea -d uxea -c "
   SELECT count(*) FROM users;
   SELECT count(*) FROM customers;
   SELECT count(*) FROM invoices;

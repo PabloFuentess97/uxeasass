@@ -11,7 +11,7 @@ export type VerifactuInvoice = {
 /** Formato local versionado; NO es la serialización oficial de registros AEAT. */
 export function computeInvoiceHash(invoice: VerifactuInvoice, prevHash: string | null): string {
   const canonical = JSON.stringify([
-    'wyweb-verifactu-v1', invoice.companyCif, invoice.series, invoice.number,
+    'uxea-verifactu-v1', invoice.companyCif, invoice.series, invoice.number,
     invoice.issuedAt, invoice.totalCents, prevHash ?? '',
   ]);
   return createHash('sha256').update(canonical, 'utf8').digest('hex');
@@ -23,7 +23,7 @@ export function verifactuInvoiceNumber(invoice: Pick<VerifactuInvoice, 'series' 
 }
 
 export function buildVerifactuQr(invoice: VerifactuInvoice, hash: string): string {
-  const url = new URL('/api/verifactu/verificar', 'https://wyweb.floxio.org');
+  const url = new URL('/api/verifactu/verificar', 'https://uxea.floxio.org');
   url.search = new URLSearchParams({
     n: verifactuInvoiceNumber(invoice), h: hash,
     t: String(invoice.totalCents), f: invoice.issuedAt,

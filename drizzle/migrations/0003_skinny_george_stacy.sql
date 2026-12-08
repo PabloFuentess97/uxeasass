@@ -40,8 +40,8 @@ CREATE TABLE "contracts" (
 	CONSTRAINT "contracts_number_unique" UNIQUE("number")
 );
 --> statement-breakpoint
-ALTER TABLE "settings" ALTER COLUMN "company_legal_name" SET DEFAULT 'Wyweb S.L.';--> statement-breakpoint
-ALTER TABLE "settings" ALTER COLUMN "email_from_address" SET DEFAULT 'no-reply@wyweb.net';--> statement-breakpoint
+ALTER TABLE "settings" ALTER COLUMN "company_legal_name" SET DEFAULT 'Uxea S.L.';--> statement-breakpoint
+ALTER TABLE "settings" ALTER COLUMN "email_from_address" SET DEFAULT 'no-reply@uxea.net';--> statement-breakpoint
 ALTER TABLE "contract_events" ADD CONSTRAINT "contract_events_contract_id_contracts_id_fk" FOREIGN KEY ("contract_id") REFERENCES "public"."contracts"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "contract_events" ADD CONSTRAINT "contract_events_actor_user_id_users_id_fk" FOREIGN KEY ("actor_user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "contract_items" ADD CONSTRAINT "contract_items_contract_id_contracts_id_fk" FOREIGN KEY ("contract_id") REFERENCES "public"."contracts"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

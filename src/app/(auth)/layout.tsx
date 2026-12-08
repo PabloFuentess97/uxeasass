@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { EngineeredGrid } from '@/components/marketing/engineered-grid';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
-import { MarkerWyweb } from '@/components/icons/marker-wyweb';
+import { MarkerUxea } from '@/components/icons/marker-uxea';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,9 +14,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             href="/"
             className="flex items-center gap-2 -m-1 p-1 rounded-[var(--radius-2)] focus-visible:outline-none focus-visible:[box-shadow:var(--ring)]"
           >
-            <MarkerWyweb className="h-5 w-5 text-[var(--color-accent)]" />
+            <MarkerUxea className="h-5 w-5 text-[var(--color-accent)]" />
             <span className="font-mono text-sm tracking-[0.16em] uppercase font-semibold text-[var(--color-fg-strong)]">
-              WYWEB
+              UXEA
             </span>
           </Link>
           <ThemeToggle />
@@ -30,7 +30,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <footer className="relative">
         <div className="mx-auto w-full max-w-[var(--container-2xl)] px-[var(--container-padding)] py-6 flex items-center justify-between text-sm gap-4">
           <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-subtle)] font-semibold">
-            WYWEB · AGENCIA WEB Y SAAS · ES
+            UXEA · AGENCIA WEB Y SAAS · ES
           </p>
           <nav className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--color-fg-muted)]">
             <Link

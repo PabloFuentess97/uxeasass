@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Wyweb',
-    short_name: 'Wyweb',
+    name: 'Uxea',
+    short_name: 'Uxea',
     description:
       'Agencia web y SaaS a medida: diseño web, ecommerce, SEO y mantenimiento para autónomos, pymes y empresas.',
     start_url: '/',

@@ -23,7 +23,7 @@ jobs:
         env:
           POSTGRES_USER: e2e
           POSTGRES_PASSWORD: e2e
-          POSTGRES_DB: wyweb_e2e
+          POSTGRES_DB: uxea_e2e
         ports:
           - 5432:5432
         options: >-
@@ -33,12 +33,12 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgres://e2e:e2e@localhost:5432/wyweb_e2e
+      DATABASE_URL: postgres://e2e:e2e@localhost:5432/uxea_e2e
       AUTH_SECRET: e2e-secret-min-32-chars-long-aaaaaaaa
       AUTH_URL: http://localhost:3000
       AUTH_TRUST_HOST: "true"
-      EMAIL_FROM: "Wyweb E2E <noreply@wyweb.test>"
-      EMAIL_TO_LEADS: "info@wyweb.test"
+      EMAIL_FROM: "Uxea E2E <noreply@uxea.test>"
+      EMAIL_TO_LEADS: "info@uxea.test"
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       BILLING_PROVIDER: self-built
       NEXT_TELEMETRY_DISABLED: "1"

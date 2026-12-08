@@ -1,4 +1,4 @@
-# Stack local de Wyweb.net — postgres, redis, minio + (opcional) la app.
+# Stack local de Uxea.net — postgres, redis, minio + (opcional) la app.
 #
 # Uso típico:
 #   docker compose up -d                 → solo servicios (db, redis, minio)
@@ -9,16 +9,16 @@
 # Requiere un .env en la raíz con AUTH_SECRET, RESEND_API_KEY, etc.
 # DATABASE_URL/REDIS_URL/S3_* se sobreescriben aquí para apuntar a los servicios.
 
-name: wyweb-net
+name: uxea-net
 
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: wyweb
+      POSTGRES_USER: uxea
       POSTGRES_PASSWORD: uxea_dev_pwd
-      POSTGRES_DB: wyweb
+      POSTGRES_DB: uxea
     ports:
       - "5432:5432"
     volumes:
@@ -71,8 +71,8 @@ services:
     entrypoint: >
       /bin/sh -c "
       mc alias set local http://minio:9000 minio minio12345 &&
-      mc mb -p local/wyweb-net || true &&
-      echo '✓ Bucket wyweb-net listo';
+      mc mb -p local/uxea-net || true &&
+      echo '✓ Bucket uxea-net listo';
       "
     restart: "no"
 
@@ -95,13 +95,13 @@ services:
         condition: service_completed_successfully
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://wyweb:uxea_dev_pwd@db:5432/wyweb
+      DATABASE_URL: postgres://uxea:uxea_dev_pwd@db:5432/uxea
       REDIS_URL: redis://redis:6379
       S3_ENDPOINT: http://minio:9000
       S3_REGION: us-east-1
       S3_ACCESS_KEY_ID: minio
       S3_SECRET_ACCESS_KEY: minio12345
-      S3_BUCKET: wyweb-net
+      S3_BUCKET: uxea-net
       S3_PUBLIC_URL: http://localhost:9000
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       # AUTH_SECRET, RESEND_API_KEY, EMAIL_FROM, etc. desde .env
@@ -109,12 +109,12 @@ services:
       AUTH_URL: ${AUTH_URL:-http://localhost:3000}
       AUTH_TRUST_HOST: "true"
       RESEND_API_KEY: ${RESEND_API_KEY:-}
-      EMAIL_FROM: ${EMAIL_FROM:-Wyweb <noreply@wyweb.net>}
-      EMAIL_TO_LEADS: ${EMAIL_TO_LEADS:-info@wyweb.net}
+      EMAIL_FROM: ${EMAIL_FROM:-Uxea <noreply@uxea.net>}
+      EMAIL_TO_LEADS: ${EMAIL_TO_LEADS:-info@uxea.net}
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:-}
       CRON_SECRET: ${CRON_SECRET:-}
       BILLING_PROVIDER: ${BILLING_PROVIDER:-self-built}
-      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/wyweb}
+      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxea}
     ports:
       - "3000:3000"
 

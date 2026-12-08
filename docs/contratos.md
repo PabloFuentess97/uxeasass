@@ -40,7 +40,7 @@ está disponible en el servicio de dominio, sin control en la interfaz.
 
 Migración: drizzle/migrations/0003_skinny_george_stacy.sql.
 Además de las tablas de contratos, Drizzle recoge los valores predeterminados
-de empresa y correo Wyweb ya presentes en schema.ts y ausentes del snapshot previo.
+de empresa y correo Uxea ya presentes en schema.ts y ausentes del snapshot previo.
 
 Con el toolchain Node 24 del proyecto:
 

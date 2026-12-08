@@ -11,8 +11,8 @@ export const env = createEnv({
     STRIPE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
-    EMAIL_FROM: z.string().min(1).default('Wyweb <noreply@wyweb.net>'),
-    EMAIL_TO_LEADS: z.string().email().default('hola@wyweb.net'),
+    EMAIL_FROM: z.string().min(1).default('Uxea <noreply@uxea.net>'),
+    EMAIL_TO_LEADS: z.string().email().default('hola@uxea.net'),
     S3_ENDPOINT: z.string().url().optional(),
     S3_REGION: z.string().min(1).optional(),
     S3_ACCESS_KEY_ID: z.string().min(1).optional(),
@@ -29,12 +29,12 @@ export const env = createEnv({
     GITHUB_REPO_URL: z
       .string()
       .url()
-      .default('https://github.com/PabloFuentess97/wyweb'),
+      .default('https://github.com/PabloFuentess97/uxea'),
     GITHUB_DEFAULT_BRANCH: z.string().min(1).default('main'),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
-    NEXT_PUBLIC_BRAND: z.enum(['wyweb']).default('wyweb'),
+    NEXT_PUBLIC_BRAND: z.enum(['uxea']).default('uxea'),
     NEXT_PUBLIC_PLAUSIBLE_DOMAIN: z.string().min(1).optional(),
     NEXT_PUBLIC_PLAUSIBLE_HOST: z.string().url().optional(),
     NEXT_PUBLIC_SENTRY_DSN: z.string().url().optional(),

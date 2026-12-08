@@ -7,7 +7,7 @@ import { RestablecerForm } from './restablecer-form';
 
 export const metadata: Metadata = {
   title: 'Fijar nueva contraseña',
-  description: 'Establece una nueva contraseña para tu cuenta de Wyweb.',
+  description: 'Establece una nueva contraseña para tu cuenta de Uxea.',
   robots: { index: false, follow: false },
 };
 
