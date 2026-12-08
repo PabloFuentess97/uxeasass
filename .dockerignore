@@ -1,0 +1,38 @@
+# Git
+.git
+.gitignore
+
+# Dependencias y build local (NO subir al contexto de Docker)
+node_modules
+.next
+.out
+.drizzle
+
+# Secretos (nunca en la imagen)
+.env
+.env.local
+.env.*.local
+
+# Documentación y specs (no se usan en runtime)
+README.md
+CLAUDE.md
+docs/
+*.md
+.codex-*
+
+# CI / tests
+.github/
+tests/
+e2e/
+coverage/
+playwright-report/
+test-results/
+
+# Docker compose (no necesario dentro del contexto de build)
+docker-compose.yml
+docker-compose*.yml
+
+# Logs y temporales
+*.log
+npm-debug.log*
+.DS_Store
