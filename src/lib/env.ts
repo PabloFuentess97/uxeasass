@@ -29,7 +29,7 @@ export const env = createEnv({
     GITHUB_REPO_URL: z
       .string()
       .url()
-      .default('https://github.com/PabloFuentess97/uxea'),
+      .default('https://github.com/PabloFuentess97/uxeasass'),
     GITHUB_DEFAULT_BRANCH: z.string().min(1).default('main'),
   },
   client: {

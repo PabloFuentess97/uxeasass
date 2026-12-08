@@ -31,7 +31,7 @@ services:
   # ──────────────────────────────────────────────────────────────────────
   app:
     <<: [*default-restart, *default-logging]
-    image: ghcr.io/pablofuentess97/uxea:${IMAGE_TAG:-latest}
+    image: ghcr.io/pablofuentess97/uxeasass:${IMAGE_TAG:-latest}
     # Alternativa: build inline (Coolify lo soporta, pero pierdes registry)
     # build:
     #   context: .
@@ -51,7 +51,7 @@ services:
       # Core
       NODE_ENV: production
       NEXT_PUBLIC_APP_URL: https://uxea.net
-      NEXT_PUBLIC_BRAND: uxea-soluciones
+      NEXT_PUBLIC_BRAND: uxea
       # Auth
       AUTH_SECRET: ${AUTH_SECRET:?Falta AUTH_SECRET}
       AUTH_URL: https://uxea.net
@@ -74,7 +74,7 @@ services:
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
       CRON_SECRET: ${CRON_SECRET:?}
       BILLING_PROVIDER: self-built
-      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxea}
+      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxeasass}
       GITHUB_DEFAULT_BRANCH: ${GITHUB_DEFAULT_BRANCH:-main}
       # Observabilidad (rellena cuando tengas Plausible/Glitchtip arriba)
       SENTRY_DSN: ${SENTRY_DSN:-}

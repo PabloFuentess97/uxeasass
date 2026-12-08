@@ -258,7 +258,7 @@ sudo systemctl restart uxea
 ### Pasos
 
 ```bash
-git clone https://github.com/PabloFuentess97/uxeasassv2.git
+git clone https://github.com/PabloFuentess97/uxeasass.git
 cd uxeasassv2
 pnpm install
 cp .env.example .env          # rellena DATABASE_URL y AUTH_SECRET

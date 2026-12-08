@@ -261,7 +261,7 @@ Desde la consola en `https://s3-console.uxea.net`:
 
 1. **Project → uxea-net → New Resource → Application**.
 2. **Source**:
-   - Repository: `https://github.com/PabloFuentess97/uxea`.
+   - Repository: `https://github.com/PabloFuentess97/uxeasass`.
    - Branch: `main`.
    - **Build Pack**: `Dockerfile`.
    - **Dockerfile location**: `docker/Dockerfile`.
@@ -309,7 +309,7 @@ CRON_SECRET=<32+ chars: openssl rand -base64 32>
 BILLING_PROVIDER=self-built
 
 # GitHub integration
-GITHUB_REPO_URL=https://github.com/PabloFuentess97/uxea
+GITHUB_REPO_URL=https://github.com/PabloFuentess97/uxeasass
 GITHUB_DEFAULT_BRANCH=main
 
 # Observabilidad (cuando Glitchtip esté arriba — paso 38)
@@ -377,7 +377,7 @@ construir la imagen él mismo. Pero ya que CI/CD construye y empuja a GHCR,
 es mejor cambiar a "Existing Docker Image":
 
 1. Coolify → app → **Sources** → cambia a **Docker Registry**.
-2. **Image**: `ghcr.io/pablofuentess97/uxea:latest`
+2. **Image**: `ghcr.io/pablofuentess97/uxeasass:latest`
 3. **Registry credentials**:
    - Crea un PAT en GitHub con scope `read:packages`.
    - Coolify → **Settings → Private Registries → Add Registry**:

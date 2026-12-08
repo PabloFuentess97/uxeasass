@@ -34,7 +34,7 @@ COPY . .
 
 # Token de build — ARG esperados desde docker compose / CI
 ARG NEXT_PUBLIC_APP_URL=http://localhost:3000
-ARG NEXT_PUBLIC_BRAND=uxea-soluciones
+ARG NEXT_PUBLIC_BRAND=uxea
 ARG NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 ARG NEXT_PUBLIC_SENTRY_DSN
 

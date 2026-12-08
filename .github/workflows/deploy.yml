@@ -20,7 +20,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}  # → ghcr.io/pablofuentess97/uxea
+  IMAGE_NAME: ${{ github.repository }}  # → ghcr.io/pablofuentess97/uxeasass
 
 jobs:
   # ──────────────────────────────────────────────────────────────────────
@@ -103,7 +103,7 @@ jobs:
           cache-to: type=gha,mode=max
           build-args: |
             NEXT_PUBLIC_APP_URL=https://uxea.net
-            NEXT_PUBLIC_BRAND=uxea-soluciones
+            NEXT_PUBLIC_BRAND=uxea
             NEXT_PUBLIC_PLAUSIBLE_DOMAIN=uxea.net
 
   # ──────────────────────────────────────────────────────────────────────

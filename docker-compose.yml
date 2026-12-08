@@ -114,7 +114,7 @@ services:
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:-}
       CRON_SECRET: ${CRON_SECRET:-}
       BILLING_PROVIDER: ${BILLING_PROVIDER:-self-built}
-      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxea}
+      GITHUB_REPO_URL: ${GITHUB_REPO_URL:-https://github.com/PabloFuentess97/uxeasass}
     ports:
       - "3000:3000"
 
