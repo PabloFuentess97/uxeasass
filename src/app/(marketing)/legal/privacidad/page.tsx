@@ -17,7 +17,7 @@ export default function PrivacidadPage() {
       eyebrow="RGPD · LOPDGDD"
       title="Política de privacidad"
       lastUpdated="1 de mayo de 2026"
-      intro="Cómo tratamos tus datos personales en uxea.es en cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y Garantía de los Derechos Digitales (LOPDGDD)."
+      intro="Cómo tratamos tus datos personales en uxea.net en cumplimiento del Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y Garantía de los Derechos Digitales (LOPDGDD)."
       related={related}
     >
       <h2>1. Responsable del tratamiento</h2>
@@ -32,11 +32,11 @@ export default function PrivacidadPage() {
         </dd>
         <dt>Email</dt>
         <dd>
-          <a href="mailto:hola@uxea.es">hola@uxea.es</a>
+          <a href="mailto:hola@uxea.net">hola@uxea.net</a>
         </dd>
         <dt>Email para asuntos de privacidad</dt>
         <dd>
-          <a href="mailto:privacidad@uxea.es">privacidad@uxea.es</a>
+          <a href="mailto:privacidad@uxea.net">privacidad@uxea.net</a>
         </dd>
       </dl>
 
@@ -180,7 +180,7 @@ export default function PrivacidadPage() {
       </ul>
       <p>
         Para ejercer estos derechos, escribe a{' '}
-        <a href="mailto:privacidad@uxea.es">privacidad@uxea.es</a> indicando el derecho
+        <a href="mailto:privacidad@uxea.net">privacidad@uxea.net</a> indicando el derecho
         que ejercitas y adjuntando copia de un documento identificativo.
       </p>
       <p>

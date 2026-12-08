@@ -315,10 +315,10 @@ export default async function FacturaDetailPage({
           Esta factura se emite conforme a la normativa española vigente. Si necesitas
           una corrección o tienes dudas, contacta con{' '}
           <a
-            href="mailto:facturacion@uxea.es"
+            href="mailto:facturacion@uxea.net"
             className="text-[var(--color-accent)] underline-offset-4 hover:underline"
           >
-            facturacion@uxea.es
+            facturacion@uxea.net
           </a>
           .
         </p>

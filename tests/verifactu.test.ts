@@ -22,7 +22,7 @@ test('QR determinista con datos de cotejo y caracteres escapados', () => {
   const qr = buildVerifactuQr(record, hash);
   assert.equal(qr, buildVerifactuQr({ ...record }, hash));
   const url = new URL(qr);
-  assert.equal(url.origin, 'https://uxea.floxio.org');
+  assert.equal(url.origin, 'https://uxea.net');
   assert.equal(url.pathname, '/api/verifactu/verificar');
   assert.deepEqual(JSON.parse(url.searchParams.get('n')!), [record.series, record.number]);
   assert.equal(url.searchParams.get('h'), hash);

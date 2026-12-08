@@ -9,7 +9,7 @@ type Props = {
 };
 
 export function BrowserFrame({
-  url = 'uxea.com',
+  url = 'uxea.net',
   title = 'Uxea · Diseño y desarrollo web',
   children,
   className,

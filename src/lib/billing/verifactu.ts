@@ -23,7 +23,7 @@ export function verifactuInvoiceNumber(invoice: Pick<VerifactuInvoice, 'series' 
 }
 
 export function buildVerifactuQr(invoice: VerifactuInvoice, hash: string): string {
-  const url = new URL('/api/verifactu/verificar', 'https://uxea.floxio.org');
+  const url = new URL('/api/verifactu/verificar', 'https://uxea.net');
   url.search = new URLSearchParams({
     n: verifactuInvoiceNumber(invoice), h: hash,
     t: String(invoice.totalCents), f: invoice.issuedAt,

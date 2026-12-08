@@ -20,7 +20,7 @@ export default function AvisoLegalPage() {
       eyebrow="LSSI-CE · LEY 34/2002"
       title="Aviso legal"
       lastUpdated="1 de mayo de 2026"
-      intro="Información legal del titular del sitio uxea.es en cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE)."
+      intro="Información legal del titular del sitio uxea.net en cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE)."
       related={related}
     >
       <h2>1. Datos identificativos del titular</h2>
@@ -41,17 +41,17 @@ export default function AvisoLegalPage() {
         </dd>
         <dt>Email de contacto</dt>
         <dd>
-          <a href="mailto:hola@uxea.es">hola@uxea.es</a>
+          <a href="mailto:hola@uxea.net">hola@uxea.net</a>
         </dd>
         <dt>Sitio web</dt>
         <dd>
-          <a href="https://uxea.es">https://uxea.es</a>
+          <a href="https://uxea.net">https://uxea.net</a>
         </dd>
       </dl>
 
       <h2>2. Objeto del sitio web</h2>
       <p>
-        El sitio <strong>uxea.es</strong> es la web institucional de Uxea Soluciones (en
+        El sitio <strong>uxea.net</strong> es la web institucional de Uxea Soluciones (en
         adelante, &ldquo;Uxea&rdquo;). Su finalidad es informar sobre la
         actividad y los servicios de infraestructura de telecomunicaciones, así como facilitar la
         comunicación con clientes, potenciales clientes y terceros interesados.
@@ -149,7 +149,7 @@ export default function AvisoLegalPage() {
       <h2>9. Contacto</h2>
       <p>
         Cualquier consulta sobre este aviso legal puede dirigirse a:{' '}
-        <a href="mailto:hola@uxea.es">hola@uxea.es</a>.
+        <a href="mailto:hola@uxea.net">hola@uxea.net</a>.
       </p>
     </LegalLayout>
   );

@@ -33,7 +33,7 @@ cadena canónica oficial AEAT. El NIF forma parte del cálculo pero no se congel
 una columna fiscal independiente: el archivo fiscal definitivo requerirá una instantánea del emisor.
 
 QR PNG con margen de cuatro módulos y corrección M, a 35 × 35 mm en el PDF.
-URL fija HTTPS `https://uxea.floxio.org/api/verifactu/verificar`:
+URL fija HTTPS `https://uxea.net/api/verifactu/verificar`:
 - `n`: JSON de `[series, number]`, codificado con URLSearchParams. El número del repo ya contiene serie.
 - `h`: huella completa.
 - `t`: total en céntimos.

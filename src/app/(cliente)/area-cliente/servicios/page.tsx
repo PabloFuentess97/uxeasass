@@ -46,7 +46,7 @@ export default async function ServiciosPage() {
           description="No vemos servicios asociados a tu cuenta. Si crees que es un error, contáctanos."
           action={
             <Button asChild variant="secondary" size="sm">
-              <a href="mailto:hola@uxea.es">Escribir a soporte</a>
+              <a href="mailto:hola@uxea.net">Escribir a soporte</a>
             </Button>
           }
         />

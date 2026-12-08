@@ -227,7 +227,7 @@ Despliegue de referencia (VPS Ubuntu 24.04 con Caddy):
 1. **PostgreSQL**: base `uxea` + rol `uxea`.
 2. **MinIO**: servicio systemd `minio` expuesto vía subdominio público.
 3. **App**: servicio systemd `uxea` (puerto 3009) con `EnvironmentFile=/home/hermes/uxea/.env`.
-4. **Caddy**: reverse proxy `uxea.floxio.org` → `localhost:3009` (HTTPS automático).
+4. **Caddy**: reverse proxy `uxea.net` → `localhost:3009` (HTTPS automático).
 5. **Build**: `pnpm build` (usa **Webpack**, no Turbopack, por un fallo con Google Fonts) y reinicio del servicio.
 
 ```bash
@@ -360,6 +360,6 @@ Propietario · Uxea · Todos los derechos reservados.
 
 <div align="center">
 
-**Made with care in 🇪🇸 by [Uxea](https://uxea.floxio.org)**
+**Made with care in 🇪🇸 by [Uxea](https://uxea.net)**
 
 </div>

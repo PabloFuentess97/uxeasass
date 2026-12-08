@@ -66,10 +66,10 @@ export default async function NuevoTicketPage({
             <p className="text-sm text-[var(--color-fg)] leading-relaxed">
               Tu cuenta aún no está vinculada a un cliente. Contacta con soporte en{' '}
               <a
-                href="mailto:hola@uxea.es"
+                href="mailto:hola@uxea.net"
                 className="text-[var(--color-accent)] underline-offset-4 hover:underline"
               >
-                hola@uxea.es
+                hola@uxea.net
               </a>{' '}
               para activar tu acceso.
             </p>
