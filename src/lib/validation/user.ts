@@ -13,7 +13,7 @@ export const changePasswordSchema = z
     currentPassword: z.string().min(1, 'Introduce tu contraseña actual'),
     newPassword: z
       .string()
-      .min(12, 'Mínimo 12 caracteres')
+      .min(8, 'Mínimo 8 caracteres')
       .max(128, 'Máximo 128 caracteres'),
     confirm: z.string(),
   })

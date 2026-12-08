@@ -53,10 +53,10 @@ export function PasswordForm({ email }: Props) {
     };
   }, [newPassword, email]);
 
-  const tooShort = newPassword.length > 0 && newPassword.length < 12;
+  const tooShort = newPassword.length > 0 && newPassword.length < 8;
   const passwordsMatch = confirm.length === 0 || newPassword === confirm;
   const canSubmit =
-    newPassword.length >= 12 &&
+    newPassword.length >= 8 &&
     strength.score >= MIN_SCORE &&
     passwordsMatch &&
     confirm.length > 0;
@@ -123,11 +123,11 @@ export function PasswordForm({ email }: Props) {
           type={showNew ? 'text' : 'password'}
           autoComplete="new-password"
           required
-          minLength={12}
+          minLength={8}
           maxLength={128}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          placeholder="Mínimo 12 caracteres"
+          placeholder="Mínimo 8 caracteres"
           invalid={!!fieldErrors?.newPassword || tooShort}
         />
         {newPassword.length > 0 && (
@@ -189,7 +189,7 @@ export function PasswordForm({ email }: Props) {
           type={showNew ? 'text' : 'password'}
           autoComplete="new-password"
           required
-          minLength={12}
+          minLength={8}
           maxLength={128}
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}

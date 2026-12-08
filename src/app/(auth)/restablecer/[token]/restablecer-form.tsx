@@ -47,10 +47,10 @@ export function RestablecerForm({ token, email }: Props) {
     };
   }, [password, email]);
 
-  const tooShort = password.length > 0 && password.length < 12;
+  const tooShort = password.length > 0 && password.length < 8;
   const passwordsMatch = confirm.length === 0 || password === confirm;
   const canSubmit =
-    password.length >= 12 &&
+    password.length >= 8 &&
     strength.score >= MIN_SCORE &&
     passwordsMatch &&
     confirm.length > 0;
@@ -137,11 +137,11 @@ export function RestablecerForm({ token, email }: Props) {
           type={showPassword ? 'text' : 'password'}
           autoComplete="new-password"
           required
-          minLength={12}
+          minLength={8}
           maxLength={128}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Mínimo 12 caracteres"
+          placeholder="Mínimo 8 caracteres"
           invalid={!!fieldErrors?.password || tooShort}
         />
         {/* Strength meter */}
@@ -204,7 +204,7 @@ export function RestablecerForm({ token, email }: Props) {
           type={showPassword ? 'text' : 'password'}
           autoComplete="new-password"
           required
-          minLength={12}
+          minLength={8}
           maxLength={128}
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}

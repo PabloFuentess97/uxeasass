@@ -34,11 +34,11 @@ export async function verifyPassword(plain: string, hashed: string): Promise<boo
  * vive en el componente del formulario.
  *
  * Reglas mínimas:
- *  - 12 caracteres mínimo
+ *  - 8 caracteres mínimo
  *  - 128 caracteres máximo
  */
 export function validatePasswordShape(password: string): string | null {
-  if (password.length < 12) return 'Mínimo 12 caracteres.';
+  if (password.length < 8) return 'Mínimo 8 caracteres.';
   if (password.length > 128) return 'Máximo 128 caracteres.';
   return null;
 }

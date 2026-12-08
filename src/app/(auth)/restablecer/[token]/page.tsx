@@ -74,7 +74,7 @@ export default async function RestablecerPage({
         <p className="text-sm text-[var(--color-fg-muted)] leading-relaxed">
           Cuenta: <strong className="text-[var(--color-fg-strong)]">{status.email}</strong>
           .<br />
-          Mínimo 12 caracteres. Te recomendamos un gestor de contraseñas.
+          Mínimo 8 caracteres. Te recomendamos un gestor de contraseñas.
         </p>
       </header>
 

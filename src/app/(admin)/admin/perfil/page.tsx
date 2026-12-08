@@ -93,7 +93,7 @@ export default async function PerfilAdminPage() {
           number="02"
           icon={<Lock strokeWidth={1.5} />}
           title="Contraseña"
-          description="Mínimo 12 caracteres y fuerza buena o superior. Usa un gestor de contraseñas."
+          description="Mínimo 8 caracteres y fuerza buena o superior. Usa un gestor de contraseñas si puedes."
         >
           {hasPassword ? (
             <PasswordForm email={user.email} />
